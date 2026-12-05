@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Kozan Christmas Party — Human Verification Kit</title>
   <style>
-    /* Festive holiday palette & mobile-first layout tokens */
+    /* Holiday palette and mobile-first layout tokens */
     :root {
       --cream: #fcf6e8;
-      --cream-warm: #f3e6cb;
-      --pine: #113428;
-      --pine-deep: #091e17;
-      --holly: #1f7a4c;
+      --cream-warm: #f2e4c6;
+      --pine: #103327;
+      --pine-deep: #071b14;
+      --holly: #1c7c4c;
       --crimson: #b81d30;
-      --crimson-bright: #d9263c;
+      --crimson-bright: #dc263c;
       --gold: #dfa837;
       --gold-bright: #fad16b;
-      --ink: #152921;
-      --ink-soft: #4e655c;
-      --border: rgba(21, 41, 33, 0.15);
-      --shadow: 0 12px 28px rgba(4, 15, 11, 0.34);
+      --ink: #142820;
+      --ink-soft: #4d645b;
+      --border: rgba(20, 40, 32, 0.16);
+      --shadow: 0 12px 28px rgba(4, 15, 11, 0.36);
       --font-display: Georgia, "Times New Roman", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -36,9 +36,9 @@
       color: var(--ink);
       background-color: var(--pine-deep);
       background-image:
-        radial-gradient(circle at 14% 8%, rgba(250, 209, 107, 0.18), transparent 42%),
-        radial-gradient(circle at 86% 12%, rgba(217, 38, 60, 0.18), transparent 44%),
-        linear-gradient(180deg, #103227 0%, #071812 100%);
+        radial-gradient(circle at 15% 8%, rgba(250, 209, 107, 0.18), transparent 42%),
+        radial-gradient(circle at 86% 12%, rgba(220, 38, 60, 0.18), transparent 44%),
+        linear-gradient(180deg, #103327 0%, #061711 100%);
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
@@ -136,66 +136,6 @@
       color: #1c1102;
     }
 
-    /* Non-blocking compact welcome strip */
-    .welcome-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 11px;
-      border-radius: 13px;
-      background: var(--pine);
-      color: var(--cream);
-      border: 1px solid rgba(250, 209, 107, 0.55);
-      cursor: pointer;
-      transition: opacity 280ms ease, max-height 320ms ease, padding 280ms ease, margin 280ms ease;
-      max-height: 84px;
-      opacity: 1;
-      overflow: hidden;
-    }
-
-    .welcome-strip.dismissed {
-      max-height: 0;
-      padding-top: 0;
-      padding-bottom: 0;
-      opacity: 0;
-      pointer-events: none;
-      border-width: 0;
-    }
-
-    .welcome-text {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .welcome-kicker {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-    }
-
-    .welcome-sub {
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--cream);
-    }
-
-    .welcome-tag {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: rgba(250, 209, 107, 0.18);
-      color: var(--gold-bright);
-      flex-shrink: 0;
-    }
-
     .mode-bar {
       display: flex;
       gap: 6px;
@@ -213,7 +153,7 @@
       padding: 0 11px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       color: var(--ink);
       font-size: 12px;
       font-weight: 700;
@@ -227,7 +167,7 @@
     }
 
     .mode-pill:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .mode-pill.active {
@@ -249,7 +189,7 @@
       gap: 8px;
       padding: 8px 11px;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.75);
       border: 1px solid var(--border);
     }
 
@@ -348,7 +288,7 @@
     }
 
     .btn-mini:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .controls {
@@ -406,7 +346,7 @@
     }
 
     .btn-sec:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     .btn-sec.accent {
@@ -496,7 +436,7 @@
     .status-note {
       padding: 7px 10px;
       border-radius: 10px;
-      background: rgba(31, 122, 76, 0.14);
+      background: rgba(28, 124, 76, 0.14);
       color: #124b2e;
       font-size: 11.5px;
       font-weight: 700;
@@ -531,22 +471,14 @@
         </div>
       </div>
 
-      <div id="welcomeStrip" class="welcome-strip" role="button" tabindex="0" title="Tap to dismiss welcome banner">
-        <div class="welcome-text">
-          <span class="welcome-kicker">Kozan Christmas Party • Human Verification Portal</span>
-          <span class="welcome-sub">Festive booth ready — tap any filter or snap a keepsake photo.</span>
-        </div>
-        <span class="welcome-tag">Ready</span>
-      </div>
-
       <nav id="modeBar" class="mode-bar" aria-label="Party Booth Modes"></nav>
 
       <div class="mode-banner">
         <div>
           <div id="modeTitle" class="mode-banner-title">Naughty / Nice Scanner</div>
-          <p id="modeDesc" class="mode-banner-desc">Press Scan Now to sweep the camera feed and randomly lock in a verdict.</p>
+          <p id="modeDesc" class="mode-banner-desc">Press Scan Now to sweep a festive scanner beam and lock in a verdict.</p>
         </div>
-        <span id="hudChip" class="hud-chip">IDLE</span>
+        <span id="hudChip" class="hud-chip">READY</span>
       </div>
     </header>
 
@@ -602,12 +534,12 @@
       const KIT_MODES = ["naughty-nice", "snowball-tap", "naughty-elf", "snowglobe", "grinch"];
 
       const VERDICTS = [
+        "NICE LIST CONFIRMED",
+        "NAUGHTY LIST — COAL INCOMING",
+        "CERTIFIED FESTIVE HUMAN",
+        "EGGNOG OVERDOSE",
         "NICE LIST (BARELY)",
-        "SUSPICIOUS EGGNOG INTAKE",
-        "CERTIFIED HUMAN",
-        "FESTIVE WILDCARD",
-        "NAUGHTY — COOKIE HEIST",
-        "NICE — EXCESSIVE SPARKLE"
+        "COOKIE HEIST SUSPECT"
       ];
 
       const MODE_META = {
@@ -676,7 +608,7 @@
           "</svg>",
         elf:
           '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<path d="M5 12L12 4L20 9L16 14H5Z" fill="#1f7a4c" stroke="#14532d" stroke-width="1.6" stroke-linejoin="round"/>' +
+          '<path d="M5 12L12 4L20 9L16 14H5Z" fill="#1c7c4c" stroke="#14532d" stroke-width="1.6" stroke-linejoin="round"/>' +
           '<circle cx="19.5" cy="9" r="2.2" fill="#fad16b"/>' +
           '<circle cx="12" cy="16.5" r="4.5" fill="#fbd3b6" stroke="#7c3f24" stroke-width="1.5"/>' +
           "</svg>",
@@ -701,7 +633,6 @@
         logoSlot: document.getElementById("logoSlot"),
         progressPill: document.getElementById("progressPill"),
         progressText: document.getElementById("progressText"),
-        welcomeStrip: document.getElementById("welcomeStrip"),
         modeBar: document.getElementById("modeBar"),
         modeTitle: document.getElementById("modeTitle"),
         modeDesc: document.getElementById("modeDesc"),
@@ -737,8 +668,8 @@
         scanner: {
           scanning: false,
           scanStartMs: 0,
-          scanDurationMs: 1100,
-          beamYRatio: 0.2,
+          scanDurationMs: 1050,
+          beamYRatio: 0.24,
           verdict: ""
         },
         snowballs: {
@@ -748,12 +679,17 @@
         },
         elf: {
           score: 0,
+          combo: 0,
           round: 1,
           secondsLeft: 20,
           xRatio: 0.5,
           yRatio: 0.45,
           visible: true,
           hopAtMs: 0,
+          spawnedAtMs: 0,
+          caughtAnimUntilMs: 0,
+          caughtXRatio: 0.5,
+          caughtYRatio: 0.45,
           lastSecTickMs: 0,
           popMsg: "",
           popUntilMs: 0
@@ -780,165 +716,19 @@
         return SVG_ICONS[name] || SVG_ICONS.crown;
       }
 
-      function loadVisited() {
-        const base = {
-          "naughty-nice": false,
-          "snowball-tap": false,
-          "naughty-elf": false,
-          "snowglobe": false,
-          "grinch": false
-        };
-        try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return base;
-          const parsed = JSON.parse(raw);
-          KIT_MODES.forEach(function (k) {
-            base[k] = Boolean(parsed && parsed[k]);
-          });
-        } catch (_err) {
-          // Ignore storage restrictions
-        }
-        return base;
+      function easeOutBack(t) {
+        const c = Math.max(0, Math.min(1, t));
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
       }
 
-      function saveVisited() {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.visited));
-        } catch (_err) {
-          // Ignore storage restrictions
-        }
+      function easeOutCubic(t) {
+        const c = Math.max(0, Math.min(1, t));
+        return 1 - Math.pow(1 - c, 3);
       }
 
-      function countVisited() {
-        return KIT_MODES.filter(function (k) {
-          return Boolean(state.visited[k]);
-        }).length;
-      }
-
-      function isUltimateUnlocked() {
-        return countVisited() >= KIT_MODES.length;
-      }
-
-      function parseInitialMode() {
-        try {
-          const params = new URLSearchParams(window.location.search || "");
-          const raw = (params.get("item") || "").toLowerCase().trim();
-          if (KIT_MODES.indexOf(raw) !== -1) {
-            return raw;
-          }
-          if (raw === "ultimate") {
-            return "ultimate";
-          }
-        } catch (_err) {
-          // Default to naughty-nice
-        }
-        return "naughty-nice";
-      }
-
-      function dismissWelcome() {
-        if (dom.welcomeStrip) {
-          dom.welcomeStrip.classList.add("dismissed");
-        }
-      }
-
-      function initGlobeParticles() {
-        const list = [];
-        for (let i = 0; i < 64; i++) {
-          list.push({
-            u: Math.random(),
-            v: Math.random(),
-            r: 2.2 + (i % 4) * 1.15,
-            speed: 0.14 + (i % 5) * 0.05,
-            swayPhase: Math.random() * Math.PI * 2
-          });
-        }
-        state.globe.flakes = list;
-      }
-
-      function startScan(nowMs) {
-        const t = typeof nowMs === "number" ? nowMs : performance.now();
-        state.scanner.scanning = true;
-        state.scanner.scanStartMs = t;
-        state.scanner.verdict = "";
-        renderModeActions();
-      }
-
-      function throwSnowballTo(targetXRatio, targetYRatio, nowMs) {
-        const t = typeof nowMs === "number" ? nowMs : performance.now();
-        const tx = Math.max(0.14, Math.min(0.86, targetXRatio));
-        const ty = Math.max(0.18, Math.min(0.8, targetYRatio));
-        const startX = 0.5 + (Math.random() - 0.5) * 0.28;
-        const startY = 0.92;
-        state.snowballs.projectiles.push({
-          startX: startX,
-          startY: startY,
-          targetX: tx,
-          targetY: ty,
-          startMs: t,
-          durationMs: 360
-        });
-      }
-
-      function throwVolley() {
-        const now = performance.now();
-        const pts = [
-          [0.28, 0.36],
-          [0.5, 0.28],
-          [0.72, 0.42],
-          [0.42, 0.56],
-          [0.62, 0.5]
-        ];
-        pts.forEach(function (pair, idx) {
-          window.setTimeout(function () {
-            if (state.mode === "snowball-tap") {
-              throwSnowballTo(pair[0], pair[1], performance.now());
-            }
-          }, idx * 85);
-        });
-        state.snowballs.lastVolleyMs = now;
-      }
-
-      function clearSnowballs() {
-        state.snowballs.hits = 0;
-        state.snowballs.projectiles = [];
-        state.snowballs.splats = [];
-        updateHudChip();
-      }
-
-      function hopElf(nowMs) {
-        const t = typeof nowMs === "number" ? nowMs : performance.now();
-        state.elf.xRatio = 0.2 + Math.random() * 0.6;
-        state.elf.yRatio = 0.24 + Math.random() * 0.48;
-        state.elf.visible = true;
-        state.elf.hopAtMs = t + 1150;
-      }
-
-      function startElfRound(nowMs) {
-        const t = typeof nowMs === "number" ? nowMs : performance.now();
-        state.elf.score = 0;
-        state.elf.round += 1;
-        state.elf.secondsLeft = 20;
-        state.elf.lastSecTickMs = t;
-        state.elf.popMsg = "";
-        state.elf.popUntilMs = 0;
-        hopElf(t);
-        updateHudChip();
-      }
-
-      function shakeGlobe(boost) {
-        const now = performance.now();
-        state.globe.storm = Math.min(1, Math.max(state.globe.storm + (boost || 0.72), 0.85));
-        state.globe.shakeUntilMs = now + 2200;
-        updateHudChip();
-      }
-
-      function calmGlobe() {
-        state.globe.storm = 0.12;
-        state.globe.shakeUntilMs = 0;
-        updateHudChip();
-      }
-
-      function playGrinchStinger() {
+      function playSound(kind) {
         if (!state.grinch.soundOn) return;
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -953,30 +743,211 @@
           const now = actx.currentTime;
           const osc = actx.createOscillator();
           const gain = actx.createGain();
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(175, now);
-          osc.frequency.exponentialRampToValueAtTime(660, now + 0.14);
-          osc.frequency.exponentialRampToValueAtTime(140, now + 0.42);
 
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.12, now + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
-
-          osc.connect(gain);
-          gain.connect(actx.destination);
-          osc.start(now);
-          osc.stop(now + 0.45);
+          if (kind === "scare") {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(155, now);
+            osc.frequency.exponentialRampToValueAtTime(520, now + 0.18);
+            osc.frequency.exponentialRampToValueAtTime(92, now + 0.55);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+            osc.connect(gain);
+            gain.connect(actx.destination);
+            osc.start(now);
+            osc.stop(now + 0.6);
+          } else if (kind === "catch") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(540, now);
+            osc.frequency.exponentialRampToValueAtTime(980, now + 0.14);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.connect(gain);
+            gain.connect(actx.destination);
+            osc.start(now);
+            osc.stop(now + 0.17);
+          } else if (kind === "splat") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(240, now);
+            osc.frequency.exponentialRampToValueAtTime(85, now + 0.1);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.connect(gain);
+            gain.connect(actx.destination);
+            osc.start(now);
+            osc.stop(now + 0.13);
+          } else if (kind === "scan") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(660, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.connect(gain);
+            gain.connect(actx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+          }
         } catch (_err) {
-          // Ignore audio errors safely
+          // Safe ignore when audio is restricted
         }
+      }
+
+      function loadVisited() {
+        const fallback = {
+          "naughty-nice": false,
+          "snowball-tap": false,
+          "naughty-elf": false,
+          "snowglobe": false,
+          "grinch": false
+        };
+        try {
+          if (typeof window.localStorage === "undefined") return fallback;
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return fallback;
+          KIT_MODES.forEach(function (k) {
+            fallback[k] = Boolean(parsed[k]);
+          });
+        } catch (_err) {
+          // Ignore storage restrictions
+        }
+        return fallback;
+      }
+
+      function saveVisited() {
+        try {
+          if (typeof window.localStorage === "undefined") return;
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.visited));
+        } catch (_err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function countVisited() {
+        let n = 0;
+        KIT_MODES.forEach(function (k) {
+          if (state.visited[k]) n += 1;
+        });
+        return n;
+      }
+
+      function isUltimateUnlocked() {
+        return countVisited() >= KIT_MODES.length;
+      }
+
+      function parseInitialMode() {
+        try {
+          const params = new URLSearchParams(window.location.search || "");
+          const item = (params.get("item") || "").trim().toLowerCase();
+          if (KIT_MODES.indexOf(item) !== -1) return item;
+          if (item === "ultimate" && isUltimateUnlocked()) return "ultimate";
+        } catch (_err) {
+          // Default to naughty-nice
+        }
+        return "naughty-nice";
+      }
+
+      function initGlobeParticles() {
+        const list = [];
+        for (let i = 0; i < 72; i++) {
+          list.push({
+            u: (i * 0.137) % 1,
+            v: (i * 0.293) % 1,
+            r: 2.2 + (i % 4) * 1.15,
+            speed: 0.14 + (i % 5) * 0.04,
+            swayPhase: i * 0.85
+          });
+        }
+        state.globe.flakes = list;
+      }
+
+      function startScan(nowMs) {
+        playSound("scan");
+        state.scanner.scanning = true;
+        state.scanner.scanStartMs = typeof nowMs === "number" ? nowMs : performance.now();
+        renderModeActions();
+        updateHudChip();
+      }
+
+      function throwSnowballTo(targetX, targetY, nowMs) {
+        const t = typeof nowMs === "number" ? nowMs : performance.now();
+        const sideLeft = state.snowballs.projectiles.length % 2 === 0;
+        state.snowballs.projectiles.push({
+          startX: sideLeft ? 0.16 : 0.84,
+          startY: 0.94,
+          targetX: Math.max(0.12, Math.min(0.88, targetX)),
+          targetY: Math.max(0.16, Math.min(0.82, targetY)),
+          startMs: t,
+          durationMs: 300
+        });
+      }
+
+      function throwVolley() {
+        const now = performance.now();
+        const targets = [
+          [0.26, 0.34],
+          [0.5, 0.28],
+          [0.74, 0.36],
+          [0.36, 0.56],
+          [0.64, 0.54]
+        ];
+        targets.forEach(function (pt, idx) {
+          window.setTimeout(function () {
+            if (state.mode === "snowball-tap") {
+              throwSnowballTo(pt[0], pt[1], performance.now());
+            }
+          }, idx * 85);
+        });
+        if (now > 0) updateHudChip();
+      }
+
+      function clearSnowballs() {
+        state.snowballs.projectiles = [];
+        state.snowballs.splats = [];
+        state.snowballs.hits = 0;
+        updateHudChip();
+      }
+
+      function hopElf(nowMs) {
+        const t = typeof nowMs === "number" ? nowMs : performance.now();
+        state.elf.xRatio = 0.2 + Math.random() * 0.6;
+        state.elf.yRatio = 0.26 + Math.random() * 0.44;
+        state.elf.visible = true;
+        state.elf.spawnedAtMs = t;
+        state.elf.hopAtMs = t + 1150;
+      }
+
+      function startElfRound(nowMs) {
+        const t = typeof nowMs === "number" ? nowMs : performance.now();
+        state.elf.score = 0;
+        state.elf.combo = 0;
+        state.elf.round += 1;
+        state.elf.secondsLeft = 20;
+        state.elf.lastSecTickMs = t;
+        state.elf.caughtAnimUntilMs = 0;
+        state.elf.popMsg = "";
+        state.elf.popUntilMs = 0;
+        hopElf(t);
+        updateHudChip();
+      }
+
+      function shakeGlobe(boost) {
+        const now = performance.now();
+        state.globe.storm = Math.min(1, Math.max(state.globe.storm + (boost || 0.5), 0.65));
+        state.globe.shakeUntilMs = now + 900;
+        updateHudChip();
+      }
+
+      function calmGlobe() {
+        state.globe.storm = 0.14;
+        state.globe.shakeUntilMs = 0;
+        updateHudChip();
       }
 
       function resetGrinchCheer(nowMs) {
         const t = typeof nowMs === "number" ? nowMs : performance.now();
         state.grinch.scared = false;
         state.grinch.cheerStartMs = t;
-        state.grinch.scareDelayMs = 2700;
-        state.grinch.scareStartMs = 0;
         renderModeActions();
         updateHudChip();
       }
@@ -985,7 +956,7 @@
         const t = typeof nowMs === "number" ? nowMs : performance.now();
         state.grinch.scared = true;
         state.grinch.scareStartMs = t;
-        playGrinchStinger();
+        playSound("scare");
         renderModeActions();
         updateHudChip();
       }
@@ -1001,9 +972,7 @@
         }
 
         const now = performance.now();
-        if (nextMode === "naughty-nice" && !state.scanner.verdict && !state.scanner.scanning) {
-          state.scanner.beamYRatio = 0.25;
-        } else if (nextMode === "naughty-elf") {
+        if (nextMode === "naughty-elf") {
           state.elf.lastSecTickMs = now;
           if (!state.elf.visible) hopElf(now);
         } else if (nextMode === "snowglobe") {
@@ -1228,9 +1197,10 @@
         if (state.mode === "snowball-tap") {
           const nextProj = [];
           state.snowballs.projectiles.forEach(function (pr) {
-            const p = (nowMs - pr.startMs) / pr.durationMs;
-            if (p >= 1) {
+            const rawP = Math.min(1, Math.max(0, (nowMs - pr.startMs) / pr.durationMs));
+            if (rawP >= 1) {
               state.snowballs.hits += 1;
+              playSound("splat");
               state.snowballs.splats.push({
                 xRatio: pr.targetX,
                 yRatio: pr.targetY,
@@ -1264,7 +1234,7 @@
 
         if (state.mode === "snowglobe") {
           if (nowMs > state.globe.shakeUntilMs) {
-            state.globe.storm = Math.max(0.14, state.globe.storm - 0.006);
+            state.globe.storm = Math.max(0.14, state.globe.storm - 0.005);
           }
         }
 
@@ -1306,174 +1276,418 @@
           }
           ctx.drawImage(dom.cameraVideo, sx, sy, sw, sh, 0, 0, w, h);
         } else {
-          // Animated holiday room simulation feed
+          // Festive simulated holiday scene fallback
           const grad = ctx.createLinearGradient(0, 0, 0, h);
-          grad.addColorStop(0, "#174636");
-          grad.addColorStop(0.55, "#0e2f24");
+          grad.addColorStop(0, "#174837");
+          grad.addColorStop(0.58, "#0e2f24");
           grad.addColorStop(1, "#081b15");
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
 
-          // Warm string lights along top
           const s = w / 720;
-          ctx.strokeStyle = "#29463b";
+          ctx.strokeStyle = "#2b4d40";
           ctx.lineWidth = 3 * s;
           ctx.beginPath();
           ctx.moveTo(24 * s, 54 * s);
           ctx.quadraticCurveTo(w / 2, 86 * s, w - 24 * s, 54 * s);
           ctx.stroke();
 
-          const bulbColors = ["#fad16b", "#ef4444", "#4ade80", "#60a5fa", "#f472b6"];
-          for (let b = 0; b < 9; b++) {
-            const t = b / 8;
-            const bx = (36 + t * (w - 72)) * s;
-            const by = (54 + 4 * t * (1 - t) * 32) * s;
-            const glow = 0.65 + 0.35 * Math.sin(timeSec * 3 + b);
-            ctx.save();
-            ctx.globalAlpha = glow;
-            ctx.fillStyle = bulbColors[b % bulbColors.length];
+          const bulbColors = ["#f87171", "#fde047", "#4ade80", "#60a5fa"];
+          for (let i = 0; i < 9; i++) {
+            const t = (i + 1) / 10;
+            const bx = 24 * s + t * (w - 48 * s);
+            const by = (1 - t) * (1 - t) * 54 * s + 2 * (1 - t) * t * 86 * s + t * t * 54 * s;
+            const pulse = 0.72 + 0.28 * Math.sin(timeSec * 3.2 + i);
+            ctx.fillStyle = bulbColors[i % bulbColors.length];
+            ctx.globalAlpha = pulse;
             ctx.beginPath();
-            ctx.ellipse(bx, by + 8 * s, 6.5 * s, 9 * s, 0, 0, Math.PI * 2);
+            ctx.arc(bx, by + 5 * s, 6.5 * s, 0, Math.PI * 2);
             ctx.fill();
-            ctx.restore();
           }
+          ctx.globalAlpha = 1;
 
-          // Cozy room glow & festive silhouette
-          const cx = w * 0.5;
-          const cy = h * 0.5 + Math.sin(timeSec * 2) * 5 * s;
-          ctx.fillStyle = "rgba(250, 209, 107, 0.08)";
+          // Cozy tree silhouette in simulated room
+          ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
           ctx.beginPath();
-          ctx.arc(cx, cy, w * 0.27, 0, Math.PI * 2);
+          ctx.arc(w * 0.5, h * 0.44, 155 * s, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = "rgba(252, 246, 232, 0.14)";
+          ctx.fillStyle = "#16533c";
           ctx.beginPath();
-          ctx.arc(cx, cy - 36 * s, 56 * s, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.beginPath();
-          ctx.ellipse(cx, cy + 56 * s, 102 * s, 64 * s, 0, Math.PI, Math.PI * 2);
+          ctx.moveTo(w * 0.5, h * 0.29);
+          ctx.lineTo(w * 0.34, h * 0.48);
+          ctx.lineTo(w * 0.66, h * 0.48);
+          ctx.closePath();
           ctx.fill();
 
-          ctx.fillStyle = "rgba(252, 246, 232, 0.85)";
-          ctx.font = "bold " + Math.round(16 * s) + "px Georgia, serif";
-          ctx.textAlign = "center";
-          ctx.fillText("KOZAN HOLIDAY LOUNGE SIM", cx, h * 0.66);
+          ctx.fillStyle = "#1c684b";
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5, h * 0.37);
+          ctx.lineTo(w * 0.3, h * 0.59);
+          ctx.lineTo(w * 0.7, h * 0.59);
+          ctx.closePath();
+          ctx.fill();
 
-          ctx.fillStyle = "rgba(252, 246, 232, 0.65)";
-          ctx.font = Math.round(12.5 * s) + "px sans-serif";
-          ctx.fillText("Tap Enable Camera for live lens or play right here", cx, h * 0.7);
+          ctx.fillStyle = "#5c3419";
+          ctx.fillRect(w * 0.465, h * 0.59, w * 0.07, h * 0.07);
         }
         ctx.restore();
       }
 
-      function drawElfProp(ctx, cx, cy, size, timeSec) {
+      /* Tall pointed-hat red elf inspired by classic holiday shelf elf illustration */
+      function drawElfProp(ctx, cx, cy, size, timeSec, nowMs) {
+        const age = Math.max(0, (nowMs - state.elf.spawnedAtMs) / 240);
+        const pop = easeOutBack(age);
+        const sqX = pop * (1 + Math.sin(timeSec * 11) * 0.05);
+        const sqY = pop * (1 - Math.sin(timeSec * 11) * 0.05);
+
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(Math.sin(timeSec * 8) * 0.09);
+        ctx.rotate(Math.sin(timeSec * 7.5) * 0.08);
+        ctx.scale(sqX, sqY);
 
-        // Elf hat
-        ctx.fillStyle = "#1f7a4c";
-        ctx.strokeStyle = "#14532d";
-        ctx.lineWidth = Math.max(2, size * 0.03);
+        const outline = Math.max(2.5, size * 0.032);
+        ctx.strokeStyle = "#1b1614";
+        ctx.lineWidth = outline;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        // Tall pointed red hat
+        ctx.fillStyle = "#c9241e";
         ctx.beginPath();
-        ctx.moveTo(-size * 0.44, -size * 0.05);
-        ctx.lineTo(0, -size * 0.58);
-        ctx.lineTo(size * 0.48, -size * 0.16);
+        ctx.moveTo(-size * 0.2, -size * 0.14);
+        ctx.lineTo(0, -size * 0.72);
+        ctx.lineTo(size * 0.2, -size * 0.14);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        // Hat bell
-        ctx.fillStyle = "#fad16b";
-        ctx.beginPath();
-        ctx.arc(size * 0.48, -size * 0.16, size * 0.09, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Face
-        ctx.fillStyle = "#fbd3b6";
-        ctx.beginPath();
-        ctx.arc(0, size * 0.12, size * 0.28, 0, Math.PI * 2);
+        // White hat trim
+        ctx.fillStyle = "#f8fafc";
+        roundRect(ctx, -size * 0.23, -size * 0.17, size * 0.46, size * 0.11, size * 0.05);
         ctx.fill();
         ctx.stroke();
 
-        // Mischievous grin & eyes
-        ctx.fillStyle = "#152921";
+        // Ears & head
+        ctx.fillStyle = "#f3c5a2";
         ctx.beginPath();
-        ctx.arc(-size * 0.1, size * 0.09, size * 0.036, 0, Math.PI * 2);
-        ctx.arc(size * 0.1, size * 0.09, size * 0.036, 0, Math.PI * 2);
+        ctx.ellipse(-size * 0.23, size * 0.01, size * 0.065, size * 0.05, 0, 0, Math.PI * 2);
+        ctx.ellipse(size * 0.23, size * 0.01, size * 0.065, size * 0.05, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, size * 0.01, size * 0.18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Eyes & smile
+        ctx.fillStyle = "#1b1614";
+        ctx.beginPath();
+        ctx.arc(-size * 0.065, size * 0.01, size * 0.024, 0, Math.PI * 2);
+        ctx.arc(size * 0.065, size * 0.01, size * 0.024, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = "#b81d30";
-        ctx.lineWidth = Math.max(2, size * 0.028);
         ctx.beginPath();
-        ctx.arc(0, size * 0.16, size * 0.12, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.arc(0, size * 0.065, size * 0.065, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        // Jagged white collar & red body
+        ctx.fillStyle = "#c9241e";
+        ctx.beginPath();
+        ctx.moveTo(-size * 0.16, size * 0.18);
+        ctx.lineTo(-size * 0.28, size * 0.44);
+        ctx.lineTo(-size * 0.16, size * 0.48);
+        ctx.lineTo(-size * 0.11, size * 0.34);
+        ctx.lineTo(-size * 0.14, size * 0.68);
+        ctx.lineTo(-size * 0.04, size * 0.68);
+        ctx.lineTo(0, size * 0.48);
+        ctx.lineTo(size * 0.04, size * 0.68);
+        ctx.lineTo(size * 0.14, size * 0.68);
+        ctx.lineTo(size * 0.11, size * 0.34);
+        ctx.lineTo(size * 0.16, size * 0.48);
+        ctx.lineTo(size * 0.28, size * 0.44);
+        ctx.lineTo(size * 0.16, size * 0.18);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.moveTo(-size * 0.17, size * 0.18);
+        ctx.lineTo(-size * 0.08, size * 0.24);
+        ctx.lineTo(0, size * 0.18);
+        ctx.lineTo(size * 0.08, size * 0.24);
+        ctx.lineTo(size * 0.17, size * 0.18);
+        ctx.lineTo(size * 0.05, size * 0.29);
+        ctx.lineTo(0, size * 0.23);
+        ctx.lineTo(-size * 0.05, size * 0.29);
+        ctx.closePath();
+        ctx.fill();
         ctx.stroke();
 
         ctx.restore();
       }
 
-      function drawGrinchProp(ctx, cx, cy, size, angle) {
+      /* Green cartoon Grinch in red Santa suit with white fur trim and leaning hat */
+      function drawGrinchProp(ctx, cx, cy, size, angle, scaleMult) {
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(angle || 0);
+        ctx.scale(scaleMult || 1, scaleMult || 1);
 
         const r = size * 0.36;
-        // Grinch green head
-        ctx.fillStyle = "#65c93b";
-        ctx.strokeStyle = "#1c4a12";
-        ctx.lineWidth = Math.max(3, size * 0.025);
-        ctx.beginPath();
-        ctx.ellipse(0, size * 0.04, r * 0.88, r * 1.05, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        const lw = Math.max(3, size * 0.024);
+        ctx.strokeStyle = "#141b14";
+        ctx.lineWidth = lw;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
 
-        // Tilted Santa cap
-        ctx.fillStyle = "#d9263c";
+        // Leaning Santa hat & white pom-pom
+        ctx.fillStyle = "#c91d2e";
         ctx.beginPath();
-        ctx.moveTo(-r * 0.85, -r * 0.55);
-        ctx.quadraticCurveTo(-r * 0.1, -r * 1.45, r * 0.95, -r * 0.95);
-        ctx.lineTo(r * 0.55, -r * 0.45);
+        ctx.moveTo(-r * 0.72, -r * 0.62);
+        ctx.quadraticCurveTo(-r * 0.2, -r * 1.62, r * 0.96, -r * 1.18);
+        ctx.quadraticCurveTo(r * 1.24, -r * 1.05, r * 1.12, -r * 0.72);
+        ctx.lineTo(r * 0.86, -r * 0.78);
+        ctx.quadraticCurveTo(r * 0.92, -r * 1.05, r * 0.28, -r * 0.62);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = "#fcf6e8";
+        ctx.fillStyle = "#f8fafc";
         ctx.beginPath();
-        ctx.arc(r * 0.96, -r * 0.95, r * 0.17, 0, Math.PI * 2);
+        ctx.arc(r * 1.08, -r * 0.62, r * 0.21, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
-        // Mischievous slanted brows & yellow/red eyes
-        ctx.strokeStyle = "#1c4a12";
-        ctx.lineWidth = Math.max(3, size * 0.03);
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.65, -r * 0.34);
-        ctx.lineTo(-r * 0.1, -r * 0.12);
-        ctx.moveTo(r * 0.65, -r * 0.34);
-        ctx.lineTo(r * 0.1, -r * 0.12);
+        // Hat fur band
+        ctx.fillStyle = "#f8fafc";
+        roundRect(ctx, -r * 0.86, -r * 0.68, r * 1.72, r * 0.24, r * 0.12);
+        ctx.fill();
         ctx.stroke();
 
-        [-r * 0.34, r * 0.34].forEach(function (ex) {
-          ctx.fillStyle = "#fef08a";
+        // Grinch head & fur tufts
+        ctx.fillStyle = "#7ec82d";
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.72, -r * 0.44);
+        ctx.lineTo(-r * 0.95, -r * 0.32);
+        ctx.lineTo(-r * 0.78, -r * 0.18);
+        ctx.lineTo(-r * 1.02, -r * 0.04);
+        ctx.lineTo(-r * 0.76, r * 0.12);
+        ctx.quadraticCurveTo(-r * 0.56, r * 0.76, 0, r * 0.92);
+        ctx.quadraticCurveTo(r * 0.56, r * 0.76, r * 0.76, r * 0.12);
+        ctx.lineTo(r * 1.02, -r * 0.04);
+        ctx.lineTo(r * 0.78, -r * 0.18);
+        ctx.lineTo(r * 0.95, -r * 0.32);
+        ctx.lineTo(r * 0.72, -r * 0.44);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Slanted brows & yellow eyes with red pupils
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.62, -r * 0.28);
+        ctx.lineTo(-r * 0.1, -r * 0.08);
+        ctx.moveTo(r * 0.62, -r * 0.28);
+        ctx.lineTo(r * 0.1, -r * 0.08);
+        ctx.stroke();
+
+        [-r * 0.32, r * 0.32].forEach(function (ex) {
+          ctx.fillStyle = "#facc15";
           ctx.beginPath();
-          ctx.arc(ex, -r * 0.06, r * 0.18, 0, Math.PI * 2);
+          ctx.ellipse(ex, -r * 0.03, r * 0.2, r * 0.12, ex < 0 ? 0.2 : -0.2, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
 
           ctx.fillStyle = "#dc2626";
           ctx.beginPath();
-          ctx.arc(ex, -r * 0.06, r * 0.07, 0, Math.PI * 2);
+          ctx.arc(ex, -r * 0.03, r * 0.065, 0, Math.PI * 2);
           ctx.fill();
         });
 
-        // Wide mischievous Grinch grin
-        ctx.fillStyle = "#152921";
+        // Nose & sly grin
+        ctx.fillStyle = "#5aa318";
         ctx.beginPath();
-        ctx.moveTo(-r * 0.62, r * 0.32);
-        ctx.quadraticCurveTo(0, r * 0.86, r * 0.62, r * 0.32);
-        ctx.quadraticCurveTo(0, r * 0.52, -r * 0.62, r * 0.32);
+        ctx.ellipse(0, r * 0.16, r * 0.14, r * 0.09, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.58, r * 0.24);
+        ctx.quadraticCurveTo(0, r * 0.84, r * 0.58, r * 0.24);
+        ctx.stroke();
+
+        // Red Santa suit torso, arms akimbo & white fur trim
+        ctx.fillStyle = "#c91d2e";
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.52, r * 0.84);
+        ctx.lineTo(-r * 1.24, r * 1.25);
+        ctx.lineTo(-r * 0.82, r * 1.48);
+        ctx.lineTo(-r * 0.68, r * 1.98);
+        ctx.lineTo(r * 0.68, r * 1.98);
+        ctx.lineTo(r * 0.82, r * 1.48);
+        ctx.lineTo(r * 1.24, r * 1.25);
+        ctx.lineTo(r * 0.52, r * 0.84);
         ctx.closePath();
         ctx.fill();
+        ctx.stroke();
+
+        // Green hands
+        ctx.fillStyle = "#7ec82d";
+        ctx.beginPath();
+        ctx.arc(-r * 0.88, r * 1.42, r * 0.16, 0, Math.PI * 2);
+        ctx.arc(r * 0.88, r * 1.42, r * 0.16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // White collar & bottom trim
+        ctx.fillStyle = "#f8fafc";
+        roundRect(ctx, -r * 0.64, r * 0.78, r * 1.28, r * 0.22, r * 0.11);
+        ctx.fill();
+        ctx.stroke();
+        roundRect(ctx, -r * 0.76, r * 1.84, r * 1.52, r * 0.22, r * 0.11);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      /* Vintage snow globe with pine trees, snowy cabin & dark base */
+      function drawSnowGlobeScene(ctx, cx, cy, r, s, timeSec, nowMs) {
+        const shakeDecay = state.globe.shakeUntilMs > nowMs
+          ? Math.min(1, (state.globe.shakeUntilMs - nowMs) / 900)
+          : 0;
+        const gsx = Math.sin(nowMs * 0.085) * 10 * s * shakeDecay;
+        const gsy = Math.cos(nowMs * 0.1) * 7 * s * shakeDecay;
+
+        ctx.save();
+        ctx.translate(gsx, gsy);
+
+        // Dark rectangular base
+        const baseW = r * 1.32;
+        const baseH = 38 * s;
+        ctx.fillStyle = "#192e17";
+        ctx.strokeStyle = "#fad16b";
+        ctx.lineWidth = 2.5 * s;
+        roundRect(ctx, cx - baseW / 2, cy + r - 6 * s, baseW, baseH, 5 * s);
+        ctx.fill();
+        ctx.stroke();
+
+        // Clipped snow globe interior
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.clip();
+
+        const skyGrad = ctx.createLinearGradient(0, cy - r, 0, cy + r);
+        skyGrad.addColorStop(0, "#cfe3e1");
+        skyGrad.addColorStop(0.7, "#e5f0ef");
+        skyGrad.addColorStop(1, "#ffffff");
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+
+        // Snow hills
+        ctx.fillStyle = "#b7cfce";
+        ctx.beginPath();
+        ctx.ellipse(cx - r * 0.34, cy + r * 0.22, r * 0.42, r * 0.28, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx + r * 0.34, cy + r * 0.16, r * 0.36, r * 0.24, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pine trees
+        const drawPine = function (px, py, ph) {
+          ctx.fillStyle = "#2d4c26";
+          for (let tier = 0; tier < 3; tier++) {
+            const ty = py - ph * (0.25 + tier * 0.24);
+            const tw = ph * (0.46 - tier * 0.09);
+            ctx.beginPath();
+            ctx.moveTo(px, ty - ph * 0.26);
+            ctx.lineTo(px - tw, ty + ph * 0.08);
+            ctx.lineTo(px + tw, ty + ph * 0.08);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.fillStyle = "#2d4c26";
+          ctx.fillRect(px - ph * 0.06, py - ph * 0.06, ph * 0.12, ph * 0.14);
+        };
+
+        drawPine(cx - r * 0.26, cy + r * 0.56, r * 0.92);
+        drawPine(cx + r * 0.34, cy + r * 0.62, r * 0.76);
+        drawPine(cx - r * 0.22, cy + r * 0.68, r * 0.54);
+
+        // Red snowy cabin
+        const cabW = r * 0.58;
+        const cabH = r * 0.42;
+        const cabX = cx + r * 0.02 - cabW / 2;
+        const cabY = cy + r * 0.14;
+
+        ctx.fillStyle = "#d9452b";
+        ctx.fillRect(cabX, cabY, cabW, cabH);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.moveTo(cabX - cabW * 0.12, cabY + 2 * s);
+        ctx.lineTo(cabX + cabW / 2, cabY - cabH * 0.52);
+        ctx.lineTo(cabX + cabW * 1.12, cabY + 2 * s);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cabin windows
+        ctx.fillStyle = "#fffbeb";
+        ctx.strokeStyle = "#2d4c26";
+        ctx.lineWidth = 2.5 * s;
+        const winW = cabW * 0.24;
+        const winH = cabH * 0.34;
+        roundRect(ctx, cabX + cabW * 0.18, cabY + cabH * 0.28, winW, winH, 2 * s);
+        ctx.fill();
+        ctx.stroke();
+        roundRect(ctx, cabX + cabW * 0.58, cabY + cabH * 0.28, winW, winH, 2 * s);
+        ctx.fill();
+        ctx.stroke();
+
+        // Snowbank
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.moveTo(cx - r * 1.05, cy + r * 0.36);
+        ctx.quadraticCurveTo(cx - r * 0.25, cy + r * 0.24, cx + r * 0.25, cy + r * 0.34);
+        ctx.quadraticCurveTo(cx + r * 0.72, cy + r * 0.24, cx + r * 1.05, cy + r * 0.36);
+        ctx.lineTo(cx + r * 1.05, cy + r * 1.05);
+        ctx.lineTo(cx - r * 1.05, cy + r * 1.05);
+        ctx.closePath();
+        ctx.fill();
+
+        // Swirling multi-depth snow
+        const storm = state.globe.storm;
+        const count = Math.round(28 + storm * 44);
+        for (let i = 0; i < count && i < state.globe.flakes.length; i++) {
+          const fl = state.globe.flakes[i];
+          const fallSpeed = fl.speed * (0.65 + storm * 2.5);
+          const yProg = (fl.v + timeSec * fallSpeed) % 1;
+          const sway = Math.sin(timeSec * (2.6 + storm * 5.2) + fl.swayPhase) * (10 + storm * 26) * s;
+          const fx = cx - r + fl.u * (r * 2) + sway;
+          const fy = cy - r + yProg * (r * 2);
+
+          ctx.fillStyle = i % 3 === 0 ? "#ffffff" : "rgba(255, 255, 255, 0.85)";
+          ctx.beginPath();
+          ctx.arc(fx, fy, fl.r * s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Glass sheen
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.52)";
+        ctx.lineWidth = 7 * s;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(cx, cy, r - 10 * s, -Math.PI * 0.84, -Math.PI * 0.46);
+        ctx.stroke();
+
+        ctx.restore();
+
+        // Outer snow globe dome rim
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 7 * s;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.restore();
@@ -1503,7 +1717,7 @@
         ctx.save();
 
         if (state.mode === "naughty-nice") {
-          ctx.strokeStyle = "#1f7a4c";
+          ctx.strokeStyle = "#1c7c4c";
           ctx.lineWidth = 10 * s;
           roundRect(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 22 * s);
           ctx.stroke();
@@ -1514,9 +1728,9 @@
 
           ctx.save();
           const beamGrad = ctx.createLinearGradient(0, beamY - 22 * s, 0, beamY + 22 * s);
-          beamGrad.addColorStop(0, "rgba(217, 38, 60, 0)");
-          beamGrad.addColorStop(0.5, "rgba(217, 38, 60, 0.72)");
-          beamGrad.addColorStop(1, "rgba(217, 38, 60, 0)");
+          beamGrad.addColorStop(0, "rgba(220, 38, 60, 0)");
+          beamGrad.addColorStop(0.5, "rgba(220, 38, 60, 0.74)");
+          beamGrad.addColorStop(1, "rgba(220, 38, 60, 0)");
           ctx.fillStyle = beamGrad;
           ctx.fillRect(20 * s, beamY - 22 * s, w - 40 * s, 44 * s);
 
@@ -1529,26 +1743,26 @@
           ctx.restore();
 
           if (state.scanner.verdict) {
-            const boxW = Math.min(w - 40 * s, 520 * s);
-            const boxH = 62 * s;
+            const boxW = Math.min(w - 40 * s, 540 * s);
+            const boxH = 64 * s;
             const boxX = (w - boxW) / 2;
             const boxY = h * 0.14;
             roundRect(ctx, boxX, boxY, boxW, boxH, 14 * s);
-            ctx.fillStyle = "rgba(17, 52, 40, 0.94)";
+            ctx.fillStyle = "rgba(16, 51, 39, 0.94)";
             ctx.fill();
             ctx.strokeStyle = "#fad16b";
             ctx.lineWidth = 2.8 * s;
             ctx.stroke();
 
             ctx.fillStyle = "#fad16b";
-            ctx.font = "900 " + Math.round(10.5 * s) + "px sans-serif";
+            ctx.font = "900 " + Math.round(11 * s) + "px sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText("VERIFICATION VERDICT LOCKED", w / 2, boxY + boxH * 0.32);
+            ctx.fillText("SCANNER VERDICT LOCKED", w / 2, boxY + boxH * 0.34);
 
             ctx.fillStyle = "#fcf6e8";
-            ctx.font = "900 " + Math.round(15 * s) + "px Georgia, serif";
-            ctx.fillText(state.scanner.verdict, w / 2, boxY + boxH * 0.68, boxW - 24 * s);
+            ctx.font = "bold " + Math.round(15 * s) + "px Georgia, serif";
+            ctx.fillText(state.scanner.verdict, w / 2, boxY + boxH * 0.7, boxW - 24 * s);
           }
         } else if (state.mode === "snowball-tap") {
           ctx.strokeStyle = "#38bdf8";
@@ -1556,24 +1770,43 @@
           roundRect(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 22 * s);
           ctx.stroke();
 
-          // Flying snowballs
           state.snowballs.projectiles.forEach(function (pr) {
-            const p = Math.min(1, Math.max(0, (nowMs - pr.startMs) / pr.durationMs));
-            const arc = Math.sin(p * Math.PI) * 0.14;
+            const rawP = Math.min(1, Math.max(0, (nowMs - pr.startMs) / pr.durationMs));
+            const p = easeOutCubic(rawP);
+            const arc = Math.sin(rawP * Math.PI) * 0.16;
             const px = (pr.startX + (pr.targetX - pr.startX) * p) * w;
             const py = (pr.startY + (pr.targetY - pr.startY) * p - arc) * h;
-            const rad = (18 - p * 5) * s;
+            const rad = (19 - rawP * 4) * s;
 
+            // Motion trail
+            const trailRaw = Math.max(0, rawP - 0.15);
+            const trailP = easeOutCubic(trailRaw);
+            const trailArc = Math.sin(trailRaw * Math.PI) * 0.16;
+            const tx = (pr.startX + (pr.targetX - pr.startX) * trailP) * w;
+            const ty = (pr.startY + (pr.targetY - pr.startY) * trailP - trailArc) * h;
+            ctx.save();
+            ctx.globalAlpha = 0.42;
+            ctx.fillStyle = "#e0f2fe";
+            ctx.beginPath();
+            ctx.arc(tx, ty, rad * 0.72, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Squash & stretch snowball
+            ctx.save();
+            ctx.translate(px, py);
+            const stretch = 1 + Math.sin(rawP * Math.PI) * 0.16;
+            ctx.scale(stretch, 1 / stretch);
             ctx.fillStyle = "#ffffff";
             ctx.strokeStyle = "#0284c7";
             ctx.lineWidth = 2.5 * s;
             ctx.beginPath();
-            ctx.arc(px, py, rad, 0, Math.PI * 2);
+            ctx.arc(0, 0, rad, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
+            ctx.restore();
           });
 
-          // Snow splats
           state.snowballs.splats.forEach(function (sp) {
             const age = (nowMs - sp.bornMs) / 650;
             const alpha = Math.max(0, 1 - age);
@@ -1596,22 +1829,36 @@
             ctx.restore();
           });
         } else if (state.mode === "naughty-elf") {
-          ctx.strokeStyle = "#1f7a4c";
+          ctx.strokeStyle = "#1c7c4c";
           ctx.lineWidth = 9 * s;
           roundRect(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 22 * s);
           ctx.stroke();
 
+          if (nowMs < state.elf.caughtAnimUntilMs) {
+            const catchP = 1 - (state.elf.caughtAnimUntilMs - nowMs) / 320;
+            const cbx = state.elf.caughtXRatio * w;
+            const cby = state.elf.caughtYRatio * h;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, 1 - catchP);
+            ctx.strokeStyle = "#fad16b";
+            ctx.lineWidth = 4 * s;
+            ctx.beginPath();
+            ctx.arc(cbx, cby, (18 + catchP * 48) * s, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
           if (state.elf.visible) {
             const ex = state.elf.xRatio * w;
             const ey = state.elf.yRatio * h;
-            drawElfProp(ctx, ex, ey, 118 * s, timeSec);
+            drawElfProp(ctx, ex, ey, 145 * s, timeSec, nowMs);
           }
 
           if (nowMs < state.elf.popUntilMs && state.elf.popMsg) {
             ctx.fillStyle = "#fad16b";
-            ctx.strokeStyle = "#152921";
+            ctx.strokeStyle = "#142820";
             ctx.lineWidth = 2.5 * s;
-            const pw = 250 * s;
+            const pw = 270 * s;
             const ph = 36 * s;
             const px = (w - pw) / 2;
             const py = h * 0.13;
@@ -1619,7 +1866,7 @@
             ctx.fill();
             ctx.stroke();
 
-            ctx.fillStyle = "#152921";
+            ctx.fillStyle = "#142820";
             ctx.font = "900 " + Math.round(12.5 * s) + "px sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
@@ -1627,54 +1874,9 @@
           }
         } else if (state.mode === "snowglobe") {
           const cx = w * 0.5;
-          const cy = h * 0.46;
-          const r = Math.min(w, h * 0.78) * 0.44;
-
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.clip();
-
-          const storm = state.globe.storm;
-          const count = Math.round(22 + storm * 42);
-          for (let i = 0; i < count && i < state.globe.flakes.length; i++) {
-            const fl = state.globe.flakes[i];
-            const fallSpeed = fl.speed * (0.65 + storm * 2.4);
-            const yProg = (fl.v + timeSec * fallSpeed) % 1;
-            const sway = Math.sin(timeSec * (2.5 + storm * 5) + fl.swayPhase) * (10 + storm * 24) * s;
-            const fx = cx - r + fl.u * (r * 2) + sway;
-            const fy = cy - r + yProg * (r * 2);
-
-            ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
-            ctx.beginPath();
-            ctx.arc(fx, fy, fl.r * s, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          // Glossy glass highlight arc
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.36)";
-          ctx.lineWidth = 7 * s;
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.arc(cx, cy, r - 12 * s, -Math.PI * 0.82, -Math.PI * 0.45);
-          ctx.stroke();
-          ctx.restore();
-
-          // Snow globe glass rim & wooden base
-          ctx.strokeStyle = "#bae6fd";
-          ctx.lineWidth = 8 * s;
-          ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.stroke();
-
-          const bw = r * 1.15;
-          const bh = 38 * s;
-          roundRect(ctx, cx - bw / 2, cy + r - 10 * s, bw, bh, 12 * s);
-          ctx.fillStyle = "#7c3f1d";
-          ctx.fill();
-          ctx.strokeStyle = "#fad16b";
-          ctx.lineWidth = 2.5 * s;
-          ctx.stroke();
+          const cy = h * 0.45;
+          const r = Math.min(w, h * 0.78) * 0.42;
+          drawSnowGlobeScene(ctx, cx, cy, r, s, timeSec, nowMs);
         } else if (state.mode === "grinch") {
           if (!state.grinch.scared) {
             ctx.strokeStyle = "#fad16b";
@@ -1686,11 +1888,11 @@
             const pct = Math.min(100, Math.round((elapsed / state.grinch.scareDelayMs) * 100));
 
             const cardW = Math.min(w - 44 * s, 460 * s);
-            const cardH = 56 * s;
+            const cardH = 58 * s;
             const cardX = (w - cardW) / 2;
             const cardY = h * 0.14;
             roundRect(ctx, cardX, cardY, cardW, cardH, 13 * s);
-            ctx.fillStyle = "rgba(17, 52, 40, 0.93)";
+            ctx.fillStyle = "rgba(16, 51, 39, 0.94)";
             ctx.fill();
             ctx.strokeStyle = "#fad16b";
             ctx.lineWidth = 2.5 * s;
@@ -1700,22 +1902,22 @@
             ctx.font = "900 " + Math.round(11 * s) + "px sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText("COZY HOLIDAY SPIRIT CHECK", w / 2, cardY + cardH * 0.34);
+            ctx.fillText("COZY HOLIDAY SPIRIT METER", w / 2, cardY + cardH * 0.34);
 
             ctx.fillStyle = "#fcf6e8";
             ctx.font = "bold " + Math.round(12 * s) + "px sans-serif";
-            ctx.fillText("Holiday Cheer Meter: " + pct + "% (Tap for instant surprise)", w / 2, cardY + cardH * 0.7);
+            ctx.fillText("Festive Cheer: " + pct + "% (Tap for instant surprise)", w / 2, cardY + cardH * 0.7);
           } else {
             const ageSec = Math.max(0, (nowMs - state.grinch.scareStartMs) / 1000);
-            const damp = Math.max(0, 1 - ageSec * 1.3);
-            const jx = Math.sin(nowMs * 0.095) * 20 * s * damp;
-            const jy = Math.cos(nowMs * 0.11) * 15 * s * damp;
-            const popScale = 1 + Math.max(0, 0.25 * Math.exp(-ageSec * 5)) + Math.sin(ageSec * 10) * 0.03;
+            const damp = Math.max(0, 1 - ageSec * 1.25);
+            const jx = Math.sin(nowMs * 0.095) * 22 * s * damp;
+            const jy = Math.cos(nowMs * 0.11) * 16 * s * damp;
+            const zoom = 1 + Math.max(0, 0.28 * Math.exp(-ageSec * 4.5)) + Math.sin(ageSec * 10) * 0.03;
 
             ctx.save();
             ctx.translate(jx, jy);
 
-            ctx.fillStyle = ageSec < 0.35 ? "rgba(217, 38, 60, 0.36)" : "rgba(101, 201, 59, 0.18)";
+            ctx.fillStyle = ageSec < 0.35 ? "rgba(220, 38, 60, 0.36)" : "rgba(126, 200, 45, 0.18)";
             ctx.fillRect(0, 0, w, h);
 
             ctx.strokeStyle = "#ef4444";
@@ -1726,9 +1928,10 @@
             drawGrinchProp(
               ctx,
               w * 0.5,
-              h * 0.46,
-              310 * s * popScale,
-              Math.sin(nowMs * 0.03) * 0.06 * (0.25 + damp)
+              h * 0.42,
+              275 * s,
+              Math.sin(nowMs * 0.03) * 0.05 * (0.25 + damp),
+              zoom
             );
 
             const alertW = Math.min(w - 40 * s, 450 * s);
@@ -1769,7 +1972,6 @@
             ctx.fill();
           }
 
-          // 100% Verified Human seal badge
           const sealR = 40 * s;
           const sealX = w - 68 * s;
           const sealY = h * 0.2;
@@ -1781,7 +1983,7 @@
           ctx.fill();
           ctx.stroke();
 
-          ctx.fillStyle = "#152921";
+          ctx.fillStyle = "#142820";
           ctx.font = "900 " + Math.round(10 * s) + "px sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -1789,13 +1991,13 @@
           ctx.fillText("VERIFIED", sealX, sealY + 5 * s);
         }
 
-        // Photo booth footer stamp
+        // Footer stamp included in preview & PNG export
         const footH = 72 * s;
         const footW = w - 28 * s;
         const footX = 14 * s;
         const footY = h - footH - 14 * s;
         roundRect(ctx, footX, footY, footW, footH, 14 * s);
-        ctx.fillStyle = "rgba(17, 52, 40, 0.93)";
+        ctx.fillStyle = "rgba(16, 51, 39, 0.94)";
         ctx.fill();
         ctx.strokeStyle = "#fad16b";
         ctx.lineWidth = 2 * s;
@@ -1822,7 +2024,7 @@
         roundRect(ctx, badgeX, badgeY, badgeW, badgeH, 999);
         ctx.fillStyle = "#fad16b";
         ctx.fill();
-        ctx.fillStyle = "#152921";
+        ctx.fillStyle = "#142820";
         ctx.textAlign = "center";
         ctx.fillText(badgeText, badgeX + badgeW / 2, badgeY + badgeH / 2 + 0.5, badgeW - 12 * s);
 
@@ -1843,7 +2045,7 @@
             }
           }
         } catch (_err) {
-          // Keep render loop running cleanly
+          // Keep animation loop running without stalling
         }
         window.requestAnimationFrame(renderFrame);
       }
@@ -1939,10 +2141,18 @@
         } else if (state.mode === "naughty-elf") {
           if (state.elf.visible && state.elf.secondsLeft > 0) {
             const dist = Math.hypot(xRatio - state.elf.xRatio, yRatio - state.elf.yRatio);
-            if (dist <= 0.16) {
+            if (dist <= 0.18) {
               state.elf.score += 1;
-              state.elf.popMsg = "Elf caught! (" + state.elf.score + ")";
+              state.elf.combo += 1;
+              state.elf.caughtXRatio = state.elf.xRatio;
+              state.elf.caughtYRatio = state.elf.yRatio;
+              state.elf.caughtAnimUntilMs = now + 320;
+              state.elf.popMsg =
+                state.elf.combo > 1
+                  ? "Elf caught! (" + state.elf.score + " · " + state.elf.combo + "x)"
+                  : "Elf caught! (" + state.elf.score + ")";
               state.elf.popUntilMs = now + 950;
+              playSound("catch");
               hopElf(now);
               updateHudChip();
             }
@@ -1953,23 +2163,13 @@
           if (!state.grinch.scared) {
             triggerGrinchScare(now);
           } else {
-            playGrinchStinger();
+            playSound("scare");
             state.grinch.scareStartMs = now;
           }
         }
       }
 
       function bindEvents() {
-        if (dom.welcomeStrip) {
-          dom.welcomeStrip.addEventListener("click", dismissWelcome);
-          dom.welcomeStrip.addEventListener("keydown", function (ev) {
-            if (ev.key === "Enter" || ev.key === " ") {
-              ev.preventDefault();
-              dismissWelcome();
-            }
-          });
-        }
-
         if (dom.flipCamBtn) {
           dom.flipCamBtn.addEventListener("click", function () {
             state.facingMode = state.facingMode === "user" ? "environment" : "user";
@@ -2058,10 +2258,9 @@
 
           renderChrome();
           bindEvents();
-          window.setTimeout(dismissWelcome, 1400);
           window.requestAnimationFrame(renderFrame);
         } catch (_err) {
-          // Safe guard so preview never hangs
+          // Safe guard so preview never stalls
         }
       }
 
