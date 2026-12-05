@@ -3,25 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <title>Kozan Christmas Party // Human Verification Kit</title>
+  <title>Kozan Christmas Party — Human Verification Kit</title>
   <style>
+    /* Festive holiday palette & mobile-first layout tokens */
     :root {
-      --pine-dark: #0b241c;
-      --pine-mid: #13382c;
-      --cream: #fdf7ea;
-      --cream-soft: #f4ead4;
-      --ink: #142720;
-      --ink-muted: #52685f;
-      --crimson: #b91c2e;
-      --crimson-bright: #dc263b;
+      --cream: #fcf6e8;
+      --cream-warm: #f3e6cb;
+      --pine: #113428;
+      --pine-deep: #091e17;
+      --holly: #1f7a4c;
+      --crimson: #b81d30;
+      --crimson-bright: #d9263c;
       --gold: #dfa837;
-      --gold-bright: #f8ce66;
-      --holly: #257a4b;
-      --border-subtle: rgba(20, 39, 32, 0.14);
-      --shadow-card: 0 12px 28px rgba(4, 15, 11, 0.34);
+      --gold-bright: #fad16b;
+      --ink: #152921;
+      --ink-soft: #4e655c;
+      --border: rgba(21, 41, 33, 0.15);
+      --shadow: 0 12px 28px rgba(4, 15, 11, 0.34);
       --font-display: Georgia, "Times New Roman", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -36,56 +34,56 @@
       min-height: 100dvh;
       font-family: var(--font-sans);
       color: var(--ink);
-      background-color: var(--pine-dark);
+      background-color: var(--pine-deep);
       background-image:
-        radial-gradient(circle at 12% 6%, rgba(248, 206, 102, 0.18), transparent 40%),
-        radial-gradient(circle at 88% 12%, rgba(220, 38, 59, 0.18), transparent 42%),
-        linear-gradient(180deg, #0f2e24 0%, #081a14 100%);
+        radial-gradient(circle at 14% 8%, rgba(250, 209, 107, 0.18), transparent 42%),
+        radial-gradient(circle at 86% 12%, rgba(217, 38, 60, 0.18), transparent 44%),
+        linear-gradient(180deg, #103227 0%, #071812 100%);
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
     }
 
-    .app-wrap {
+    .app-shell {
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      padding: 10px 12px 36px;
+      padding: 10px 12px 32px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .top-card {
-      background: linear-gradient(160deg, var(--cream), var(--cream-soft));
+    .card {
+      background: linear-gradient(165deg, var(--cream), var(--cream-warm));
       border: 2px solid var(--gold);
       border-radius: 20px;
       padding: 11px 12px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
 
-    .brand-row {
+    .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .brand-left {
+    .brand {
       display: flex;
       align-items: center;
       gap: 9px;
       min-width: 0;
     }
 
-    .logo-mark {
+    .brand-badge {
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--crimson), #7f111f);
+      background: linear-gradient(135deg, var(--crimson-bright), #7c111e);
       border: 2px solid var(--gold-bright);
       padding: 4px;
       display: grid;
@@ -97,7 +95,7 @@
       min-width: 0;
     }
 
-    .kicker {
+    .eyebrow {
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -106,10 +104,10 @@
       line-height: 1.15;
     }
 
-    .app-title {
+    .title {
       margin: 2px 0 0;
       font-family: var(--font-display);
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--ink);
       white-space: nowrap;
@@ -117,97 +115,88 @@
       text-overflow: ellipsis;
     }
 
-    .drawer-toggle-btn {
-      min-height: 44px;
+    .progress-pill {
+      min-height: 36px;
       padding: 0 11px;
       border-radius: 999px;
-      border: 2px solid var(--gold);
+      border: 1.5px solid var(--gold);
       background: #ffffff;
       color: var(--ink);
       font-size: 11.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      cursor: pointer;
+      gap: 5px;
       flex-shrink: 0;
-      transition: transform 110ms ease, background-color 140ms ease;
     }
 
-    .drawer-toggle-btn:active {
-      transform: scale(0.97);
-    }
-
-    .drawer-toggle-btn.complete {
+    .progress-pill.complete {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #1a1002;
-      border-color: #a16d0c;
+      border-color: #9e6b0b;
+      color: #1c1102;
     }
 
-    .protocol-strip {
+    /* Non-blocking compact welcome strip */
+    .welcome-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       padding: 8px 11px;
       border-radius: 13px;
-      background: var(--pine-mid);
+      background: var(--pine);
       color: var(--cream);
-      border: 1px solid rgba(248, 206, 102, 0.45);
-      transition: background-color 260ms ease, border-color 260ms ease;
+      border: 1px solid rgba(250, 209, 107, 0.55);
+      cursor: pointer;
+      transition: opacity 280ms ease, max-height 320ms ease, padding 280ms ease, margin 280ms ease;
+      max-height: 84px;
+      opacity: 1;
+      overflow: hidden;
     }
 
-    .protocol-strip.settled {
-      background: rgba(20, 39, 32, 0.06);
-      color: var(--ink);
-      border-color: var(--border-subtle);
+    .welcome-strip.dismissed {
+      max-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      opacity: 0;
+      pointer-events: none;
+      border-width: 0;
     }
 
-    .protocol-text-group {
+    .welcome-text {
       min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
 
-    .protocol-artifact {
-      font-size: 10.5px;
+    .welcome-kicker {
+      font-size: 10px;
       font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--gold-bright);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .protocol-strip.settled .protocol-artifact {
-      color: var(--crimson);
-    }
-
-    .protocol-msg {
-      margin: 0;
+    .welcome-sub {
       font-size: 12px;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.25;
+      color: var(--cream);
     }
 
-    .protocol-badge {
+    .welcome-tag {
       font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       padding: 4px 8px;
       border-radius: 999px;
-      background: rgba(248, 206, 102, 0.18);
+      background: rgba(250, 209, 107, 0.18);
       color: var(--gold-bright);
       flex-shrink: 0;
     }
 
-    .protocol-strip.settled .protocol-badge {
-      background: rgba(37, 122, 75, 0.14);
-      color: var(--holly);
-    }
-
-    .filter-pills {
+    .mode-bar {
       display: flex;
       gap: 6px;
       overflow-x: auto;
@@ -215,16 +204,16 @@
       scrollbar-width: none;
     }
 
-    .filter-pills::-webkit-scrollbar {
+    .mode-bar::-webkit-scrollbar {
       display: none;
     }
 
-    .filter-pill {
-      min-height: 44px;
+    .mode-pill {
+      min-height: 42px;
       padding: 0 11px;
       border-radius: 999px;
-      border: 1.5px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.84);
       color: var(--ink);
       font-size: 12px;
       font-weight: 700;
@@ -234,153 +223,68 @@
       white-space: nowrap;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 110ms ease, background-color 130ms ease, border-color 130ms ease;
+      transition: transform 110ms ease, background-color 140ms ease, border-color 140ms ease;
     }
 
-    .filter-pill:active {
+    .mode-pill:active {
       transform: scale(0.97);
     }
 
-    .filter-pill.active {
-      background: var(--pine-dark);
+    .mode-pill.active {
+      background: var(--pine);
       color: var(--cream);
-      border-color: var(--pine-dark);
+      border-color: var(--pine);
     }
 
-    .kit-drawer {
-      background: #ffffff;
-      border: 1.5px solid rgba(223, 168, 55, 0.55);
-      border-radius: 16px;
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .mode-pill.bonus.active {
+      background: linear-gradient(135deg, var(--crimson-bright), #7c111e);
+      color: var(--gold-bright);
+      border-color: var(--gold-bright);
     }
 
-    .drawer-head {
+    .mode-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding: 8px 11px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
     }
 
-    .drawer-heading {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .drawer-sub {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .achievement-banner {
-      padding: 9px 11px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(248, 206, 102, 0.3), rgba(37, 122, 75, 0.14));
-      border: 1.5px solid var(--gold);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-
-    .artifact-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 6px;
-      max-height: 320px;
-      overflow-y: auto;
-    }
-
-    .artifact-item-btn {
-      width: 100%;
-      min-height: 46px;
-      padding: 7px 10px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-subtle);
-      background: var(--cream);
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .artifact-item-btn.unlocked {
-      border-color: rgba(37, 122, 75, 0.45);
-      background: #f5fbf7;
-    }
-
-    .artifact-item-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .artifact-item-title {
+    .mode-banner-title {
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink);
     }
 
-    .artifact-item-desc {
-      font-size: 11px;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .mode-banner-desc {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      line-height: 1.3;
     }
 
-    .status-chip {
-      font-size: 10px;
+    .hud-chip {
+      font-size: 11px;
       font-weight: 800;
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 999px;
+      background: var(--pine);
+      color: var(--gold-bright);
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .status-chip.done {
-      background: rgba(37, 122, 75, 0.16);
-      color: var(--holly);
-    }
-
-    .status-chip.todo {
-      background: rgba(20, 39, 32, 0.08);
-      color: var(--ink-muted);
-    }
-
-    .drawer-footer-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .booth-card {
-      background: linear-gradient(165deg, var(--cream), var(--cream-soft));
-      border: 2px solid var(--gold);
-      border-radius: 22px;
-      padding: 11px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .stage {
+    .stage-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
-      max-height: 540px;
+      max-height: 520px;
       border-radius: 18px;
       overflow: hidden;
-      background: var(--pine-dark);
+      background: var(--pine-deep);
       border: 3px solid var(--gold);
     }
 
@@ -402,156 +306,119 @@
       height: 100%;
       display: block;
       touch-action: none;
-      cursor: grab;
+      cursor: pointer;
     }
 
-    #boothCanvas.dragging {
-      cursor: grabbing;
-    }
-
-    .cam-status-strip {
+    .cam-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 11px;
+      padding: 7px 10px;
       border-radius: 13px;
       background: #ffffff;
-      border: 1.5px solid var(--border-subtle);
-      font-size: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--ink);
     }
 
-    .cam-status-text {
-      line-height: 1.35;
+    .cam-label {
+      line-height: 1.3;
+      min-width: 0;
     }
 
-    .cam-btn-group {
+    .cam-actions {
       display: flex;
-      align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
 
-    .btn-cam-action {
-      min-height: 44px;
-      padding: 0 11px;
-      border-radius: 11px;
+    .btn-mini {
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 10px;
       border: 1.5px solid var(--gold);
       background: var(--cream);
       color: var(--ink);
       font-size: 11.5px;
       font-weight: 800;
-      white-space: nowrap;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    .btn-cam-action:active {
+    .btn-mini:active {
       transform: scale(0.97);
     }
 
-    .controls-stack {
+    .controls {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .btn-capture {
+    .btn-snap {
       width: 100%;
-      min-height: 54px;
-      border-radius: 16px;
+      min-height: 52px;
+      border-radius: 15px;
       border: 2px solid var(--gold-bright);
       background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
       color: #ffffff;
       font-family: var(--font-display);
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
-      letter-spacing: 0.02em;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(185, 28, 46, 0.32);
-      transition: transform 110ms ease;
+      box-shadow: 0 8px 18px rgba(184, 29, 48, 0.3);
     }
 
-    .btn-capture:active {
+    .btn-snap:active {
       transform: scale(0.98);
     }
 
-    .secondary-controls {
+    .mode-actions {
       display: grid;
       grid-template-columns: 1fr;
       gap: 8px;
     }
 
-    .secondary-controls.two-col {
+    .mode-actions.two-col {
       grid-template-columns: 1fr 1fr;
     }
 
     .btn-sec {
-      min-height: 46px;
-      padding: 0 12px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border-subtle);
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
       background: #ffffff;
       color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       cursor: pointer;
-      transition: transform 110ms ease, border-color 130ms ease;
     }
 
     .btn-sec:active {
       transform: scale(0.98);
     }
 
-    .btn-sec:hover {
+    .btn-sec.accent {
       border-color: var(--gold);
+      background: var(--cream);
     }
 
-    .btn-gold {
-      width: 100%;
-      min-height: 48px;
-      padding: 0 12px;
-      border-radius: 14px;
-      border: 2px solid #a16d0c;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #1a1002;
-      font-size: 13px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .svg-icon {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .svg-art-sm {
-      width: 34px;
-      height: 26px;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .modal-overlay {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 40;
-      background: rgba(4, 14, 10, 0.78);
+      z-index: 50;
+      background: rgba(4, 14, 10, 0.8);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -559,14 +426,14 @@
       overflow-y: auto;
     }
 
-    .modal-box {
+    .modal-card {
       width: 100%;
-      max-width: 430px;
-      background: linear-gradient(165deg, var(--cream), var(--cream-soft));
+      max-width: 420px;
+      background: linear-gradient(165deg, var(--cream), var(--cream-warm));
       border: 2.5px solid var(--gold);
-      border-radius: 22px;
-      padding: 14px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
+      border-radius: 20px;
+      padding: 13px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -574,25 +441,25 @@
       overflow-y: auto;
     }
 
-    .modal-top {
+    .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .modal-heading {
+    .modal-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 17px;
+      font-size: 16.5px;
       color: var(--ink);
     }
 
     .modal-close {
-      min-height: 44px;
-      min-width: 44px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-subtle);
+      min-width: 42px;
+      min-height: 42px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
       background: #ffffff;
       color: var(--ink);
       font-size: 15px;
@@ -600,40 +467,47 @@
       cursor: pointer;
     }
 
-    .photo-preview-box {
+    .snapshot-frame {
       width: 100%;
-      border-radius: 15px;
+      border-radius: 14px;
       overflow: hidden;
       border: 2px solid var(--gold);
-      background: var(--pine-dark);
+      background: var(--pine-deep);
     }
 
-    .photo-preview-box img {
+    .snapshot-frame img {
       width: 100%;
       height: auto;
       display: block;
     }
 
-    .btn-download {
+    .btn-save {
       width: 100%;
-      min-height: 52px;
-      border-radius: 15px;
+      min-height: 48px;
+      border-radius: 14px;
       border: 2px solid var(--gold-bright);
-      background: linear-gradient(135deg, var(--holly), #195936);
+      background: linear-gradient(135deg, var(--holly), #155836);
       color: #ffffff;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .save-note {
-      padding: 8px 10px;
-      border-radius: 11px;
-      background: rgba(37, 122, 75, 0.14);
-      color: #134e2e;
-      font-size: 12px;
+    .status-note {
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(31, 122, 76, 0.14);
+      color: #124b2e;
+      font-size: 11.5px;
       font-weight: 700;
       text-align: center;
+    }
+
+    .svg-icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      display: block;
     }
 
     .hidden {
@@ -642,99 +516,77 @@
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <section class="top-card" aria-label="Kozan Christmas Party Verification Header">
-      <div class="brand-row">
-        <div class="brand-left">
-          <div class="logo-mark" id="headerLogoSlot" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="card" aria-label="Kozan Christmas Party Header">
+      <div class="header-top">
+        <div class="brand">
+          <div id="logoSlot" class="brand-badge" aria-hidden="true"></div>
           <div class="brand-copy">
-            <div class="kicker">Kozan Christmas Party • Human Verification Portal</div>
-            <h1 class="app-title">Human Verification Kit</h1>
+            <div class="eyebrow">Kozan Christmas Party</div>
+            <h1 class="title">Human Verification Kit</h1>
           </div>
         </div>
-
-        <button id="drawerToggleBtn" type="button" class="drawer-toggle-btn" aria-expanded="false" aria-controls="kitDrawer">
-          <span id="drawerIconSlot" aria-hidden="true"></span>
-          <span id="drawerCountLabel">Kit (0/10)</span>
-        </button>
-      </div>
-
-      <div id="protocolStrip" class="protocol-strip" role="status" aria-live="polite">
-        <div class="protocol-text-group">
-          <div id="protocolArtifact" class="protocol-artifact">Artifact Detected: Santa Beard &amp; Hat Lock • Initializing Verification Protocol...</div>
-          <p id="protocolMessage" class="protocol-msg">Open your mouth for HO! HO! HO! or drag to adjust head tilt.</p>
-        </div>
-        <span id="protocolBadge" class="protocol-badge">Init</span>
-      </div>
-
-      <nav id="filterPills" class="filter-pills" aria-label="Verification Filters"></nav>
-
-      <div id="kitDrawer" class="kit-drawer hidden">
-        <div class="drawer-head">
-          <h2 class="drawer-heading">Kit QR Artifacts (10 Modes)</h2>
-          <span id="drawerProgressText" class="drawer-sub">0 / 10 Scanned</span>
-        </div>
-
-        <div id="completeBanner" class="achievement-banner hidden">
-          100% Kit Verified! You have unlocked and tested all 10 Kozan Christmas Party verification artifacts.
-        </div>
-
-        <div id="artifactList" class="artifact-grid"></div>
-
-        <div class="drawer-footer-row">
-          <button id="resetKitBtn" type="button" class="btn-sec" style="flex: 1;">Reset Progress</button>
-          <button id="closeDrawerBtn" type="button" class="btn-sec" style="flex: 1;">Hide</button>
+        <div id="progressPill" class="progress-pill" title="Kit modes explored">
+          <span id="progressText">0 / 5 Scanned</span>
         </div>
       </div>
-    </section>
 
-    <main class="booth-card" aria-label="Holiday Selfie Photo Booth">
-      <div id="stage" class="stage">
+      <div id="welcomeStrip" class="welcome-strip" role="button" tabindex="0" title="Tap to dismiss welcome banner">
+        <div class="welcome-text">
+          <span class="welcome-kicker">Kozan Christmas Party • Human Verification Portal</span>
+          <span class="welcome-sub">Festive booth ready — tap any filter or snap a keepsake photo.</span>
+        </div>
+        <span class="welcome-tag">Ready</span>
+      </div>
+
+      <nav id="modeBar" class="mode-bar" aria-label="Party Booth Modes"></nav>
+
+      <div class="mode-banner">
+        <div>
+          <div id="modeTitle" class="mode-banner-title">Naughty / Nice Scanner</div>
+          <p id="modeDesc" class="mode-banner-desc">Press Scan Now to sweep the camera feed and randomly lock in a verdict.</p>
+        </div>
+        <span id="hudChip" class="hud-chip">IDLE</span>
+      </div>
+    </header>
+
+    <main class="card" aria-label="Holiday Photo Booth Stage">
+      <div class="stage-wrap">
         <video id="cameraVideo" autoplay playsinline muted width="720" height="960"></video>
         <canvas id="boothCanvas" width="720" height="960"></canvas>
       </div>
 
-      <div class="cam-status-strip">
-        <span id="camStatusText" class="cam-status-text">Festive Booth Simulation Active — Tap Enable Camera for Live Lens</span>
-        <div class="cam-btn-group">
-          <button id="flipCamBtn" type="button" class="btn-cam-action" title="Switch Front/Back Camera">Front/Back</button>
-          <button id="enableCamBtn" type="button" class="btn-cam-action">Enable Camera</button>
+      <div class="cam-row">
+        <span id="camStatus" class="cam-label">Holiday Room Simulation Active — Tap Enable Camera for live lens</span>
+        <div class="cam-actions">
+          <button id="flipCamBtn" type="button" class="btn-mini">Front/Back</button>
+          <button id="enableCamBtn" type="button" class="btn-mini">Enable Camera</button>
         </div>
       </div>
 
-      <div class="controls-stack">
-        <button id="captureBtn" type="button" class="btn-capture">
-          <span id="captureIconSlot" aria-hidden="true"></span>
+      <div class="controls">
+        <button id="snapBtn" type="button" class="btn-snap">
+          <span id="snapIconSlot" aria-hidden="true"></span>
           <span>Snap Photo</span>
         </button>
 
-        <div id="secondaryControls" class="secondary-controls">
-          <button id="actionBtnA" type="button" class="btn-sec hidden">
-            <span id="actionBtnALabel">Action A</span>
-          </button>
-          <button id="actionBtnB" type="button" class="btn-sec hidden">
-            <span id="actionBtnBLabel">Action B</span>
-          </button>
-          <button id="actionBtnC" type="button" class="btn-sec hidden">
-            <span id="actionBtnCLabel">Action C</span>
-          </button>
-        </div>
+        <div id="modeActions" class="mode-actions"></div>
       </div>
     </main>
   </div>
 
-  <div id="photoModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
-    <div class="modal-box">
-      <div class="modal-top">
-        <h2 id="photoModalTitle" class="modal-heading">Photo Captured — Ready to Save</h2>
+  <div id="photoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modalHeading" class="modal-title">Keepsake Photo Ready</h2>
         <button id="closeModalBtn" type="button" class="modal-close" aria-label="Close preview">✕</button>
       </div>
-      <div class="photo-preview-box">
-        <img id="previewImg" alt="Captured holiday photo booth picture" />
+      <div class="snapshot-frame">
+        <img id="snapshotImg" alt="Captured Kozan Christmas Party photo booth frame" />
       </div>
-      <div id="saveNote" class="save-note hidden"></div>
-      <button id="downloadPngBtn" type="button" class="btn-download">Save PNG (kozan_christmas_2026.png)</button>
-      <button id="retakeBtn" type="button" class="btn-sec">Back to Live Booth</button>
+      <div id="saveNote" class="status-note hidden"></div>
+      <button id="savePngBtn" type="button" class="btn-save">Download PNG (kozan_christmas_2026.png)</button>
+      <button id="keepShootingBtn" type="button" class="btn-sec">Back to Booth</button>
     </div>
   </div>
 
@@ -744,439 +596,609 @@
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "kozan_hvk_2026";
+      const STORAGE_KEY = "kozan_hvk_2026_modes";
       const EXPORT_FILENAME = "kozan_christmas_2026.png";
-      const CORE_MODES = [
-        "santa-beard",
-        "reindeer",
-        "incognito",
-        "cookie-santa",
-        "naughty-nice",
-        "pocket-santa",
-        "snowball-tap",
-        "jingle-reflex",
-        "artifact-scan"
-      ];
-      const ALL_MODES = CORE_MODES.concat(["ultimate"]);
+      const DATE_LABEL = "Dec 5, 2026";
+      const KIT_MODES = ["naughty-nice", "snowball-tap", "naughty-elf", "snowglobe", "grinch"];
 
-      const NAUGHTY_NICE_VERDICTS = [
+      const VERDICTS = [
         "NICE LIST (BARELY)",
         "SUSPICIOUS EGGNOG INTAKE",
         "CERTIFIED HUMAN",
-        "APPROVED BY NORTH POLE AUDIT",
-        "EXCESSIVE HOLIDAY CHEER"
+        "FESTIVE WILDCARD",
+        "NAUGHTY — COOKIE HEIST",
+        "NICE — EXCESSIVE SPARKLE"
       ];
 
-      const ARTIFACT_READOUTS = [
-        "HANDWRITING CHAOS: HIGH",
-        "FESTIVITY: OVERFLOWING",
-        "COOKIE INTEGRITY: 99%",
-        "HUMANITY CONFIDENCE: 99.8%"
-      ];
-
-      const POCKET_CUE_CARDS = [
-        "SMILE OR ELSE",
-        "NICE LIST: PENDING",
-        "COOKIE TAX DUE",
-        "PARTY ENERGY: MAX"
-      ];
-
-      const CARD_FRAME_STYLES = [
-        { id: "none", label: "Standard Booth" },
-        { id: "polaroid", label: "Polaroid Frame" },
-        { id: "comic", label: "Comic Ink Frame" }
-      ];
-
-      const MODES = {
-        "santa-beard": {
-          key: "santa-beard",
-          label: "Santa Beard",
-          portalName: "Santa Beard & Hat Lock",
-          title: "Santa Beard & Hat Lock",
-          message: "Open mouth or tap HO! HO! HO! to cheer; drag to position.",
-          artKey: "santa"
-        },
-        reindeer: {
-          key: "reindeer",
-          label: "Reindeer",
-          portalName: "Reindeer Nose & Antlers",
-          title: "Reindeer Nose & Antlers",
-          message: "Glowing red nose & head-tilting antlers anchored to face.",
-          artKey: "reindeer"
-        },
-        incognito: {
-          key: "incognito",
-          label: "Incognito",
-          portalName: "Incognito Shades",
-          title: "Incognito Shades",
-          message: "IDENTITY OBFUSCATED — 0% RECOGNIZABLE.",
-          artKey: "sunglasses"
-        },
-        "cookie-santa": {
-          key: "cookie-santa",
-          label: "Cookie Santa",
-          portalName: "Cookie Crunch & Belly Meter",
-          title: "Cookie Crunch & Belly Meter",
-          message: "Drag the cookie onto Santa for crunch crumbs & sugar meter boost.",
-          artKey: "cookie"
-        },
+      const MODE_META = {
         "naughty-nice": {
-          key: "naughty-nice",
-          label: "Naughty/Nice",
-          portalName: "Naughty-or-Nice Scanner",
-          title: "Naughty-or-Nice Scanner",
-          message: "Sweeping festive scanner stamping your holiday verdict.",
-          artKey: "scanner"
-        },
-        "pocket-santa": {
-          key: "pocket-santa",
-          label: "Pocket Santa",
-          portalName: "Pocket Santa / Shoulder Elf",
-          title: "Pocket Santa / Shoulder Elf",
-          message: "Tap or smile to make Pocket Santa peek with festive cue cards.",
-          artKey: "santa"
+          label: "Naughty / Nice",
+          title: "Naughty / Nice Scanner",
+          desc: "Press Scan Now to sweep a festive scanner beam and lock in a verdict.",
+          icon: "scanner"
         },
         "snowball-tap": {
-          key: "snowball-tap",
-          label: "Snowball Tap",
-          portalName: "Ornament / Snowball Tap Toss",
-          title: "Ornament / Snowball Tap Toss",
-          message: "Tap anywhere to burst ornaments, candy canes & snow.",
-          artKey: "ornament"
+          label: "Snowball Throw",
+          title: "Snowball Throwing Simulator",
+          desc: "Tap anywhere on the preview (or Throw Volley) to hurl snowballs with splats.",
+          icon: "snowball"
         },
-        "jingle-reflex": {
-          key: "jingle-reflex",
-          label: "Jingle Reflex",
-          portalName: "Shake / Tap Reflex Check",
-          title: "Shake / Tap Reflex Check",
-          message: "Tap rapidly or shake/tilt to jingle bells & confirm reflexes.",
-          artKey: "bell"
+        "naughty-elf": {
+          label: "Naughty Elf",
+          title: "Naughty Elf Game",
+          desc: "Tap the mischievous elf popping up around the screen before it hops away!",
+          icon: "elf"
         },
-        "artifact-scan": {
-          key: "artifact-scan",
-          label: "Artifact Scan",
-          portalName: "Holiday Diagnostic & Frame Scan",
-          title: "Holiday Diagnostic & Frame Scan",
-          message: "Sweeping holiday diagnostic line + polaroid/comic frame option.",
-          artKey: "scanner"
+        "snowglobe": {
+          label: "Snow Globe",
+          title: "Snow Globe Simulator",
+          desc: "Tap Shake Globe or shake your phone for swirling snow inside a glass globe.",
+          icon: "globe"
         },
-        ultimate: {
-          key: "ultimate",
-          label: "Ultimate",
-          portalName: "100% Verified Human Seal",
-          title: "Ultimate Human Filter",
-          message: "100% VERIFIED HUMAN — Snowfall, gold lights, Santa hat & seal.",
-          artKey: "frame",
-          isBonus: true
+        "grinch": {
+          label: "Grinch",
+          title: "Grinch Cheer Hijack",
+          desc: "Starts cheerful with a holiday spirit meter, then springs a Grinch jumpscare!",
+          icon: "grinch"
+        },
+        "ultimate": {
+          label: "Ultimate Human",
+          title: "100% Verified Human Bonus",
+          desc: "All 5 kit modes unlocked! Golden snowfall, festive lights & 100% seal.",
+          icon: "crown",
+          bonus: true
         }
       };
 
-      const SVG_ART = {
+      const SVG_ICONS = {
         wreath:
-          '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<circle cx="24" cy="25" r="14" stroke="#4ade80" stroke-width="5.5" stroke-dasharray="7 3.5"/>' +
-          '<circle cx="24" cy="25" r="11" stroke="#166534" stroke-width="3" stroke-dasharray="5 4"/>' +
-          '<circle cx="15" cy="16" r="2.8" fill="#f87171"/>' +
-          '<circle cx="33" cy="17" r="2.8" fill="#f87171"/>' +
-          '<circle cx="24" cy="39" r="2.8" fill="#fbbf24"/>' +
-          '<polygon points="18,9 24,13 30,9 28,15 24,13.5 20,15" fill="#fde047" stroke="#92400e" stroke-width="1.2"/>' +
+          '<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="20" cy="21" r="11.5" stroke="#4ade80" stroke-width="4.5" stroke-dasharray="6 3"/>' +
+          '<circle cx="12" cy="14" r="2.4" fill="#f87171"/>' +
+          '<circle cx="28" cy="14" r="2.4" fill="#f87171"/>' +
+          '<polygon points="15,7 20,10.5 25,7 23.5,12 20,10.5 16.5,12" fill="#fde047"/>' +
           "</svg>",
-
         camera:
           '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<rect x="3" y="7" width="18" height="12" rx="3" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>' +
+          '<rect x="3" y="7" width="18" height="12" rx="3" fill="#ffffff"/>' +
           '<path d="M8.5 7L10 4.5H14L15.5 7" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>' +
-          '<circle cx="12" cy="13" r="3.2" fill="#b91c2e"/>' +
+          '<circle cx="12" cy="13" r="3.2" fill="#b81d30"/>' +
           "</svg>",
-
-        checklist:
+        scanner:
           '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
           '<rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="2"/>' +
-          '<path d="M8.5 12.2L11 14.7L15.8 9.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M3 12H21" stroke="#dc263c" stroke-width="2.4" stroke-linecap="round"/>' +
           "</svg>",
-
-        santa:
-          '<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<ellipse cx="80" cy="126" rx="44" ry="28" fill="#dc263b" stroke="#7f1d1d" stroke-width="3.2"/>' +
-          '<rect x="54" y="114" width="52" height="11" rx="3" fill="#1e293b"/>' +
-          '<rect x="72" y="112" width="16" height="15" rx="2.5" fill="#f8ce66" stroke="#92400e" stroke-width="2"/>' +
-          '<circle cx="80" cy="76" r="28" fill="#fbd3b6" stroke="#7c3f24" stroke-width="2.8"/>' +
-          '<circle cx="70" cy="72" r="3" fill="#142720"/>' +
-          '<circle cx="90" cy="72" r="3" fill="#142720"/>' +
-          '<circle cx="80" cy="78" r="4.5" fill="#f47264"/>' +
-          '<path d="M52 80C52 103 64 114 80 114C96 114 108 103 108 80C100 88 90 86 80 86C70 86 60 88 52 80Z" fill="#fdf7ea" stroke="#cbd5e1" stroke-width="2"/>' +
-          '<path d="M72 95C75 99 85 99 88 95" stroke="#b91c2e" stroke-width="2.5" stroke-linecap="round"/>' +
-          '<path d="M46 62C54 28 84 18 116 32L104 50C84 40 66 44 56 64H46Z" fill="#dc263b" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/>' +
-          '<rect x="44" y="56" width="68" height="13" rx="6.5" fill="#fdf7ea" stroke="#1e293b" stroke-width="2.5"/>' +
-          '<circle cx="114" cy="40" r="8.5" fill="#fdf7ea" stroke="#1e293b" stroke-width="2.5"/>' +
+        snowball:
+          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="12" cy="12" r="7.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
+          '<circle cx="9.5" cy="9.5" r="1.4" fill="#ffffff"/>' +
           "</svg>",
-
-        hatSanta:
-          '<svg viewBox="0 0 140 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<path d="M26 68C32 32 56 16 84 18C104 19 116 30 122 42L104 49C98 37 86 32 74 34C58 36 48 48 44 68H26Z" fill="#dc263b" stroke="#7f1d1d" stroke-width="3.2" stroke-linejoin="round"/>' +
-          '<rect x="20" y="64" width="90" height="17" rx="8.5" fill="#fdf7ea" stroke="#1e293b" stroke-width="2.8"/>' +
-          '<circle cx="120" cy="46" r="10" fill="#fdf7ea" stroke="#1e293b" stroke-width="2.8"/>' +
+        elf:
+          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M5 12L12 4L20 9L16 14H5Z" fill="#1f7a4c" stroke="#14532d" stroke-width="1.6" stroke-linejoin="round"/>' +
+          '<circle cx="19.5" cy="9" r="2.2" fill="#fad16b"/>' +
+          '<circle cx="12" cy="16.5" r="4.5" fill="#fbd3b6" stroke="#7c3f24" stroke-width="1.5"/>' +
           "</svg>",
-
-        beard:
-          '<svg viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<path d="M22 24C18 58 38 92 70 92C102 92 122 58 118 24C102 36 86 32 70 30C54 32 38 36 22 24Z" fill="#fdf7ea" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>' +
-          '<path d="M36 24C48 16 64 16 70 24C76 16 92 16 104 24C92 32 78 30 70 26C62 30 48 32 36 24Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2.2"/>' +
+        globe:
+          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="12" cy="10.5" r="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>' +
+          '<rect x="7.5" y="17.5" width="9" height="3" rx="1.5" fill="#92400e"/>' +
           "</svg>",
-
-        reindeer:
-          '<svg viewBox="0 0 140 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<path d="M48 80V26M48 52L30 38M48 40L34 20M48 46L62 32" stroke="#854d0e" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<path d="M92 80V26M92 52L110 38M92 40L106 20M92 46L78 32" stroke="#854d0e" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<circle cx="70" cy="70" r="11" fill="#dc263b" stroke="#7f1d1d" stroke-width="2.6"/>' +
-          '<circle cx="67" cy="67" r="3.5" fill="#fecaca"/>' +
+        grinch:
+          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="12" cy="13" r="7" fill="#65c93b" stroke="#1f4d14" stroke-width="1.8"/>' +
+          '<path d="M7.5 10.5L10.5 12M16.5 10.5L13.5 12" stroke="#1f4d14" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<path d="M8.5 15.5C10.5 17.5 13.5 17.5 15.5 15.5" stroke="#142720" stroke-width="1.8" stroke-linecap="round"/>' +
           "</svg>",
-
-        sunglasses:
-          '<svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<path d="M12 36H108" stroke="#f8ce66" stroke-width="4" stroke-linecap="round"/>' +
-          '<path d="M14 36H56L52 68C50 73 45 75 35 75C24 75 18 71 16 63L14 36Z" fill="#0f172a" stroke="#f8ce66" stroke-width="3.2"/>' +
-          '<path d="M64 36H106L104 63C102 71 96 75 85 75C75 75 70 73 68 68L64 36Z" fill="#0f172a" stroke="#f8ce66" stroke-width="3.2"/>' +
-          '<path d="M56 43H64" stroke="#f8ce66" stroke-width="4"/>' +
-          "</svg>",
-
-        cookie:
-          '<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<circle cx="48" cy="48" r="34" fill="#d99248" stroke="#6b3b12" stroke-width="3.2"/>' +
-          '<circle cx="35" cy="36" r="4.5" fill="#4a230a"/>' +
-          '<circle cx="58" cy="34" r="4" fill="#4a230a"/>' +
-          '<circle cx="44" cy="54" r="4.8" fill="#4a230a"/>' +
-          '<circle cx="62" cy="58" r="3.8" fill="#4a230a"/>' +
-          '<circle cx="32" cy="60" r="3.5" fill="#4a230a"/>' +
-          "</svg>",
-
-        scanner:
-          '<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<rect x="14" y="14" width="68" height="68" rx="14" stroke="#257a4b" stroke-width="4"/>' +
-          '<line x1="10" y1="48" x2="86" y2="48" stroke="#dc263b" stroke-width="4" stroke-linecap="round"/>' +
-          '<circle cx="48" cy="48" r="10" fill="#f8ce66" stroke="#92400e" stroke-width="2.5"/>' +
-          "</svg>",
-
-        ornament:
-          '<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<rect x="42" y="10" width="12" height="10" rx="2" fill="#f8ce66" stroke="#92400e" stroke-width="2.4"/>' +
-          '<circle cx="48" cy="52" r="30" fill="#dc263b" stroke="#7f1d1d" stroke-width="3"/>' +
-          '<path d="M24 44C36 52 60 52 72 44" stroke="#f8ce66" stroke-width="4" stroke-linecap="round"/>' +
-          "</svg>",
-
-        bell:
-          '<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<path d="M48 16C32 16 24 30 24 48V64L16 72H80L72 64V48C72 30 64 16 48 16Z" fill="#f8ce66" stroke="#92400e" stroke-width="3.2" stroke-linejoin="round"/>' +
-          '<circle cx="48" cy="79" r="7" fill="#dc263b" stroke="#7f1d1d" stroke-width="2.4"/>' +
-          "</svg>",
-
-        frame:
-          '<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<rect x="16" y="14" width="64" height="68" rx="6" fill="#fdf7ea" stroke="#1e293b" stroke-width="3.5"/>' +
-          '<rect x="24" y="22" width="48" height="42" fill="#13382c" stroke="#dfa837" stroke-width="2.5"/>' +
-          '<line x1="28" y1="72" x2="68" y2="72" stroke="#b91c2e" stroke-width="3" stroke-linecap="round"/>' +
+        crown:
+          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<polygon points="4,17 6,7 12,12 18,7 20,17" fill="#fad16b" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round"/>' +
           "</svg>"
       };
 
       const dom = {
-        headerLogoSlot: document.getElementById("headerLogoSlot"),
-        drawerToggleBtn: document.getElementById("drawerToggleBtn"),
-        drawerIconSlot: document.getElementById("drawerIconSlot"),
-        drawerCountLabel: document.getElementById("drawerCountLabel"),
-        protocolStrip: document.getElementById("protocolStrip"),
-        protocolArtifact: document.getElementById("protocolArtifact"),
-        protocolMessage: document.getElementById("protocolMessage"),
-        protocolBadge: document.getElementById("protocolBadge"),
-        filterPills: document.getElementById("filterPills"),
-        kitDrawer: document.getElementById("kitDrawer"),
-        drawerProgressText: document.getElementById("drawerProgressText"),
-        completeBanner: document.getElementById("completeBanner"),
-        artifactList: document.getElementById("artifactList"),
-        resetKitBtn: document.getElementById("resetKitBtn"),
-        closeDrawerBtn: document.getElementById("closeDrawerBtn"),
+        logoSlot: document.getElementById("logoSlot"),
+        progressPill: document.getElementById("progressPill"),
+        progressText: document.getElementById("progressText"),
+        welcomeStrip: document.getElementById("welcomeStrip"),
+        modeBar: document.getElementById("modeBar"),
+        modeTitle: document.getElementById("modeTitle"),
+        modeDesc: document.getElementById("modeDesc"),
+        hudChip: document.getElementById("hudChip"),
         cameraVideo: document.getElementById("cameraVideo"),
         boothCanvas: document.getElementById("boothCanvas"),
-        camStatusText: document.getElementById("camStatusText"),
+        camStatus: document.getElementById("camStatus"),
         flipCamBtn: document.getElementById("flipCamBtn"),
         enableCamBtn: document.getElementById("enableCamBtn"),
-        captureBtn: document.getElementById("captureBtn"),
-        captureIconSlot: document.getElementById("captureIconSlot"),
-        secondaryControls: document.getElementById("secondaryControls"),
-        actionBtnA: document.getElementById("actionBtnA"),
-        actionBtnALabel: document.getElementById("actionBtnALabel"),
-        actionBtnB: document.getElementById("actionBtnB"),
-        actionBtnBLabel: document.getElementById("actionBtnBLabel"),
-        actionBtnC: document.getElementById("actionBtnC"),
-        actionBtnCLabel: document.getElementById("actionBtnCLabel"),
+        snapBtn: document.getElementById("snapBtn"),
+        snapIconSlot: document.getElementById("snapIconSlot"),
+        modeActions: document.getElementById("modeActions"),
         photoModal: document.getElementById("photoModal"),
         closeModalBtn: document.getElementById("closeModalBtn"),
-        previewImg: document.getElementById("previewImg"),
+        snapshotImg: document.getElementById("snapshotImg"),
         saveNote: document.getElementById("saveNote"),
-        downloadPngBtn: document.getElementById("downloadPngBtn"),
-        retakeBtn: document.getElementById("retakeBtn"),
+        savePngBtn: document.getElementById("savePngBtn"),
+        keepShootingBtn: document.getElementById("keepShootingBtn"),
         exportCanvas: document.getElementById("exportCanvas")
       };
 
       const state = {
-        activeMode: "santa-beard",
-        ultimatePreviewUnlocked: false,
+        mode: "naughty-nice",
         facingMode: "user",
         stream: null,
-        cameraActive: false,
-        settledTimerId: null,
-        svgImages: {},
-        capturedDataUrl: null,
-        capturedBlob: null,
-        progress: {},
-        faceLandmarker: null,
-        faceDetectorReady: false,
-        lastFaceDetectMs: 0,
-        faceDetectBusy: false,
-        face: {
-          detected: false,
-          xRatio: 0.5,
-          yRatio: 0.44,
-          scale: 1.0,
-          roll: 0,
-          mouthOpen: false,
-          smile: false,
-          guideXRatio: 0.5,
-          guideYRatio: 0.44,
-          guideTilt: 0,
-          manualMouthBoostUntil: 0,
-          manualSmileBoostUntil: 0,
-          draggingGuide: false,
-          dragOffsetX: 0,
-          dragOffsetY: 0,
-          downPos: null
-        },
-        cookie: {
-          xRatio: 0.28,
-          yRatio: 0.72,
-          santaXRatio: 0.74,
-          santaYRatio: 0.56,
-          sugarLevel: 12,
-          munchUntil: 0,
-          speech: "Feed me a cookie! Sugar: 12%",
-          dragging: false,
-          dragOffsetX: 0,
-          dragOffsetY: 0,
-          crumbs: []
+        visited: {
+          "naughty-nice": false,
+          "snowball-tap": false,
+          "naughty-elf": false,
+          "snowglobe": false,
+          "grinch": false
         },
         scanner: {
-          verdict: NAUGHTY_NICE_VERDICTS[0],
-          readout: ARTIFACT_READOUTS[0],
-          rescanStartMs: 0
+          scanning: false,
+          scanStartMs: 0,
+          scanDurationMs: 1100,
+          beamYRatio: 0.2,
+          verdict: ""
         },
-        pocketSanta: {
-          cueCard: POCKET_CUE_CARDS[0],
-          peekUntil: 0
-        },
-        snowball: {
+        snowballs: {
+          hits: 0,
           projectiles: [],
-          santaXRatio: 0.74,
-          santaYRatio: 0.54,
-          reactUntil: 0,
-          reactText: "Ho! Watch the ornaments!"
+          splats: []
         },
-        reflex: {
-          taps: 0,
-          confirmed: false,
-          jingleUntil: 0
+        elf: {
+          score: 0,
+          round: 1,
+          secondsLeft: 20,
+          xRatio: 0.5,
+          yRatio: 0.45,
+          visible: true,
+          hopAtMs: 0,
+          lastSecTickMs: 0,
+          popMsg: "",
+          popUntilMs: 0
         },
-        cardFrame: {
-          index: 1
-        }
+        globe: {
+          storm: 0.18,
+          shakeUntilMs: 0,
+          lastMotionMs: 0,
+          flakes: []
+        },
+        grinch: {
+          scared: false,
+          cheerStartMs: 0,
+          scareDelayMs: 2800,
+          scareStartMs: 0,
+          soundOn: true,
+          audioCtx: null
+        },
+        exportUrl: null,
+        exportBlob: null
       };
 
-      function defaultProgress() {
-        const obj = {};
-        CORE_MODES.forEach(function (k) {
-          obj[k] = false;
-        });
-        return obj;
+      function getIconHtml(name) {
+        return SVG_ICONS[name] || SVG_ICONS.crown;
       }
 
-      function loadProgress() {
-        const base = defaultProgress();
+      function loadVisited() {
+        const base = {
+          "naughty-nice": false,
+          "snowball-tap": false,
+          "naughty-elf": false,
+          "snowglobe": false,
+          "grinch": false
+        };
         try {
           const raw = window.localStorage.getItem(STORAGE_KEY);
           if (!raw) return base;
           const parsed = JSON.parse(raw);
-          CORE_MODES.forEach(function (k) {
+          KIT_MODES.forEach(function (k) {
             base[k] = Boolean(parsed && parsed[k]);
           });
         } catch (_err) {
-          // Ignore storage error
+          // Ignore storage restrictions
         }
         return base;
       }
 
-      function saveProgress() {
+      function saveVisited() {
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.visited));
         } catch (_err) {
-          // Ignore storage error
+          // Ignore storage restrictions
         }
       }
 
-      function countCoreScanned() {
-        return CORE_MODES.filter(function (k) {
-          return Boolean(state.progress[k]);
+      function countVisited() {
+        return KIT_MODES.filter(function (k) {
+          return Boolean(state.visited[k]);
         }).length;
       }
 
-      function isAllCoreScanned() {
-        return countCoreScanned() === CORE_MODES.length;
+      function isUltimateUnlocked() {
+        return countVisited() >= KIT_MODES.length;
       }
 
-      function canShowUltimate() {
-        return isAllCoreScanned() || Boolean(state.ultimatePreviewUnlocked);
-      }
-
-      function svgMarkup(key, cls) {
-        const raw = SVG_ART[key] || SVG_ART.wreath;
-        if (!cls) return raw;
-        return raw.replace("<svg ", '<svg class="' + cls + '" ');
-      }
-
-      function preloadSvgForCanvas() {
-        Object.keys(SVG_ART).forEach(function (key) {
-          try {
-            const img = new Image();
-            img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(SVG_ART[key]);
-            state.svgImages[key] = img;
-          } catch (_err) {
-            // Canvas fallback handles rendering
-          }
-        });
-      }
-
-      function drawArt(ctx, key, cx, cy, w, h, angle, alpha) {
+      function parseInitialMode() {
         try {
-          ctx.save();
-          ctx.translate(cx, cy);
-          if (angle) ctx.rotate(angle);
-          if (typeof alpha === "number") ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-
-          const img = state.svgImages[key];
-          if (img && img.complete && img.naturalWidth > 0) {
-            ctx.drawImage(img, -w / 2, -h / 2, w, h);
-            ctx.restore();
-            return;
+          const params = new URLSearchParams(window.location.search || "");
+          const raw = (params.get("item") || "").toLowerCase().trim();
+          if (KIT_MODES.indexOf(raw) !== -1) {
+            return raw;
           }
-
-          ctx.fillStyle = "#f8ce66";
-          ctx.beginPath();
-          ctx.ellipse(0, 0, w * 0.34, h * 0.28, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+          if (raw === "ultimate") {
+            return "ultimate";
+          }
         } catch (_err) {
-          // Safe fallback
+          // Default to naughty-nice
+        }
+        return "naughty-nice";
+      }
+
+      function dismissWelcome() {
+        if (dom.welcomeStrip) {
+          dom.welcomeStrip.classList.add("dismissed");
         }
       }
 
-      function roundRectPath(ctx, x, y, w, h, r) {
+      function initGlobeParticles() {
+        const list = [];
+        for (let i = 0; i < 64; i++) {
+          list.push({
+            u: Math.random(),
+            v: Math.random(),
+            r: 2.2 + (i % 4) * 1.15,
+            speed: 0.14 + (i % 5) * 0.05,
+            swayPhase: Math.random() * Math.PI * 2
+          });
+        }
+        state.globe.flakes = list;
+      }
+
+      function startScan(nowMs) {
+        const t = typeof nowMs === "number" ? nowMs : performance.now();
+        state.scanner.scanning = true;
+        state.scanner.scanStartMs = t;
+        state.scanner.verdict = "";
+        renderModeActions();
+      }
+
+      function throwSnowballTo(targetXRatio, targetYRatio, nowMs) {
+        const t = typeof nowMs === "number" ? nowMs : performance.now();
+        const tx = Math.max(0.14, Math.min(0.86, targetXRatio));
+        const ty = Math.max(0.18, Math.min(0.8, targetYRatio));
+        const startX = 0.5 + (Math.random() - 0.5) * 0.28;
+        const startY = 0.92;
+        state.snowballs.projectiles.push({
+          startX: startX,
+          startY: startY,
+          targetX: tx,
+          targetY: ty,
+          startMs: t,
+          durationMs: 360
+        });
+      }
+
+      function throwVolley() {
+        const now = performance.now();
+        const pts = [
+          [0.28, 0.36],
+          [0.5, 0.28],
+          [0.72, 0.42],
+          [0.42, 0.56],
+          [0.62, 0.5]
+        ];
+        pts.forEach(function (pair, idx) {
+          window.setTimeout(function () {
+            if (state.mode === "snowball-tap") {
+              throwSnowballTo(pair[0], pair[1], performance.now());
+            }
+          }, idx * 85);
+        });
+        state.snowballs.lastVolleyMs = now;
+      }
+
+      function clearSnowballs() {
+        state.snowballs.hits = 0;
+        state.snowballs.projectiles = [];
+        state.snowballs.splats = [];
+        updateHudChip();
+      }
+
+      function hopElf(nowMs) {
+        const t = typeof nowMs === "number" ? nowMs : performance.now();
+        state.elf.xRatio = 0.2 + Math.random() * 0.6;
+        state.elf.yRatio = 0.24 + Math.random() * 0.48;
+        state.elf.visible = true;
+        state.elf.hopAtMs = t + 1150;
+      }
+
+      function startElfRound(nowMs) {
+        const t = typeof nowMs === "number" ? nowMs : performance.now();
+        state.elf.score = 0;
+        state.elf.round += 1;
+        state.elf.secondsLeft = 20;
+        state.elf.lastSecTickMs = t;
+        state.elf.popMsg = "";
+        state.elf.popUntilMs = 0;
+        hopElf(t);
+        updateHudChip();
+      }
+
+      function shakeGlobe(boost) {
+        const now = performance.now();
+        state.globe.storm = Math.min(1, Math.max(state.globe.storm + (boost || 0.72), 0.85));
+        state.globe.shakeUntilMs = now + 2200;
+        updateHudChip();
+      }
+
+      function calmGlobe() {
+        state.globe.storm = 0.12;
+        state.globe.shakeUntilMs = 0;
+        updateHudChip();
+      }
+
+      function playGrinchStinger() {
+        if (!state.grinch.soundOn) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!state.grinch.audioCtx) {
+            state.grinch.audioCtx = new AudioCtx();
+          }
+          const actx = state.grinch.audioCtx;
+          if (actx.state === "suspended" && typeof actx.resume === "function") {
+            actx.resume().catch(function () {});
+          }
+          const now = actx.currentTime;
+          const osc = actx.createOscillator();
+          const gain = actx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.42);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.12, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+
+          osc.connect(gain);
+          gain.connect(actx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } catch (_err) {
+          // Ignore audio errors safely
+        }
+      }
+
+      function resetGrinchCheer(nowMs) {
+        const t = typeof nowMs === "number" ? nowMs : performance.now();
+        state.grinch.scared = false;
+        state.grinch.cheerStartMs = t;
+        state.grinch.scareDelayMs = 2700;
+        state.grinch.scareStartMs = 0;
+        renderModeActions();
+        updateHudChip();
+      }
+
+      function triggerGrinchScare(nowMs) {
+        const t = typeof nowMs === "number" ? nowMs : performance.now();
+        state.grinch.scared = true;
+        state.grinch.scareStartMs = t;
+        playGrinchStinger();
+        renderModeActions();
+        updateHudChip();
+      }
+
+      function setMode(nextMode) {
+        if (!MODE_META[nextMode]) return;
+        if (nextMode === "ultimate" && !isUltimateUnlocked()) return;
+
+        state.mode = nextMode;
+        if (KIT_MODES.indexOf(nextMode) !== -1) {
+          state.visited[nextMode] = true;
+          saveVisited();
+        }
+
+        const now = performance.now();
+        if (nextMode === "naughty-nice" && !state.scanner.verdict && !state.scanner.scanning) {
+          state.scanner.beamYRatio = 0.25;
+        } else if (nextMode === "naughty-elf") {
+          state.elf.lastSecTickMs = now;
+          if (!state.elf.visible) hopElf(now);
+        } else if (nextMode === "snowglobe") {
+          shakeGlobe(0.45);
+        } else if (nextMode === "grinch") {
+          resetGrinchCheer(now);
+        }
+
+        renderChrome();
+      }
+
+      function updateHudChip() {
+        if (!dom.hudChip) return;
+        const m = state.mode;
+        if (m === "naughty-nice") {
+          if (state.scanner.scanning) dom.hudChip.textContent = "SCANNING...";
+          else if (state.scanner.verdict) dom.hudChip.textContent = "LOCKED";
+          else dom.hudChip.textContent = "READY";
+        } else if (m === "snowball-tap") {
+          dom.hudChip.textContent = "HITS: " + state.snowballs.hits;
+        } else if (m === "naughty-elf") {
+          dom.hudChip.textContent = "SCORE " + state.elf.score + " · " + state.elf.secondsLeft + "s";
+        } else if (m === "snowglobe") {
+          dom.hudChip.textContent = "STORM " + Math.round(state.globe.storm * 100) + "%";
+        } else if (m === "grinch") {
+          dom.hudChip.textContent = state.grinch.scared ? "JUMPSCARE!" : "CHEER MODE";
+        } else if (m === "ultimate") {
+          dom.hudChip.textContent = "100% VERIFIED";
+        }
+      }
+
+      function renderModeActions() {
+        if (!dom.modeActions) return;
+        dom.modeActions.innerHTML = "";
+        dom.modeActions.classList.remove("two-col");
+
+        const addBtn = function (label, onClick, isAccent) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-sec" + (isAccent ? " accent" : "");
+          btn.textContent = label;
+          btn.addEventListener("click", onClick);
+          dom.modeActions.appendChild(btn);
+          return btn;
+        };
+
+        if (state.mode === "naughty-nice") {
+          addBtn(
+            state.scanner.scanning ? "Scanning..." : (state.scanner.verdict ? "Scan Again" : "Scan Now"),
+            function () {
+              if (!state.scanner.scanning) startScan(performance.now());
+            },
+            true
+          );
+        } else if (state.mode === "snowball-tap") {
+          dom.modeActions.classList.add("two-col");
+          addBtn("Throw Volley", throwVolley, true);
+          addBtn("Clear Snow", clearSnowballs, false);
+        } else if (state.mode === "naughty-elf") {
+          addBtn("New Round", function () {
+            startElfRound(performance.now());
+          }, true);
+        } else if (state.mode === "snowglobe") {
+          dom.modeActions.classList.add("two-col");
+          addBtn("Shake Globe", function () {
+            shakeGlobe(0.75);
+          }, true);
+          addBtn("Calm Globe", calmGlobe, false);
+        } else if (state.mode === "grinch") {
+          dom.modeActions.classList.add("two-col");
+          addBtn(
+            state.grinch.scared ? "Replay Scare" : "Trigger Jumpscare",
+            function () {
+              triggerGrinchScare(performance.now());
+            },
+            true
+          );
+          addBtn(
+            state.grinch.scared
+              ? "Reset Cheer"
+              : (state.grinch.soundOn ? "Sound: On" : "Sound: Muted"),
+            function () {
+              if (state.grinch.scared) {
+                resetGrinchCheer(performance.now());
+              } else {
+                state.grinch.soundOn = !state.grinch.soundOn;
+                renderModeActions();
+              }
+            },
+            false
+          );
+        }
+      }
+
+      function renderChrome() {
+        const count = countVisited();
+        const unlocked = isUltimateUnlocked();
+
+        if (dom.progressText) {
+          dom.progressText.textContent = count + " / 5 Scanned" + (unlocked ? " • 100%" : "");
+        }
+        if (dom.progressPill) {
+          if (unlocked) dom.progressPill.classList.add("complete");
+          else dom.progressPill.classList.remove("complete");
+        }
+
+        const meta = MODE_META[state.mode] || MODE_META["naughty-nice"];
+        if (dom.modeTitle) dom.modeTitle.textContent = meta.title;
+        if (dom.modeDesc) dom.modeDesc.textContent = meta.desc;
+
+        if (dom.modeBar) {
+          dom.modeBar.innerHTML = "";
+          const order = KIT_MODES.concat(unlocked ? ["ultimate"] : []);
+          order.forEach(function (key) {
+            const item = MODE_META[key];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className =
+              "mode-pill" +
+              (item.bonus ? " bonus" : "") +
+              (state.mode === key ? " active" : "");
+
+            const spanIcon = document.createElement("span");
+            spanIcon.className = "svg-icon";
+            spanIcon.innerHTML = getIconHtml(item.icon);
+
+            const spanText = document.createElement("span");
+            const doneMark = KIT_MODES.indexOf(key) !== -1 && state.visited[key] ? " ✓" : "";
+            spanText.textContent = item.label + doneMark;
+
+            btn.appendChild(spanIcon);
+            btn.appendChild(spanText);
+            btn.addEventListener("click", function () {
+              setMode(key);
+            });
+            dom.modeBar.appendChild(btn);
+          });
+        }
+
+        renderModeActions();
+        updateHudChip();
+      }
+
+      async function enableCamera(userInitiated) {
+        if (!dom.cameraVideo) return;
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+          if (dom.camStatus) {
+            dom.camStatus.textContent = "Holiday Room Simulation Active — Camera API unavailable in this frame";
+          }
+          return;
+        }
+
+        if (state.stream) {
+          try {
+            state.stream.getTracks().forEach(function (tr) {
+              try {
+                tr.stop();
+              } catch (_e) {}
+            });
+          } catch (_e) {}
+          state.stream = null;
+        }
+
+        try {
+          if (userInitiated && dom.camStatus) {
+            dom.camStatus.textContent = "Requesting camera access...";
+          }
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: state.facingMode },
+              width: { ideal: 720 },
+              height: { ideal: 960 }
+            },
+            audio: false
+          });
+          state.stream = stream;
+          dom.cameraVideo.srcObject = stream;
+          dom.cameraVideo.muted = true;
+          dom.cameraVideo.playsInline = true;
+          const playRet = dom.cameraVideo.play();
+          if (playRet && typeof playRet.then === "function") {
+            await playRet.catch(function () {});
+          }
+          if (dom.camStatus) {
+            dom.camStatus.textContent =
+              "Live " + (state.facingMode === "user" ? "front" : "back") + " camera active";
+          }
+        } catch (_err) {
+          if (dom.camStatus) {
+            dom.camStatus.textContent = "Holiday Room Simulation Active — Tap Enable Camera for live lens";
+          }
+        }
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
         const rad = Math.min(r, w / 2, h / 2);
         ctx.beginPath();
         ctx.moveTo(x + rad, y);
@@ -1187,602 +1209,74 @@
         ctx.closePath();
       }
 
-      function initMediaPipeFaceLandmarker() {
-        try {
-          if (typeof navigator !== "undefined" && navigator.onLine === false) {
-            return;
+      function stepSimulation(nowMs) {
+        if (state.mode === "naughty-nice" && state.scanner.scanning) {
+          const elapsed = nowMs - state.scanner.scanStartMs;
+          const p = Math.min(1, elapsed / state.scanner.scanDurationMs);
+          state.scanner.beamYRatio = 0.16 + 0.66 * (0.5 - 0.5 * Math.cos(p * Math.PI * 2));
+          if (p >= 1) {
+            state.scanner.scanning = false;
+            const pool = VERDICTS.filter(function (v) {
+              return v !== state.scanner.verdict;
+            });
+            state.scanner.verdict = pool[Math.floor(Math.random() * pool.length)] || VERDICTS[0];
+            renderModeActions();
+            updateHudChip();
           }
-          const loadPromise = import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm")
-            .then(async function (vision) {
-              const filesetResolver = await vision.FilesetResolver.forVisionTasks(
-                "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
-              );
-              const landmarker = await vision.FaceLandmarker.createFromOptions(filesetResolver, {
-                baseOptions: {
-                  modelAssetPath:
-                    "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
-                  delegate: "GPU"
-                },
-                outputFaceBlendshapes: true,
-                runningMode: "VIDEO",
-                numFaces: 1
+        }
+
+        if (state.mode === "snowball-tap") {
+          const nextProj = [];
+          state.snowballs.projectiles.forEach(function (pr) {
+            const p = (nowMs - pr.startMs) / pr.durationMs;
+            if (p >= 1) {
+              state.snowballs.hits += 1;
+              state.snowballs.splats.push({
+                xRatio: pr.targetX,
+                yRatio: pr.targetY,
+                bornMs: nowMs
               });
-              state.faceLandmarker = landmarker;
-              state.faceDetectorReady = true;
-            })
-            .catch(function () {
-              state.faceDetectorReady = false;
-            });
-
-          const timeoutPromise = new Promise(function (resolve) {
-            window.setTimeout(resolve, 4500);
-          });
-
-          Promise.race([loadPromise, timeoutPromise]).catch(function () {
-            // Never block render loop
-          });
-        } catch (_err) {
-          state.faceDetectorReady = false;
-        }
-      }
-
-      function updateFaceTracking(nowMs) {
-        try {
-          if (
-            !state.faceDetectorReady ||
-            !state.faceLandmarker ||
-            !state.stream ||
-            !dom.cameraVideo ||
-            state.faceDetectBusy
-          ) {
-            return;
-          }
-          if (dom.cameraVideo.readyState < 2 || dom.cameraVideo.videoWidth <= 0) {
-            return;
-          }
-          if (nowMs - state.lastFaceDetectMs < 110) {
-            return;
-          }
-
-          state.lastFaceDetectMs = nowMs;
-          state.faceDetectBusy = true;
-
-          const result = state.faceLandmarker.detectForVideo(dom.cameraVideo, nowMs);
-          if (result && result.faceLandmarks && result.faceLandmarks.length > 0) {
-            const lm = result.faceLandmarks[0];
-            const nose = lm[1] || lm[4] || { x: 0.5, y: 0.45 };
-            const leftEye = lm[33] || { x: 0.4, y: 0.4 };
-            const rightEye = lm[263] || { x: 0.6, y: 0.4 };
-            const chin = lm[152] || { x: 0.5, y: 0.65 };
-
-            const mirroredX = state.facingMode === "user" ? 1 - nose.x : nose.x;
-            const dx = (rightEye.x - leftEye.x) * (state.facingMode === "user" ? -1 : 1);
-            const dy = rightEye.y - leftEye.y;
-            const roll = Math.atan2(dy, Math.max(0.02, Math.abs(dx))) * (dx < 0 ? -1 : 1);
-            const faceSpan = Math.max(0.12, Math.min(0.55, Math.abs(chin.y - (nose.y - 0.14)) * 1.45));
-
-            let mouthOpen = false;
-            let smile = false;
-            if (result.faceBlendshapes && result.faceBlendshapes.length > 0) {
-              const cats = result.faceBlendshapes[0].categories || [];
-              for (let i = 0; i < cats.length; i++) {
-                const c = cats[i];
-                if (c.categoryName === "jawOpen" && c.score > 0.24) {
-                  mouthOpen = true;
-                }
-                if (
-                  (c.categoryName === "mouthSmileLeft" || c.categoryName === "mouthSmileRight") &&
-                  c.score > 0.35
-                ) {
-                  smile = true;
-                }
-              }
+              updateHudChip();
+            } else {
+              nextProj.push(pr);
             }
+          });
+          state.snowballs.projectiles = nextProj;
 
-            state.face.detected = true;
-            state.face.xRatio = Math.max(0.16, Math.min(0.84, mirroredX));
-            state.face.yRatio = Math.max(0.2, Math.min(0.76, nose.y));
-            state.face.scale = Math.max(0.75, Math.min(1.5, faceSpan * 2.35));
-            state.face.roll = Math.max(-0.45, Math.min(0.45, roll));
-            state.face.mouthOpen = mouthOpen;
-            state.face.smile = smile;
+          state.snowballs.splats = state.snowballs.splats.filter(function (sp) {
+            return nowMs - sp.bornMs < 650;
+          });
+        }
 
-            if (state.activeMode === "pocket-santa" && smile) {
-              state.pocketSanta.peekUntil = nowMs + 2400;
+        if (state.mode === "naughty-elf") {
+          if (state.elf.secondsLeft > 0 && nowMs - state.elf.lastSecTickMs >= 1000) {
+            state.elf.secondsLeft = Math.max(0, state.elf.secondsLeft - 1);
+            state.elf.lastSecTickMs = nowMs;
+            if (state.elf.secondsLeft === 0) {
+              state.elf.visible = false;
             }
-          } else {
-            state.face.detected = false;
+            updateHudChip();
           }
-        } catch (_err) {
-          state.face.detected = false;
-        } finally {
-          state.faceDetectBusy = false;
-        }
-      }
-
-      function readQueryItem() {
-        try {
-          const params = new URLSearchParams(window.location.search || "");
-          const raw = (params.get("item") || "santa-beard").toLowerCase().trim();
-          if (raw === "ultimate") {
-            state.ultimatePreviewUnlocked = true;
-            return "ultimate";
+          if (state.elf.secondsLeft > 0 && nowMs >= state.elf.hopAtMs) {
+            hopElf(nowMs);
           }
-          if (Object.prototype.hasOwnProperty.call(MODES, raw)) {
-            return raw;
-          }
-        } catch (_err) {
-          // Fallback to santa-beard
-        }
-        return "santa-beard";
-      }
-
-      function triggerCompactWelcomePulse() {
-        window.clearTimeout(state.settledTimerId);
-        const cfg = MODES[state.activeMode] || MODES["santa-beard"];
-        if (dom.protocolArtifact) {
-          dom.protocolArtifact.textContent =
-            "Kozan Christmas Party • Human Verification Portal • Artifact Detected: " +
-            cfg.portalName +
-            " • Initializing Verification Protocol...";
-        }
-        if (dom.protocolMessage) {
-          dom.protocolMessage.textContent = cfg.message;
-        }
-        if (dom.protocolBadge) {
-          dom.protocolBadge.textContent = "Init";
-        }
-        if (dom.protocolStrip) {
-          dom.protocolStrip.classList.remove("settled");
-        }
-        state.settledTimerId = window.setTimeout(function () {
-          if (dom.protocolStrip) {
-            dom.protocolStrip.classList.add("settled");
-          }
-          if (dom.protocolArtifact) {
-            dom.protocolArtifact.textContent = "Artifact: " + cfg.title;
-          }
-          if (dom.protocolBadge) {
-            dom.protocolBadge.textContent = "Ready";
-          }
-        }, 1350);
-      }
-
-      function configureActionButtons() {
-        const btns = [dom.actionBtnA, dom.actionBtnB, dom.actionBtnC];
-        btns.forEach(function (b) {
-          if (b) {
-            b.classList.add("hidden");
-            b.onclick = null;
-          }
-        });
-        if (dom.secondaryControls) {
-          dom.secondaryControls.classList.remove("two-col");
         }
 
-        const mode = state.activeMode;
+        if (state.mode === "snowglobe") {
+          if (nowMs > state.globe.shakeUntilMs) {
+            state.globe.storm = Math.max(0.14, state.globe.storm - 0.006);
+          }
+        }
 
-        if (mode === "santa-beard") {
-          if (dom.secondaryControls) dom.secondaryControls.classList.add("two-col");
-          if (dom.actionBtnA && dom.actionBtnALabel) {
-            dom.actionBtnALabel.textContent = "HO! HO! HO! Cheer";
-            dom.actionBtnA.classList.remove("hidden");
-            dom.actionBtnA.onclick = function () {
-              state.face.manualMouthBoostUntil = performance.now() + 1800;
-            };
-          }
-          if (dom.actionBtnB && dom.actionBtnBLabel) {
-            dom.actionBtnBLabel.textContent = "Tilt Head";
-            dom.actionBtnB.classList.remove("hidden");
-            dom.actionBtnB.onclick = function () {
-              state.face.guideTilt = state.face.guideTilt === 0 ? -0.1 : state.face.guideTilt < 0 ? 0.1 : 0;
-            };
-          }
-        } else if (mode === "reindeer") {
-          if (dom.actionBtnA && dom.actionBtnALabel) {
-            dom.actionBtnALabel.textContent = "Tilt Antlers";
-            dom.actionBtnA.classList.remove("hidden");
-            dom.actionBtnA.onclick = function () {
-              state.face.guideTilt = state.face.guideTilt === 0 ? -0.09 : state.face.guideTilt < 0 ? 0.09 : 0;
-            };
-          }
-        } else if (mode === "incognito") {
-          if (dom.actionBtnA && dom.actionBtnALabel) {
-            dom.actionBtnALabel.textContent = "Adjust Shades";
-            dom.actionBtnA.classList.remove("hidden");
-            dom.actionBtnA.onclick = function () {
-              state.face.guideYRatio = state.face.guideYRatio < 0.48 ? 0.52 : 0.42;
-            };
-          }
-        } else if (mode === "cookie-santa") {
-          if (dom.secondaryControls) dom.secondaryControls.classList.add("two-col");
-          if (dom.actionBtnA && dom.actionBtnALabel) {
-            dom.actionBtnALabel.textContent = "Feed Cookie Crunch";
-            dom.actionBtnA.classList.remove("hidden");
-            dom.actionBtnA.onclick = function () {
-              feedCookieToSanta();
-            };
-          }
-          if (dom.actionBtnB && dom.actionBtnBLabel) {
-            dom.actionBtnBLabel.textContent = "Reset Meter";
-            dom.actionBtnB.classList.remove("hidden");
-            dom.actionBtnB.onclick = function () {
-              state.cookie.sugarLevel = 12;
-              state.cookie.xRatio = 0.28;
-              state.cookie.yRatio = 0.72;
-              state.cookie.speech = "Sugar reset to 12%. Feed me!";
-            };
-          }
-        } else if (mode === "naughty-nice") {
-          if (dom.actionBtnA && dom.actionBtnALabel) {
-            dom.actionBtnALabel.textContent = "New Verdict Scan";
-            dom.actionBtnA.classList.remove("hidden");
-            dom.actionBtnA.onclick = function () {
-              const pool = NAUGHTY_NICE_VERDICTS.filter(function (v) {
-                return v !== state.scanner.verdict;
-              });
-              state.scanner.verdict = pool[Math.floor(Math.random() * pool.length)] || NAUGHTY_NICE_VERDICTS[0];
-              state.scanner.rescanStartMs = performance.now();
-            };
-          }
-        } else if (mode === "pocket-santa") {
-          if (dom.secondaryControls) dom.secondaryControls.classList.add("two-col");
-          if (dom.actionBtnA && dom.actionBtnALabel) {
-            dom.actionBtnALabel.textContent = "Peek Santa";
-            dom.actionBtnA.classList.remove("hidden");
-            dom.actionBtnA.onclick = function () {
-              triggerPocketSantaPeek();
-            };
-          }
-          if (dom.actionBtnB && dom.actionBtnBLabel) {
-            dom.actionBtnBLabel.textContent = "Next Cue Card";
-            dom.actionBtnB.classList.remove("hidden");
-            dom.actionBtnB.onclick = function () {
-              const idx = POCKET_CUE_CARDS.indexOf(state.pocketSanta.cueCard);
-              state.pocketSanta.cueCard = POCKET_CUE_CARDS[(idx + 1) % POCKET_CUE_CARDS.length];
-              state.pocketSanta.peekUntil = performance.now() + 3200;
-            };
-          }
-        } else if (mode === "snowball-tap") {
-          if (dom.actionBtnA && dom.actionBtnALabel) {
-            dom.actionBtnALabel.textContent = "Burst Ornaments & Snow";
-            dom.actionBtnA.classList.remove("hidden");
-            dom.actionBtnA.onclick = function () {
-              spawnSnowballBurst(state.snowball.santaXRatio, state.snowball.santaYRatio);
-            };
-          }
-        } else if (mode === "jingle-reflex") {
-          if (dom.actionBtnA && dom.actionBtnALabel) {
-            dom.actionBtnALabel.textContent = "Jingle Bell Tap";
-            dom.actionBtnA.classList.remove("hidden");
-            dom.actionBtnA.onclick = function () {
-              registerReflexTap();
-            };
-          }
-        } else if (mode === "artifact-scan") {
-          if (dom.secondaryControls) dom.secondaryControls.classList.add("two-col");
-          if (dom.actionBtnA && dom.actionBtnALabel) {
-            dom.actionBtnALabel.textContent = "Cycle Diagnostic";
-            dom.actionBtnA.classList.remove("hidden");
-            dom.actionBtnA.onclick = function () {
-              const idx = ARTIFACT_READOUTS.indexOf(state.scanner.readout);
-              state.scanner.readout = ARTIFACT_READOUTS[(idx + 1) % ARTIFACT_READOUTS.length];
-              state.scanner.rescanStartMs = performance.now();
-            };
-          }
-          if (dom.actionBtnB && dom.actionBtnBLabel) {
-            const curFrame = CARD_FRAME_STYLES[state.cardFrame.index] || CARD_FRAME_STYLES[0];
-            dom.actionBtnBLabel.textContent = "Frame: " + curFrame.label;
-            dom.actionBtnB.classList.remove("hidden");
-            dom.actionBtnB.onclick = function () {
-              state.cardFrame.index = (state.cardFrame.index + 1) % CARD_FRAME_STYLES.length;
-              configureActionButtons();
-            };
-          }
-        } else if (mode === "ultimate") {
-          if (dom.actionBtnA && dom.actionBtnALabel) {
-            dom.actionBtnALabel.textContent = "100% Verified Human Seal Active";
-            dom.actionBtnA.classList.remove("hidden");
-            dom.actionBtnA.onclick = function () {
-              triggerCompactWelcomePulse();
-            };
+        if (state.mode === "grinch" && !state.grinch.scared) {
+          if (nowMs - state.grinch.cheerStartMs >= state.grinch.scareDelayMs) {
+            triggerGrinchScare(nowMs);
           }
         }
       }
 
-      function feedCookieToSanta() {
-        const now = performance.now();
-        state.cookie.sugarLevel = Math.min(104, state.cookie.sugarLevel + 23);
-        state.cookie.munchUntil = now + 1500;
-        const unsafeTag = state.cookie.sugarLevel >= 100 ? " (UNSAFE!)" : "";
-        state.cookie.speech = "CRUNCH! Sugar: " + state.cookie.sugarLevel + "%" + unsafeTag;
-
-        for (let i = 0; i < 8; i++) {
-          const ang = (i / 8) * Math.PI * 2;
-          state.cookie.crumbs.push({
-            xRatio: state.cookie.santaXRatio,
-            yRatio: state.cookie.santaYRatio,
-            vx: Math.cos(ang) * 0.16,
-            vy: Math.sin(ang) * 0.16 - 0.08,
-            bornMs: now
-          });
-        }
-      }
-
-      function triggerPocketSantaPeek() {
-        const now = performance.now();
-        state.pocketSanta.peekUntil = now + 3200;
-        const idx = POCKET_CUE_CARDS.indexOf(state.pocketSanta.cueCard);
-        state.pocketSanta.cueCard = POCKET_CUE_CARDS[(idx + 1) % POCKET_CUE_CARDS.length];
-      }
-
-      function spawnSnowballBurst(xRatio, yRatio) {
-        const now = performance.now();
-        const kinds = ["ornament", "snowball", "candy"];
-        for (let i = 0; i < 6; i++) {
-          const ang = (i / 6) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
-          const spd = 0.14 + Math.random() * 0.18;
-          state.snowball.projectiles.push({
-            xRatio: xRatio,
-            yRatio: yRatio,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 0.06,
-            kind: kinds[i % kinds.length],
-            bornMs: now
-          });
-        }
-        const distSanta = Math.hypot(xRatio - state.snowball.santaXRatio, yRatio - state.snowball.santaYRatio);
-        if (distSanta <= 0.25) {
-          state.snowball.reactUntil = now + 1600;
-          state.snowball.reactText = "Ho! Direct ornament & snow hit!";
-        }
-      }
-
-      function registerReflexTap() {
-        const now = performance.now();
-        state.reflex.taps += 1;
-        state.reflex.jingleUntil = now + 650;
-        if (state.reflex.taps >= 5) {
-          state.reflex.confirmed = true;
-        }
-      }
-
-      function renderPillsAndDrawer() {
-        const scanned = countCoreScanned();
-        const total = CORE_MODES.length;
-        const allDone = isAllCoreScanned();
-        const showUltimate = canShowUltimate();
-
-        if (allDone) {
-          state.ultimatePreviewUnlocked = true;
-        }
-
-        if (dom.drawerCountLabel) {
-          dom.drawerCountLabel.textContent = "Kit (" + scanned + "/" + total + ")";
-        }
-        if (dom.drawerProgressText) {
-          dom.drawerProgressText.textContent = scanned + " / " + total + " Scanned";
-        }
-        if (dom.drawerToggleBtn) {
-          if (allDone) dom.drawerToggleBtn.classList.add("complete");
-          else dom.drawerToggleBtn.classList.remove("complete");
-        }
-        if (dom.completeBanner) {
-          if (allDone) dom.completeBanner.classList.remove("hidden");
-          else dom.completeBanner.classList.add("hidden");
-        }
-
-        if (dom.filterPills) {
-          dom.filterPills.innerHTML = "";
-          const pillKeys = CORE_MODES.concat(showUltimate ? ["ultimate"] : []);
-          pillKeys.forEach(function (key) {
-            const item = MODES[key];
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "filter-pill" + (state.activeMode === key ? " active" : "");
-
-            const iconSpan = document.createElement("span");
-            iconSpan.className = "svg-icon";
-            iconSpan.innerHTML = svgMarkup(item.artKey);
-
-            const labelSpan = document.createElement("span");
-            const checked = CORE_MODES.includes(key) && state.progress[key];
-            labelSpan.textContent = item.label + (checked ? " ✓" : "");
-
-            btn.appendChild(iconSpan);
-            btn.appendChild(labelSpan);
-            btn.addEventListener("click", function () {
-              selectMode(key);
-            });
-            dom.filterPills.appendChild(btn);
-          });
-        }
-
-        if (dom.artifactList) {
-          dom.artifactList.innerHTML = "";
-          ALL_MODES.forEach(function (key) {
-            const item = MODES[key];
-            const isCore = CORE_MODES.includes(key);
-            const unlocked = isCore ? Boolean(state.progress[key]) : showUltimate;
-
-            const rowBtn = document.createElement("button");
-            rowBtn.type = "button";
-            rowBtn.className = "artifact-item-btn" + (unlocked ? " unlocked" : "");
-
-            const left = document.createElement("div");
-            left.className = "artifact-item-left";
-
-            const artSpan = document.createElement("span");
-            artSpan.className = "svg-art-sm";
-            artSpan.innerHTML = svgMarkup(item.artKey);
-
-            const textCol = document.createElement("div");
-            textCol.style.minWidth = "0";
-
-            const nameEl = document.createElement("div");
-            nameEl.className = "artifact-item-title";
-            nameEl.textContent = item.title + " (?item=" + key + ")";
-
-            const msgEl = document.createElement("div");
-            msgEl.className = "artifact-item-desc";
-            msgEl.textContent = item.message;
-
-            textCol.appendChild(nameEl);
-            textCol.appendChild(msgEl);
-            left.appendChild(artSpan);
-            left.appendChild(textCol);
-
-            const chip = document.createElement("span");
-            chip.className = "status-chip " + (unlocked ? "done" : "todo");
-            chip.textContent = unlocked ? (isCore ? "SCANNED" : "UNLOCKED") : "TRY MODE";
-
-            rowBtn.appendChild(left);
-            rowBtn.appendChild(chip);
-            rowBtn.addEventListener("click", function () {
-              if (key === "ultimate") {
-                state.ultimatePreviewUnlocked = true;
-              }
-              selectMode(key);
-              setDrawerOpen(false);
-            });
-
-            dom.artifactList.appendChild(rowBtn);
-          });
-        }
-      }
-
-      function selectMode(modeKey) {
-        if (!MODES[modeKey]) return;
-        state.activeMode = modeKey;
-
-        if (CORE_MODES.includes(modeKey)) {
-          state.progress[modeKey] = true;
-          saveProgress();
-          if (isAllCoreScanned()) {
-            state.ultimatePreviewUnlocked = true;
-          }
-        } else if (modeKey === "ultimate") {
-          state.ultimatePreviewUnlocked = true;
-        }
-
-        if (modeKey === "naughty-nice") {
-          state.scanner.verdict =
-            NAUGHTY_NICE_VERDICTS[Math.floor(Math.random() * NAUGHTY_NICE_VERDICTS.length)];
-          state.scanner.rescanStartMs = performance.now();
-        } else if (modeKey === "artifact-scan") {
-          state.scanner.readout =
-            ARTIFACT_READOUTS[Math.floor(Math.random() * ARTIFACT_READOUTS.length)];
-          state.scanner.rescanStartMs = performance.now();
-        }
-
-        configureActionButtons();
-        renderPillsAndDrawer();
-        triggerCompactWelcomePulse();
-      }
-
-      function setDrawerOpen(open) {
-        if (!dom.kitDrawer || !dom.drawerToggleBtn) return;
-        if (open) {
-          dom.kitDrawer.classList.remove("hidden");
-          dom.drawerToggleBtn.setAttribute("aria-expanded", "true");
-        } else {
-          dom.kitDrawer.classList.add("hidden");
-          dom.drawerToggleBtn.setAttribute("aria-expanded", "false");
-        }
-      }
-
-      function setCameraStatus(msg) {
-        if (dom.camStatusText) {
-          dom.camStatusText.textContent = msg;
-        }
-      }
-
-      async function startCamera(isUserGesture) {
-        if (!dom.cameraVideo) return;
-
-        try {
-          if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
-            state.cameraActive = false;
-            setCameraStatus("Festive Booth Simulation Active — Tap Enable Camera for Live Lens");
-            return;
-          }
-
-          if (state.stream) {
-            try {
-              state.stream.getTracks().forEach(function (track) {
-                try {
-                  track.stop();
-                } catch (_err) {
-                  // Ignore
-                }
-              });
-            } catch (_err) {
-              // Ignore
-            }
-            state.stream = null;
-          }
-
-          setCameraStatus(
-            isUserGesture
-              ? "Connecting live camera lens..."
-              : "Festive Booth Simulation Active — Tap Enable Camera for Live Lens"
-          );
-
-          const stream = await navigator.mediaDevices.getUserMedia({
-            video: {
-              facingMode: { ideal: state.facingMode },
-              width: { ideal: 720 },
-              height: { ideal: 960 }
-            },
-            audio: false
-          });
-
-          state.stream = stream;
-          dom.cameraVideo.srcObject = stream;
-          dom.cameraVideo.muted = true;
-          dom.cameraVideo.playsInline = true;
-
-          const playPromise = dom.cameraVideo.play();
-          if (playPromise && typeof playPromise.then === "function") {
-            await playPromise.catch(function () {
-              // Loop checks readyState >= 2 safely
-            });
-          }
-
-          state.cameraActive = true;
-          setCameraStatus(
-            "Live " + (state.facingMode === "user" ? "front" : "back") + " lens active."
-          );
-        } catch (_err) {
-          state.cameraActive = false;
-          setCameraStatus("Festive Booth Simulation Active — Tap Enable Camera for Live Lens");
-        }
-      }
-
-      function getFaceAnchor(timeSec) {
-        if (state.face.detected) {
-          return {
-            xRatio: state.face.xRatio,
-            yRatio: state.face.yRatio,
-            scale: state.face.scale,
-            roll: state.face.roll,
-            mouthOpen: state.face.mouthOpen,
-            smile: state.face.smile
-          };
-        }
-        const gentleBob = Math.sin((timeSec || 0) * 1.6) * 0.012;
-        return {
-          xRatio: state.face.guideXRatio,
-          yRatio: state.face.guideYRatio + gentleBob,
-          scale: 1.0,
-          roll: state.face.guideTilt + Math.sin((timeSec || 0) * 1.3) * 0.025,
-          mouthOpen: performance.now() < state.face.manualMouthBoostUntil,
-          smile: performance.now() < state.face.manualSmileBoostUntil
-        };
-      }
-
-      function drawBaseFeed(ctx, w, h, timeSec, modeKey) {
-        const hasLiveFrame =
+      function drawBackgroundFeed(ctx, w, h, timeSec) {
+        const videoReady =
           Boolean(state.stream) &&
           dom.cameraVideo &&
           dom.cameraVideo.readyState >= 2 &&
@@ -1790,572 +1284,568 @@
           dom.cameraVideo.videoHeight > 0;
 
         ctx.save();
-        if (modeKey === "artifact-scan" && CARD_FRAME_STYLES[state.cardFrame.index].id === "comic") {
-          ctx.filter = "contrast(1.2) saturate(1.22)";
-        }
-
-        if (hasLiveFrame) {
+        if (videoReady) {
           const vw = dom.cameraVideo.videoWidth;
           const vh = dom.cameraVideo.videoHeight;
-          const srcAspect = vw / vh;
-          const dstAspect = w / h;
-
+          const srcRatio = vw / vh;
+          const dstRatio = w / h;
           let sx = 0;
           let sy = 0;
           let sw = vw;
           let sh = vh;
-
-          if (srcAspect > dstAspect) {
-            sw = vh * dstAspect;
+          if (srcRatio > dstRatio) {
+            sw = vh * dstRatio;
             sx = (vw - sw) / 2;
           } else {
-            sh = vw / dstAspect;
+            sh = vw / dstRatio;
             sy = (vh - sh) / 2;
           }
-
           if (state.facingMode === "user") {
             ctx.translate(w, 0);
             ctx.scale(-1, 1);
           }
           ctx.drawImage(dom.cameraVideo, sx, sy, sw, sh, 0, 0, w, h);
         } else {
-          const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-          bgGrad.addColorStop(0, "#164234");
-          bgGrad.addColorStop(0.55, "#0d2b21");
-          bgGrad.addColorStop(1, "#081914");
-          ctx.fillStyle = bgGrad;
+          // Animated holiday room simulation feed
+          const grad = ctx.createLinearGradient(0, 0, 0, h);
+          grad.addColorStop(0, "#174636");
+          grad.addColorStop(0.55, "#0e2f24");
+          grad.addColorStop(1, "#081b15");
+          ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
 
-          for (let i = 0; i < 12; i++) {
-            const gx = ((i * 97 + timeSec * (14 + (i % 3) * 6)) % (w - 40)) + 20;
-            const gy = ((i * 83 + Math.sin(timeSec * 1.8 + i) * 16) % (h - 140)) + 30;
-            ctx.fillStyle = i % 2 === 0 ? "rgba(248, 206, 102, 0.16)" : "rgba(253, 247, 234, 0.14)";
+          // Warm string lights along top
+          const s = w / 720;
+          ctx.strokeStyle = "#29463b";
+          ctx.lineWidth = 3 * s;
+          ctx.beginPath();
+          ctx.moveTo(24 * s, 54 * s);
+          ctx.quadraticCurveTo(w / 2, 86 * s, w - 24 * s, 54 * s);
+          ctx.stroke();
+
+          const bulbColors = ["#fad16b", "#ef4444", "#4ade80", "#60a5fa", "#f472b6"];
+          for (let b = 0; b < 9; b++) {
+            const t = b / 8;
+            const bx = (36 + t * (w - 72)) * s;
+            const by = (54 + 4 * t * (1 - t) * 32) * s;
+            const glow = 0.65 + 0.35 * Math.sin(timeSec * 3 + b);
+            ctx.save();
+            ctx.globalAlpha = glow;
+            ctx.fillStyle = bulbColors[b % bulbColors.length];
             ctx.beginPath();
-            ctx.arc(gx, gy, 4 + (i % 3) * 2, 0, Math.PI * 2);
+            ctx.ellipse(bx, by + 8 * s, 6.5 * s, 9 * s, 0, 0, Math.PI * 2);
             ctx.fill();
+            ctx.restore();
           }
 
+          // Cozy room glow & festive silhouette
           const cx = w * 0.5;
-          const cy = h * 0.46 + Math.sin(timeSec * 2.0) * (w * 0.008);
-          ctx.fillStyle = "rgba(253, 247, 234, 0.14)";
+          const cy = h * 0.5 + Math.sin(timeSec * 2) * 5 * s;
+          ctx.fillStyle = "rgba(250, 209, 107, 0.08)";
           ctx.beginPath();
-          ctx.arc(cx, cy - h * 0.05, w * 0.11, 0, Math.PI * 2);
+          ctx.arc(cx, cy, w * 0.27, 0, Math.PI * 2);
           ctx.fill();
 
+          ctx.fillStyle = "rgba(252, 246, 232, 0.14)";
           ctx.beginPath();
-          ctx.ellipse(cx, cy + h * 0.12, w * 0.2, w * 0.13, 0, Math.PI, Math.PI * 2);
+          ctx.arc(cx, cy - 36 * s, 56 * s, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(cx, cy + 56 * s, 102 * s, 64 * s, 0, Math.PI, Math.PI * 2);
           ctx.fill();
 
-          const s = w / 720;
-          ctx.fillStyle = "#fdf7ea";
+          ctx.fillStyle = "rgba(252, 246, 232, 0.85)";
           ctx.font = "bold " + Math.round(16 * s) + "px Georgia, serif";
           ctx.textAlign = "center";
-          ctx.fillText("FESTIVE BOOTH SIMULATION", cx, h * 0.66);
+          ctx.fillText("KOZAN HOLIDAY LOUNGE SIM", cx, h * 0.66);
 
-          ctx.fillStyle = "rgba(253, 247, 234, 0.78)";
-          ctx.font = Math.round(12 * s) + "px sans-serif";
-          ctx.fillText("Tap Enable Camera for Live Lens · Ready to Snap", cx, h * 0.7);
+          ctx.fillStyle = "rgba(252, 246, 232, 0.65)";
+          ctx.font = Math.round(12.5 * s) + "px sans-serif";
+          ctx.fillText("Tap Enable Camera for live lens or play right here", cx, h * 0.7);
         }
+        ctx.restore();
+      }
+
+      function drawElfProp(ctx, cx, cy, size, timeSec) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(Math.sin(timeSec * 8) * 0.09);
+
+        // Elf hat
+        ctx.fillStyle = "#1f7a4c";
+        ctx.strokeStyle = "#14532d";
+        ctx.lineWidth = Math.max(2, size * 0.03);
+        ctx.beginPath();
+        ctx.moveTo(-size * 0.44, -size * 0.05);
+        ctx.lineTo(0, -size * 0.58);
+        ctx.lineTo(size * 0.48, -size * 0.16);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Hat bell
+        ctx.fillStyle = "#fad16b";
+        ctx.beginPath();
+        ctx.arc(size * 0.48, -size * 0.16, size * 0.09, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Face
+        ctx.fillStyle = "#fbd3b6";
+        ctx.beginPath();
+        ctx.arc(0, size * 0.12, size * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Mischievous grin & eyes
+        ctx.fillStyle = "#152921";
+        ctx.beginPath();
+        ctx.arc(-size * 0.1, size * 0.09, size * 0.036, 0, Math.PI * 2);
+        ctx.arc(size * 0.1, size * 0.09, size * 0.036, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#b81d30";
+        ctx.lineWidth = Math.max(2, size * 0.028);
+        ctx.beginPath();
+        ctx.arc(0, size * 0.16, size * 0.12, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
 
         ctx.restore();
       }
 
-      function drawModeOverlay(ctx, w, h, timeSec, nowMs, opts) {
-        const modeKey = opts.modeKey;
-        const s = w / 720;
-        const anchor = getFaceAnchor(timeSec);
+      function drawGrinchProp(ctx, cx, cy, size, angle) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle || 0);
 
+        const r = size * 0.36;
+        // Grinch green head
+        ctx.fillStyle = "#65c93b";
+        ctx.strokeStyle = "#1c4a12";
+        ctx.lineWidth = Math.max(3, size * 0.025);
+        ctx.beginPath();
+        ctx.ellipse(0, size * 0.04, r * 0.88, r * 1.05, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Tilted Santa cap
+        ctx.fillStyle = "#d9263c";
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.85, -r * 0.55);
+        ctx.quadraticCurveTo(-r * 0.1, -r * 1.45, r * 0.95, -r * 0.95);
+        ctx.lineTo(r * 0.55, -r * 0.45);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#fcf6e8";
+        ctx.beginPath();
+        ctx.arc(r * 0.96, -r * 0.95, r * 0.17, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Mischievous slanted brows & yellow/red eyes
+        ctx.strokeStyle = "#1c4a12";
+        ctx.lineWidth = Math.max(3, size * 0.03);
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.65, -r * 0.34);
+        ctx.lineTo(-r * 0.1, -r * 0.12);
+        ctx.moveTo(r * 0.65, -r * 0.34);
+        ctx.lineTo(r * 0.1, -r * 0.12);
+        ctx.stroke();
+
+        [-r * 0.34, r * 0.34].forEach(function (ex) {
+          ctx.fillStyle = "#fef08a";
+          ctx.beginPath();
+          ctx.arc(ex, -r * 0.06, r * 0.18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.arc(ex, -r * 0.06, r * 0.07, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Wide mischievous Grinch grin
+        ctx.fillStyle = "#152921";
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.62, r * 0.32);
+        ctx.quadraticCurveTo(0, r * 0.86, r * 0.62, r * 0.32);
+        ctx.quadraticCurveTo(0, r * 0.52, -r * 0.62, r * 0.32);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function getModeBadgeText() {
+        if (state.mode === "naughty-nice") {
+          return state.scanner.verdict || "NAUGHTY / NICE SCANNER";
+        }
+        if (state.mode === "snowball-tap") {
+          return "SNOWBALL HITS: " + state.snowballs.hits;
+        }
+        if (state.mode === "naughty-elf") {
+          return "ELF SCORE: " + state.elf.score;
+        }
+        if (state.mode === "snowglobe") {
+          return "SNOW GLOBE · " + Math.round(state.globe.storm * 100) + "%";
+        }
+        if (state.mode === "grinch") {
+          return state.grinch.scared ? "GRINCH JUMPSCARE" : "FESTIVE CHEER";
+        }
+        return "100% VERIFIED HUMAN";
+      }
+
+      function drawOverlay(ctx, w, h, timeSec, nowMs) {
+        const s = w / 720;
         ctx.save();
 
-        if (modeKey === "santa-beard") {
-          const fx = anchor.xRatio * w;
-          const fy = anchor.yRatio * h;
-          const hatW = 195 * s * anchor.scale;
-          const hatH = 135 * s * anchor.scale;
-          const beardW = 178 * s * anchor.scale;
-          const beardH = 128 * s * anchor.scale;
-          const bounce = anchor.mouthOpen ? Math.sin(nowMs * 0.03) * 8 * s : 0;
+        if (state.mode === "naughty-nice") {
+          ctx.strokeStyle = "#1f7a4c";
+          ctx.lineWidth = 10 * s;
+          roundRect(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 22 * s);
+          ctx.stroke();
 
-          drawArt(ctx, "hatSanta", fx + 12 * s * anchor.scale, fy - 96 * s * anchor.scale, hatW, hatH, anchor.roll, 1);
-          drawArt(ctx, "beard", fx, fy + 62 * s * anchor.scale + bounce, beardW, beardH, anchor.roll, 0.97);
+          const beamY = state.scanner.scanning
+            ? state.scanner.beamYRatio * h
+            : h * 0.24;
 
-          if (anchor.mouthOpen) {
-            const bw = 186 * s;
-            const bh = 38 * s;
-            const bx = w / 2 - bw / 2;
-            const by = h * 0.22;
-            roundRectPath(ctx, bx, by, bw, bh, 12 * s);
-            ctx.fillStyle = "rgba(253, 247, 234, 0.96)";
+          ctx.save();
+          const beamGrad = ctx.createLinearGradient(0, beamY - 22 * s, 0, beamY + 22 * s);
+          beamGrad.addColorStop(0, "rgba(217, 38, 60, 0)");
+          beamGrad.addColorStop(0.5, "rgba(217, 38, 60, 0.72)");
+          beamGrad.addColorStop(1, "rgba(217, 38, 60, 0)");
+          ctx.fillStyle = beamGrad;
+          ctx.fillRect(20 * s, beamY - 22 * s, w - 40 * s, 44 * s);
+
+          ctx.strokeStyle = "#fad16b";
+          ctx.lineWidth = 3 * s;
+          ctx.beginPath();
+          ctx.moveTo(22 * s, beamY);
+          ctx.lineTo(w - 22 * s, beamY);
+          ctx.stroke();
+          ctx.restore();
+
+          if (state.scanner.verdict) {
+            const boxW = Math.min(w - 40 * s, 520 * s);
+            const boxH = 62 * s;
+            const boxX = (w - boxW) / 2;
+            const boxY = h * 0.14;
+            roundRect(ctx, boxX, boxY, boxW, boxH, 14 * s);
+            ctx.fillStyle = "rgba(17, 52, 40, 0.94)";
             ctx.fill();
-            ctx.strokeStyle = "#dc263b";
+            ctx.strokeStyle = "#fad16b";
+            ctx.lineWidth = 2.8 * s;
+            ctx.stroke();
+
+            ctx.fillStyle = "#fad16b";
+            ctx.font = "900 " + Math.round(10.5 * s) + "px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("VERIFICATION VERDICT LOCKED", w / 2, boxY + boxH * 0.32);
+
+            ctx.fillStyle = "#fcf6e8";
+            ctx.font = "900 " + Math.round(15 * s) + "px Georgia, serif";
+            ctx.fillText(state.scanner.verdict, w / 2, boxY + boxH * 0.68, boxW - 24 * s);
+          }
+        } else if (state.mode === "snowball-tap") {
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 9 * s;
+          roundRect(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 22 * s);
+          ctx.stroke();
+
+          // Flying snowballs
+          state.snowballs.projectiles.forEach(function (pr) {
+            const p = Math.min(1, Math.max(0, (nowMs - pr.startMs) / pr.durationMs));
+            const arc = Math.sin(p * Math.PI) * 0.14;
+            const px = (pr.startX + (pr.targetX - pr.startX) * p) * w;
+            const py = (pr.startY + (pr.targetY - pr.startY) * p - arc) * h;
+            const rad = (18 - p * 5) * s;
+
+            ctx.fillStyle = "#ffffff";
+            ctx.strokeStyle = "#0284c7";
+            ctx.lineWidth = 2.5 * s;
+            ctx.beginPath();
+            ctx.arc(px, py, rad, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          });
+
+          // Snow splats
+          state.snowballs.splats.forEach(function (sp) {
+            const age = (nowMs - sp.bornMs) / 650;
+            const alpha = Math.max(0, 1 - age);
+            const sx = sp.xRatio * w;
+            const sy = sp.yRatio * h;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = "#f0f9ff";
+            ctx.beginPath();
+            ctx.arc(sx, sy, (16 + age * 28) * s, 0, Math.PI * 2);
+            ctx.fill();
+
+            for (let k = 0; k < 6; k++) {
+              const ang = (k / 6) * Math.PI * 2 + 0.3;
+              const dist = (18 + age * 36) * s;
+              ctx.beginPath();
+              ctx.arc(sx + Math.cos(ang) * dist, sy + Math.sin(ang) * dist, 5.5 * s, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          });
+        } else if (state.mode === "naughty-elf") {
+          ctx.strokeStyle = "#1f7a4c";
+          ctx.lineWidth = 9 * s;
+          roundRect(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 22 * s);
+          ctx.stroke();
+
+          if (state.elf.visible) {
+            const ex = state.elf.xRatio * w;
+            const ey = state.elf.yRatio * h;
+            drawElfProp(ctx, ex, ey, 118 * s, timeSec);
+          }
+
+          if (nowMs < state.elf.popUntilMs && state.elf.popMsg) {
+            ctx.fillStyle = "#fad16b";
+            ctx.strokeStyle = "#152921";
+            ctx.lineWidth = 2.5 * s;
+            const pw = 250 * s;
+            const ph = 36 * s;
+            const px = (w - pw) / 2;
+            const py = h * 0.13;
+            roundRect(ctx, px, py, pw, ph, 10 * s);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#152921";
+            ctx.font = "900 " + Math.round(12.5 * s) + "px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(state.elf.popMsg, w / 2, py + ph / 2 + 0.5);
+          }
+        } else if (state.mode === "snowglobe") {
+          const cx = w * 0.5;
+          const cy = h * 0.46;
+          const r = Math.min(w, h * 0.78) * 0.44;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.clip();
+
+          const storm = state.globe.storm;
+          const count = Math.round(22 + storm * 42);
+          for (let i = 0; i < count && i < state.globe.flakes.length; i++) {
+            const fl = state.globe.flakes[i];
+            const fallSpeed = fl.speed * (0.65 + storm * 2.4);
+            const yProg = (fl.v + timeSec * fallSpeed) % 1;
+            const sway = Math.sin(timeSec * (2.5 + storm * 5) + fl.swayPhase) * (10 + storm * 24) * s;
+            const fx = cx - r + fl.u * (r * 2) + sway;
+            const fy = cy - r + yProg * (r * 2);
+
+            ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+            ctx.beginPath();
+            ctx.arc(fx, fy, fl.r * s, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Glossy glass highlight arc
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.36)";
+          ctx.lineWidth = 7 * s;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(cx, cy, r - 12 * s, -Math.PI * 0.82, -Math.PI * 0.45);
+          ctx.stroke();
+          ctx.restore();
+
+          // Snow globe glass rim & wooden base
+          ctx.strokeStyle = "#bae6fd";
+          ctx.lineWidth = 8 * s;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          const bw = r * 1.15;
+          const bh = 38 * s;
+          roundRect(ctx, cx - bw / 2, cy + r - 10 * s, bw, bh, 12 * s);
+          ctx.fillStyle = "#7c3f1d";
+          ctx.fill();
+          ctx.strokeStyle = "#fad16b";
+          ctx.lineWidth = 2.5 * s;
+          ctx.stroke();
+        } else if (state.mode === "grinch") {
+          if (!state.grinch.scared) {
+            ctx.strokeStyle = "#fad16b";
+            ctx.lineWidth = 9 * s;
+            roundRect(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 22 * s);
+            ctx.stroke();
+
+            const elapsed = Math.max(0, nowMs - state.grinch.cheerStartMs);
+            const pct = Math.min(100, Math.round((elapsed / state.grinch.scareDelayMs) * 100));
+
+            const cardW = Math.min(w - 44 * s, 460 * s);
+            const cardH = 56 * s;
+            const cardX = (w - cardW) / 2;
+            const cardY = h * 0.14;
+            roundRect(ctx, cardX, cardY, cardW, cardH, 13 * s);
+            ctx.fillStyle = "rgba(17, 52, 40, 0.93)";
+            ctx.fill();
+            ctx.strokeStyle = "#fad16b";
             ctx.lineWidth = 2.5 * s;
             ctx.stroke();
 
-            ctx.fillStyle = "#b91c2e";
-            ctx.font = "900 " + Math.round(14 * s) + "px sans-serif";
+            ctx.fillStyle = "#fad16b";
+            ctx.font = "900 " + Math.round(11 * s) + "px sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText("HO! HO! HO!", bx + bw / 2, by + bh / 2 + 0.5);
-          }
-        } else if (modeKey === "reindeer") {
-          const fx = anchor.xRatio * w;
-          const fy = anchor.yRatio * h;
-          const rackW = 215 * s * anchor.scale;
-          const rackH = 148 * s * anchor.scale;
+            ctx.fillText("COZY HOLIDAY SPIRIT CHECK", w / 2, cardY + cardH * 0.34);
 
-          drawArt(ctx, "reindeer", fx, fy - 42 * s * anchor.scale, rackW, rackH, anchor.roll, 1);
+            ctx.fillStyle = "#fcf6e8";
+            ctx.font = "bold " + Math.round(12 * s) + "px sans-serif";
+            ctx.fillText("Holiday Cheer Meter: " + pct + "% (Tap for instant surprise)", w / 2, cardY + cardH * 0.7);
+          } else {
+            const ageSec = Math.max(0, (nowMs - state.grinch.scareStartMs) / 1000);
+            const damp = Math.max(0, 1 - ageSec * 1.3);
+            const jx = Math.sin(nowMs * 0.095) * 20 * s * damp;
+            const jy = Math.cos(nowMs * 0.11) * 15 * s * damp;
+            const popScale = 1 + Math.max(0, 0.25 * Math.exp(-ageSec * 5)) + Math.sin(ageSec * 10) * 0.03;
 
-          ctx.save();
-          ctx.translate(fx, fy + 6 * s * anchor.scale);
-          ctx.rotate(anchor.roll);
-          const noseR = 14 * s * anchor.scale;
-          const grad = ctx.createRadialGradient(-3 * s, -3 * s, 2 * s, 0, 0, noseR * 1.4);
-          grad.addColorStop(0, "#fecaca");
-          grad.addColorStop(0.35, "#ef4444");
-          grad.addColorStop(1, "#991b1b");
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(0, 0, noseR, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        } else if (modeKey === "incognito") {
-          const fx = anchor.xRatio * w;
-          const fy = anchor.yRatio * h;
-          const gw = 195 * s * anchor.scale;
-          const gh = 156 * s * anchor.scale;
-
-          drawArt(ctx, "sunglasses", fx, fy - 14 * s * anchor.scale, gw, gh, anchor.roll, 1);
-
-          const tagW = Math.min(w - 40 * s, 360 * s);
-          const tagH = 38 * s;
-          const tagX = (w - tagW) / 2;
-          const tagY = h * 0.22;
-          roundRectPath(ctx, tagX, tagY, tagW, tagH, 10 * s);
-          ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
-          ctx.fill();
-          ctx.strokeStyle = "#f8ce66";
-          ctx.lineWidth = 2.2 * s;
-          ctx.stroke();
-
-          ctx.fillStyle = "#f8ce66";
-          ctx.font = "900 " + Math.round(11.5 * s) + "px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("IDENTITY OBFUSCATED", tagX + tagW / 2, tagY + tagH / 2 + 0.5);
-        } else if (modeKey === "cookie-santa") {
-          const cState = state.cookie;
-          const sx = cState.santaXRatio * w;
-          const sy = cState.santaYRatio * h;
-          const munching = nowMs < cState.munchUntil;
-          const santaSize = 186 * s;
-
-          drawArt(
-            ctx,
-            "santa",
-            sx,
-            sy + (munching ? Math.sin(nowMs * 0.03) * 7 * s : Math.sin(timeSec * 2) * 3 * s),
-            santaSize,
-            santaSize,
-            munching ? Math.sin(nowMs * 0.025) * 0.12 : 0,
-            1
-          );
-
-          for (let i = cState.crumbs.length - 1; i >= 0; i--) {
-            const cr = cState.crumbs[i];
-            const age = (nowMs - cr.bornMs) / 1000;
-            if (age > 1.1) {
-              cState.crumbs.splice(i, 1);
-              continue;
-            }
-            const px = (cr.xRatio + cr.vx * age) * w;
-            const py = (cr.yRatio + cr.vy * age + 0.28 * age * age) * h;
             ctx.save();
-            ctx.globalAlpha = 1 - age / 1.1;
-            ctx.fillStyle = "#b45309";
-            ctx.beginPath();
-            ctx.arc(px, py, 5 * s, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
+            ctx.translate(jx, jy);
 
-          drawArt(ctx, "cookie", cState.xRatio * w, cState.yRatio * h, 82 * s, 82 * s, 0, 1);
+            ctx.fillStyle = ageSec < 0.35 ? "rgba(217, 38, 60, 0.36)" : "rgba(101, 201, 59, 0.18)";
+            ctx.fillRect(0, 0, w, h);
 
-          const meterW = 256 * s;
-          const meterH = 32 * s;
-          const meterX = (w - meterW) / 2;
-          const meterY = h * 0.21;
-          roundRectPath(ctx, meterX, meterY, meterW, meterH, 10 * s);
-          ctx.fillStyle = "rgba(11, 36, 28, 0.92)";
-          ctx.fill();
-          ctx.strokeStyle = "#f8ce66";
-          ctx.lineWidth = 2.2 * s;
-          ctx.stroke();
-
-          const pctFill = Math.min(1, cState.sugarLevel / 104);
-          roundRectPath(ctx, meterX + 4 * s, meterY + 4 * s, (meterW - 8 * s) * pctFill, meterH - 8 * s, 7 * s);
-          ctx.fillStyle = cState.sugarLevel >= 100 ? "#dc263b" : "#dfa837";
-          ctx.fill();
-
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "900 " + Math.round(10.5 * s) + "px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("FESTIVE SUGAR LEVEL: " + cState.sugarLevel + "%", meterX + meterW / 2, meterY + meterH / 2 + 0.5);
-
-          const bubW = Math.min(w - 48 * s, 310 * s);
-          const bubH = 38 * s;
-          const bubX = (w - bubW) / 2;
-          const bubY = h - 142 * s;
-          roundRectPath(ctx, bubX, bubY, bubW, bubH, 11 * s);
-          ctx.fillStyle = "rgba(253, 247, 234, 0.96)";
-          ctx.fill();
-          ctx.strokeStyle = "#b91c2e";
-          ctx.lineWidth = 2.2 * s;
-          ctx.stroke();
-
-          ctx.fillStyle = "#142720";
-          ctx.font = "bold " + Math.round(11.5 * s) + "px sans-serif";
-          ctx.fillText(cState.speech, bubX + bubW / 2, bubY + bubH / 2 + 0.5);
-        } else if (modeKey === "naughty-nice") {
-          const sweepProg = ((nowMs - state.scanner.rescanStartMs) % 2400) / 2400;
-          const scanY = h * (0.2 + sweepProg * 0.56);
-
-          ctx.save();
-          ctx.strokeStyle = "#ef4444";
-          ctx.lineWidth = 4 * s;
-          ctx.beginPath();
-          ctx.moveTo(24 * s, scanY);
-          ctx.lineTo(w - 24 * s, scanY);
-          ctx.stroke();
-          ctx.restore();
-
-          const stampW = Math.min(w - 44 * s, 340 * s);
-          const stampH = 46 * s;
-          const stampX = (w - stampW) / 2;
-          const stampY = h * 0.22;
-          roundRectPath(ctx, stampX, stampY, stampW, stampH, 12 * s);
-          ctx.fillStyle = "rgba(185, 28, 46, 0.94)";
-          ctx.fill();
-          ctx.strokeStyle = "#f8ce66";
-          ctx.lineWidth = 2.6 * s;
-          ctx.stroke();
-
-          ctx.fillStyle = "#fdf7ea";
-          ctx.font = "900 " + Math.round(12.5 * s) + "px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(state.scanner.verdict, stampX + stampW / 2, stampY + stampH / 2 + 0.5);
-        } else if (modeKey === "pocket-santa") {
-          const peeking = nowMs < state.pocketSanta.peekUntil || opts.isExport;
-          const offsetProgress = peeking ? 1 : 0.25 + 0.08 * Math.sin(timeSec * 2.2);
-          const px = w * (1.0 - offsetProgress * 0.24);
-          const py = h * 0.64;
-
-          drawArt(ctx, "santa", px, py, 168 * s, 168 * s, -0.14, 1);
-
-          const cardW = 196 * s;
-          const cardH = 42 * s;
-          const cardX = 24 * s;
-          const cardY = h * 0.58;
-          roundRectPath(ctx, cardX, cardY, cardW, cardH, 11 * s);
-          ctx.fillStyle = "rgba(253, 247, 234, 0.96)";
-          ctx.fill();
-          ctx.strokeStyle = "#257a4b";
-          ctx.lineWidth = 2.5 * s;
-          ctx.stroke();
-
-          ctx.fillStyle = "#142720";
-          ctx.font = "900 " + Math.round(12 * s) + "px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(state.pocketSanta.cueCard, cardX + cardW / 2, cardY + cardH / 2 + 0.5);
-        } else if (modeKey === "snowball-tap") {
-          const sb = state.snowball;
-          const reacting = nowMs < sb.reactUntil;
-          drawArt(
-            ctx,
-            "santa",
-            sb.santaXRatio * w,
-            sb.santaYRatio * h + (reacting ? Math.sin(nowMs * 0.025) * 8 * s : 0),
-            168 * s,
-            168 * s,
-            reacting ? Math.sin(nowMs * 0.025) * 0.14 : 0,
-            1
-          );
-
-          for (let i = sb.projectiles.length - 1; i >= 0; i--) {
-            const p = sb.projectiles[i];
-            const age = (nowMs - p.bornMs) / 1000;
-            if (age > 1.25) {
-              sb.projectiles.splice(i, 1);
-              continue;
-            }
-            const x = (p.xRatio + p.vx * age) * w;
-            const y = (p.yRatio + p.vy * age + 0.34 * age * age) * h;
-            const alpha = 1 - age / 1.25;
-            if (p.kind === "ornament") {
-              drawArt(ctx, "ornament", x, y, 52 * s, 52 * s, age * 4, alpha);
-            } else if (p.kind === "candy") {
-              ctx.save();
-              ctx.globalAlpha = alpha;
-              ctx.strokeStyle = "#dc263b";
-              ctx.lineWidth = 5 * s;
-              ctx.beginPath();
-              ctx.arc(x, y, 12 * s, Math.PI, Math.PI * 1.85);
-              ctx.stroke();
-              ctx.restore();
-            } else {
-              ctx.save();
-              ctx.globalAlpha = alpha;
-              ctx.fillStyle = "#ffffff";
-              ctx.beginPath();
-              ctx.arc(x, y, 11 * s, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.restore();
-            }
-          }
-
-          if (reacting) {
-            const bw = 248 * s;
-            const bh = 36 * s;
-            const bx = (w - bw) / 2;
-            const by = h * 0.22;
-            roundRectPath(ctx, bx, by, bw, bh, 10 * s);
-            ctx.fillStyle = "rgba(253, 247, 234, 0.96)";
-            ctx.fill();
-            ctx.strokeStyle = "#dc263b";
-            ctx.lineWidth = 2.2 * s;
+            ctx.strokeStyle = "#ef4444";
+            ctx.lineWidth = 11 * s;
+            roundRect(ctx, 10 * s, 10 * s, w - 20 * s, h - 20 * s, 22 * s);
             ctx.stroke();
-            ctx.fillStyle = "#142720";
-            ctx.font = "bold " + Math.round(11.5 * s) + "px sans-serif";
+
+            drawGrinchProp(
+              ctx,
+              w * 0.5,
+              h * 0.46,
+              310 * s * popScale,
+              Math.sin(nowMs * 0.03) * 0.06 * (0.25 + damp)
+            );
+
+            const alertW = Math.min(w - 40 * s, 450 * s);
+            const alertH = 48 * s;
+            const alertX = (w - alertW) / 2;
+            const alertY = h * 0.13;
+            roundRect(ctx, alertX, alertY, alertW, alertH, 12 * s);
+            ctx.fillStyle = "rgba(153, 27, 27, 0.96)";
+            ctx.fill();
+            ctx.strokeStyle = "#bef264";
+            ctx.lineWidth = 2.8 * s;
+            ctx.stroke();
+
+            ctx.fillStyle = "#bef264";
+            ctx.font = "900 " + Math.round(13.5 * s) + "px sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText(sb.reactText, bx + bw / 2, by + bh / 2 + 0.5);
-          }
-        } else if (modeKey === "jingle-reflex") {
-          const jingling = nowMs < state.reflex.jingleUntil;
-          const bellAngle = jingling ? Math.sin(nowMs * 0.04) * 0.32 : Math.sin(timeSec * 2) * 0.06;
-          drawArt(ctx, "bell", w * 0.5, h * 0.25, 86 * s, 86 * s, bellAngle, 1);
+            ctx.fillText("GRINCH JUMPSCARE! CHEER HIJACKED!", w / 2, alertY + alertH / 2 + 0.5);
 
-          for (let i = 0; i < 16; i++) {
-            const fx = ((i * 67 + timeSec * (24 + (i % 3) * 10)) % (w - 32 * s)) + 16 * s;
-            const fy = ((i * 59 + timeSec * (42 + (i % 4) * 14)) % (h - 150 * s)) + 24 * s;
-            ctx.save();
-            ctx.globalAlpha = 0.8;
-            ctx.fillStyle = i % 3 === 0 ? "#f8ce66" : "#ffffff";
-            ctx.beginPath();
-            ctx.arc(fx, fy, (3.5 + (i % 2) * 2) * s, 0, Math.PI * 2);
-            ctx.fill();
             ctx.restore();
           }
-
-          const badgeText = state.reflex.confirmed
-            ? "REFLEXES CONFIRMED (" + state.reflex.taps + " TAPS)"
-            : "TAPS: " + state.reflex.taps + "/5 (TAP OR SHAKE)";
-          const bw = Math.min(w - 44 * s, 320 * s);
-          const bh = 38 * s;
-          const bx = (w - bw) / 2;
-          const by = h * 0.33;
-          roundRectPath(ctx, bx, by, bw, bh, 11 * s);
-          ctx.fillStyle = state.reflex.confirmed ? "rgba(37, 122, 75, 0.94)" : "rgba(11, 36, 28, 0.92)";
-          ctx.fill();
-          ctx.strokeStyle = "#f8ce66";
-          ctx.lineWidth = 2.2 * s;
-          ctx.stroke();
-          ctx.fillStyle = "#fdf7ea";
-          ctx.font = "900 " + Math.round(11.5 * s) + "px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(badgeText, bx + bw / 2, by + bh / 2 + 0.5);
-        } else if (modeKey === "artifact-scan") {
-          const prog = ((nowMs - state.scanner.rescanStartMs) % 2200) / 2200;
-          const ly = h * (0.22 + prog * 0.52);
-
-          ctx.save();
-          ctx.strokeStyle = "#f8ce66";
-          ctx.lineWidth = 3.5 * s;
-          ctx.beginPath();
-          ctx.moveTo(28 * s, ly);
-          ctx.lineTo(w - 28 * s, ly);
-          ctx.stroke();
-          ctx.restore();
-
-          const styleObj = CARD_FRAME_STYLES[state.cardFrame.index] || CARD_FRAME_STYLES[0];
-          if (styleObj.id === "polaroid") {
-            ctx.strokeStyle = "#fdf7ea";
-            ctx.lineWidth = 16 * s;
-            roundRectPath(ctx, 14 * s, 14 * s, w - 28 * s, h - 28 * s, 14 * s);
-            ctx.stroke();
-          } else if (styleObj.id === "comic") {
-            ctx.strokeStyle = "#111827";
-            ctx.lineWidth = 7 * s;
-            roundRectPath(ctx, 14 * s, 14 * s, w - 28 * s, h - 28 * s, 18 * s);
-            ctx.stroke();
-          }
-
-          const rw = Math.min(w - 44 * s, 340 * s);
-          const rh = 42 * s;
-          const rx = (w - rw) / 2;
-          const ry = h * 0.22;
-          roundRectPath(ctx, rx, ry, rw, rh, 11 * s);
-          ctx.fillStyle = "rgba(11, 36, 28, 0.93)";
-          ctx.fill();
-          ctx.strokeStyle = "#f8ce66";
-          ctx.lineWidth = 2.2 * s;
-          ctx.stroke();
-
-          ctx.fillStyle = "#f8ce66";
-          ctx.font = "900 " + Math.round(11.5 * s) + "px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(state.scanner.readout, rx + rw / 2, ry + rh / 2 + 0.5);
-        } else if (modeKey === "ultimate") {
+        } else if (state.mode === "ultimate") {
           const goldGrad = ctx.createLinearGradient(0, 0, w, h);
-          goldGrad.addColorStop(0, "#f8ce66");
+          goldGrad.addColorStop(0, "#fad16b");
           goldGrad.addColorStop(0.5, "#d97706");
-          goldGrad.addColorStop(1, "#f8ce66");
+          goldGrad.addColorStop(1, "#fad16b");
           ctx.strokeStyle = goldGrad;
-          ctx.lineWidth = Math.max(10, 15 * s);
-          roundRectPath(ctx, 10 * s, 10 * s, w - 20 * s, h - 20 * s, 26 * s);
+          ctx.lineWidth = 14 * s;
+          roundRect(ctx, 10 * s, 10 * s, w - 20 * s, h - 20 * s, 24 * s);
           ctx.stroke();
 
-          const bulbCols = ["#ef4444", "#22c55e", "#facc15", "#38bdf8", "#f472b6"];
-          ctx.strokeStyle = "#1e293b";
-          ctx.lineWidth = 2.2 * s;
-          ctx.beginPath();
-          ctx.moveTo(28 * s, 26 * s);
-          ctx.quadraticCurveTo(w / 2, 50 * s, w - 28 * s, 26 * s);
-          ctx.stroke();
-
-          for (let b = 0; b < 11; b++) {
-            const t = b / 10;
-            const bx = (28 + t * (w - 56)) * s;
-            const by = (26 + 4 * t * (1 - t) * 24) * s;
-            ctx.fillStyle = bulbCols[b % bulbCols.length];
+          for (let sn = 0; sn < 28; sn++) {
+            const fx = ((sn * 73 + Math.sin(timeSec * 1.5 + sn) * 18) % (w - 32 * s)) + 16 * s;
+            const fy = ((sn * 59 + timeSec * (36 + (sn % 4) * 11)) % (h - 140 * s)) + 24 * s;
+            ctx.fillStyle = "rgba(250, 209, 107, 0.85)";
             ctx.beginPath();
-            ctx.ellipse(bx, by + 8 * s, 6 * s, 8 * s, 0, 0, Math.PI * 2);
+            ctx.arc(fx, fy, (3.2 + (sn % 3) * 1.4) * s, 0, Math.PI * 2);
             ctx.fill();
           }
 
-          drawArt(
-            ctx,
-            "hatSanta",
-            anchor.xRatio * w + 10 * s * anchor.scale,
-            anchor.yRatio * h - 92 * s * anchor.scale,
-            182 * s * anchor.scale,
-            126 * s * anchor.scale,
-            anchor.roll,
-            1
-          );
-
-          for (let sn = 0; sn < 22; sn++) {
-            const fx = ((sn * 71 + Math.sin(timeSec * 1.4 + sn) * 16) % (w - 28 * s)) + 14 * s;
-            const fy = ((sn * 61 + timeSec * (34 + (sn % 4) * 12)) % (h - 130 * s)) + 24 * s;
-            ctx.save();
-            ctx.globalAlpha = 0.84;
-            ctx.fillStyle = "#ffffff";
-            ctx.beginPath();
-            ctx.arc(fx, fy, (3 + (sn % 3) * 1.5) * s, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-
-          const rSeal = 40 * s;
-          const cxSeal = w - 64 * s;
-          const cySeal = h * 0.24;
-          ctx.save();
-          ctx.translate(cxSeal, cySeal);
-          ctx.fillStyle = "#f8ce66";
-          ctx.beginPath();
-          ctx.arc(0, 0, rSeal, 0, Math.PI * 2);
-          ctx.fill();
+          // 100% Verified Human seal badge
+          const sealR = 40 * s;
+          const sealX = w - 68 * s;
+          const sealY = h * 0.2;
+          ctx.fillStyle = "#fad16b";
           ctx.strokeStyle = "#92400e";
-          ctx.lineWidth = 2.8 * s;
+          ctx.lineWidth = 3 * s;
+          ctx.beginPath();
+          ctx.arc(sealX, sealY, sealR, 0, Math.PI * 2);
+          ctx.fill();
           ctx.stroke();
-          ctx.fillStyle = "#142720";
-          ctx.font = "900 " + Math.round(9.5 * s) + "px sans-serif";
+
+          ctx.fillStyle = "#152921";
+          ctx.font = "900 " + Math.round(10 * s) + "px sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText("100%", 0, -9 * s);
-          ctx.fillText("VERIFIED", 0, 1 * s);
-          ctx.fillText("HUMAN", 0, 11 * s);
-          ctx.restore();
+          ctx.fillText("100%", sealX, sealY - 8 * s);
+          ctx.fillText("VERIFIED", sealX, sealY + 5 * s);
         }
 
-        const footH = 70 * s;
+        // Photo booth footer stamp
+        const footH = 72 * s;
         const footW = w - 28 * s;
         const footX = 14 * s;
         const footY = h - footH - 14 * s;
-
-        roundRectPath(ctx, footX, footY, footW, footH, 15 * s);
-        ctx.fillStyle = "rgba(11, 36, 28, 0.92)";
+        roundRect(ctx, footX, footY, footW, footH, 14 * s);
+        ctx.fillStyle = "rgba(17, 52, 40, 0.93)";
         ctx.fill();
-        ctx.strokeStyle = "#f8ce66";
+        ctx.strokeStyle = "#fad16b";
         ctx.lineWidth = 2 * s;
         ctx.stroke();
 
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = "#fdf7ea";
+        ctx.fillStyle = "#fcf6e8";
         ctx.font = "bold " + Math.round(15 * s) + "px Georgia, serif";
         ctx.fillText("Kozan Christmas Party", footX + 16 * s, footY + footH * 0.36);
 
-        ctx.fillStyle = "rgba(253, 247, 234, 0.82)";
+        ctx.fillStyle = "rgba(252, 246, 232, 0.8)";
         ctx.font = Math.round(11.5 * s) + "px sans-serif";
-        ctx.fillText(opts.dateStamp, footX + 16 * s, footY + footH * 0.7);
+        ctx.fillText(DATE_LABEL, footX + 16 * s, footY + footH * 0.7);
 
-        const badgeLabel = modeKey === "ultimate" ? "100% VERIFIED HUMAN" : "HUMAN VERIFIED";
+        const badgeText = getModeBadgeText();
         ctx.font = "900 " + Math.round(10.5 * s) + "px sans-serif";
-        const badgeW = ctx.measureText(badgeLabel).width + 18 * s;
+        const maxBadgeW = footW * 0.52;
+        const badgeW = Math.min(maxBadgeW, ctx.measureText(badgeText).width + 20 * s);
         const badgeH = 30 * s;
         const badgeX = footX + footW - badgeW - 12 * s;
         const badgeY = footY + (footH - badgeH) / 2;
 
-        roundRectPath(ctx, badgeX, badgeY, badgeW, badgeH, 999);
-        ctx.fillStyle = "#f8ce66";
+        roundRect(ctx, badgeX, badgeY, badgeW, badgeH, 999);
+        ctx.fillStyle = "#fad16b";
         ctx.fill();
-        ctx.fillStyle = "#142720";
+        ctx.fillStyle = "#152921";
         ctx.textAlign = "center";
-        ctx.fillText(badgeLabel, badgeX + badgeW / 2, badgeY + badgeH / 2 + 0.5);
+        ctx.fillText(badgeText, badgeX + badgeW / 2, badgeY + badgeH / 2 + 0.5, badgeW - 12 * s);
 
         ctx.restore();
       }
 
-      function formatHolidayDate() {
+      function renderFrame(nowMs) {
         try {
-          return new Date().toLocaleDateString(undefined, {
-            month: "short",
-            day: "numeric",
-            year: "numeric"
-          });
-        } catch (_err) {
-          return "Dec 5, 2026";
-        }
-      }
-
-      function renderLoop(nowMs) {
-        try {
-          const ms = typeof nowMs === "number" ? nowMs : performance.now();
-          const timeSec = ms / 1000;
-          updateFaceTracking(ms);
-
+          stepSimulation(nowMs);
           if (dom.boothCanvas) {
             const ctx = dom.boothCanvas.getContext("2d");
             if (ctx) {
               const w = dom.boothCanvas.width;
               const h = dom.boothCanvas.height;
-              drawBaseFeed(ctx, w, h, timeSec, state.activeMode);
-              drawModeOverlay(ctx, w, h, timeSec, ms, {
-                modeKey: state.activeMode,
-                dateStamp: formatHolidayDate(),
-                isExport: false
-              });
+              const tSec = nowMs / 1000;
+              drawBackgroundFeed(ctx, w, h, tSec);
+              drawOverlay(ctx, w, h, tSec, nowMs);
             }
           }
         } catch (_err) {
-          // Keep animation loop alive
+          // Keep render loop running cleanly
         }
-        window.requestAnimationFrame(renderLoop);
+        window.requestAnimationFrame(renderFrame);
       }
 
       function snapPhoto() {
@@ -2363,243 +1853,119 @@
         try {
           const ctx = dom.exportCanvas.getContext("2d");
           if (!ctx) return;
-
+          const nowMs = performance.now();
           const w = dom.exportCanvas.width;
           const h = dom.exportCanvas.height;
-          const ms = performance.now();
-          const timeSec = ms / 1000;
 
           ctx.clearRect(0, 0, w, h);
-          drawBaseFeed(ctx, w, h, timeSec, state.activeMode);
-          drawModeOverlay(ctx, w, h, timeSec, ms, {
-            modeKey: state.activeMode,
-            dateStamp: formatHolidayDate(),
-            isExport: true
-          });
+          drawBackgroundFeed(ctx, w, h, nowMs / 1000);
+          drawOverlay(ctx, w, h, nowMs / 1000, nowMs);
 
+          state.exportUrl = null;
+          state.exportBlob = null;
           try {
-            state.capturedDataUrl = dom.exportCanvas.toDataURL("image/png");
-            if (dom.previewImg) {
-              dom.previewImg.src = state.capturedDataUrl;
-            }
-          } catch (_err) {
-            state.capturedDataUrl = null;
-          }
+            state.exportUrl = dom.exportCanvas.toDataURL("image/png");
+            if (dom.snapshotImg) dom.snapshotImg.src = state.exportUrl;
+          } catch (_e) {}
 
-          state.capturedBlob = null;
           if (typeof dom.exportCanvas.toBlob === "function") {
             dom.exportCanvas.toBlob(function (blob) {
-              state.capturedBlob = blob;
+              state.exportBlob = blob;
             }, "image/png");
           }
 
           if (dom.saveNote) {
             dom.saveNote.classList.remove("hidden");
-            dom.saveNote.textContent = "Photo snapped! Ready to save as " + EXPORT_FILENAME + ".";
+            dom.saveNote.textContent = "Snapshot captured — ready to save as " + EXPORT_FILENAME;
           }
           if (dom.photoModal) {
             dom.photoModal.classList.remove("hidden");
           }
         } catch (_err) {
-          // Graceful fallback
+          // Safe fallback
         }
       }
 
-      function savePng() {
+      function downloadPng() {
         const href =
-          state.capturedBlob && typeof URL !== "undefined" && typeof URL.createObjectURL === "function"
-            ? URL.createObjectURL(state.capturedBlob)
-            : state.capturedDataUrl;
-
+          state.exportBlob && typeof URL !== "undefined" && typeof URL.createObjectURL === "function"
+            ? URL.createObjectURL(state.exportBlob)
+            : state.exportUrl;
         if (!href) return;
 
-        let saved = false;
+        let ok = false;
         try {
-          const link = document.createElement("a");
-          link.href = href;
-          link.download = EXPORT_FILENAME;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          saved = true;
-        } catch (_err) {
-          saved = false;
+          const a = document.createElement("a");
+          a.href = href;
+          a.download = EXPORT_FILENAME;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          ok = true;
+        } catch (_e) {
+          ok = false;
         }
 
-        if (state.capturedBlob && href.startsWith("blob:")) {
+        if (state.exportBlob && href.startsWith("blob:")) {
           window.setTimeout(function () {
             try {
               URL.revokeObjectURL(href);
-            } catch (_err) {
-              // Ignore
-            }
+            } catch (_e) {}
           }, 2000);
         }
 
         if (dom.saveNote) {
           dom.saveNote.classList.remove("hidden");
-          dom.saveNote.textContent = saved
-            ? "Downloaded " + EXPORT_FILENAME + "!"
+          dom.saveNote.textContent = ok
+            ? "Saved " + EXPORT_FILENAME + "!"
             : "Press and hold the photo above to save " + EXPORT_FILENAME + ".";
         }
       }
 
-      function closePhotoModal() {
-        if (dom.photoModal) {
-          dom.photoModal.classList.add("hidden");
-        }
+      function closeModal() {
+        if (dom.photoModal) dom.photoModal.classList.add("hidden");
       }
 
-      function getCanvasNormalizedPoint(clientX, clientY) {
-        if (!dom.boothCanvas) return { xRatio: 0.5, yRatio: 0.5 };
+      function handleCanvasTap(ev) {
+        if (!dom.boothCanvas) return;
         const rect = dom.boothCanvas.getBoundingClientRect();
-        if (!rect.width || !rect.height) return { xRatio: 0.5, yRatio: 0.5 };
-        return {
-          xRatio: Math.max(0.1, Math.min(0.9, (clientX - rect.left) / rect.width)),
-          yRatio: Math.max(0.15, Math.min(0.85, (clientY - rect.top) / rect.height))
-        };
-      }
+        if (!rect.width || !rect.height) return;
+        const xRatio = Math.max(0.1, Math.min(0.9, (ev.clientX - rect.left) / rect.width));
+        const yRatio = Math.max(0.1, Math.min(0.9, (ev.clientY - rect.top) / rect.height));
+        const now = performance.now();
 
-      function handlePointerDown(ev) {
-        if (!dom.boothCanvas) return;
-        try {
-          const pt = getCanvasNormalizedPoint(ev.clientX, ev.clientY);
-          const mode = state.activeMode;
-
-          state.face.downPos = { xRatio: pt.xRatio, yRatio: pt.yRatio, moved: false };
-
-          if (mode === "cookie-santa") {
-            const distCookie = Math.hypot(pt.xRatio - state.cookie.xRatio, pt.yRatio - state.cookie.yRatio);
-            if (distCookie <= 0.18) {
-              state.cookie.dragging = true;
-              state.cookie.dragOffsetX = pt.xRatio - state.cookie.xRatio;
-              state.cookie.dragOffsetY = pt.yRatio - state.cookie.yRatio;
-              dom.boothCanvas.classList.add("dragging");
-              try {
-                dom.boothCanvas.setPointerCapture(ev.pointerId);
-              } catch (_err) {
-                // Ignore
-              }
-            }
-          } else if (mode === "santa-beard" || mode === "reindeer" || mode === "incognito") {
-            if (!state.face.detected) {
-              state.face.draggingGuide = true;
-              state.face.dragOffsetX = pt.xRatio - state.face.guideXRatio;
-              state.face.dragOffsetY = pt.yRatio - state.face.guideYRatio;
-              dom.boothCanvas.classList.add("dragging");
-              try {
-                dom.boothCanvas.setPointerCapture(ev.pointerId);
-              } catch (_err) {
-                // Ignore
-              }
+        if (state.mode === "snowball-tap") {
+          throwSnowballTo(xRatio, yRatio, now);
+        } else if (state.mode === "naughty-elf") {
+          if (state.elf.visible && state.elf.secondsLeft > 0) {
+            const dist = Math.hypot(xRatio - state.elf.xRatio, yRatio - state.elf.yRatio);
+            if (dist <= 0.16) {
+              state.elf.score += 1;
+              state.elf.popMsg = "Elf caught! (" + state.elf.score + ")";
+              state.elf.popUntilMs = now + 950;
+              hopElf(now);
+              updateHudChip();
             }
           }
-        } catch (_err) {
-          // Ignore pointer error
-        }
-      }
-
-      function handlePointerMove(ev) {
-        if (!dom.boothCanvas) return;
-        try {
-          const pt = getCanvasNormalizedPoint(ev.clientX, ev.clientY);
-
-          if (state.cookie.dragging) {
-            state.cookie.xRatio = Math.max(0.14, Math.min(0.86, pt.xRatio - state.cookie.dragOffsetX));
-            state.cookie.yRatio = Math.max(0.2, Math.min(0.82, pt.yRatio - state.cookie.dragOffsetY));
-            if (state.face.downPos) state.face.downPos.moved = true;
-
-            const distSanta = Math.hypot(
-              state.cookie.xRatio - state.cookie.santaXRatio,
-              state.cookie.yRatio - state.cookie.santaYRatio
-            );
-            if (distSanta <= 0.16 && performance.now() > state.cookie.munchUntil - 900) {
-              feedCookieToSanta();
-              state.cookie.xRatio = 0.28;
-              state.cookie.yRatio = 0.72;
-            }
-          } else if (state.face.draggingGuide) {
-            state.face.guideXRatio = Math.max(0.18, Math.min(0.82, pt.xRatio - state.face.dragOffsetX));
-            state.face.guideYRatio = Math.max(0.22, Math.min(0.76, pt.yRatio - state.face.dragOffsetY));
-            if (state.face.downPos) state.face.downPos.moved = true;
+        } else if (state.mode === "snowglobe") {
+          shakeGlobe(0.55);
+        } else if (state.mode === "grinch") {
+          if (!state.grinch.scared) {
+            triggerGrinchScare(now);
+          } else {
+            playGrinchStinger();
+            state.grinch.scareStartMs = now;
           }
-        } catch (_err) {
-          // Ignore move error
-        }
-      }
-
-      function handlePointerUp(ev) {
-        if (!dom.boothCanvas) return;
-        try {
-          const wasDragging = state.cookie.dragging || state.face.draggingGuide;
-          const down = state.face.downPos;
-
-          state.cookie.dragging = false;
-          state.face.draggingGuide = false;
-          state.face.downPos = null;
-          dom.boothCanvas.classList.remove("dragging");
-
-          if (wasDragging) {
-            try {
-              dom.boothCanvas.releasePointerCapture(ev.pointerId);
-            } catch (_err) {
-              // Ignore
-            }
-          }
-
-          if (down && !down.moved) {
-            if (state.activeMode === "pocket-santa") {
-              triggerPocketSantaPeek();
-            } else if (state.activeMode === "snowball-tap") {
-              spawnSnowballBurst(down.xRatio, down.yRatio);
-            } else if (state.activeMode === "jingle-reflex") {
-              registerReflexTap();
-            } else if (state.activeMode === "santa-beard") {
-              state.face.manualMouthBoostUntil = performance.now() + 1400;
-            }
-          }
-        } catch (_err) {
-          // Ignore up error
-        }
-      }
-
-      function handleDeviceMotion(ev) {
-        try {
-          if (state.activeMode !== "jingle-reflex") return;
-          const acc = ev.accelerationIncludingGravity;
-          if (!acc) return;
-          const mag = Math.hypot(acc.x || 0, acc.y || 0, acc.z || 0);
-          if (mag > 19.5) {
-            registerReflexTap();
-          }
-        } catch (_err) {
-          // Ignore motion error
         }
       }
 
       function bindEvents() {
-        if (dom.drawerToggleBtn) {
-          dom.drawerToggleBtn.addEventListener("click", function () {
-            const isOpen = dom.kitDrawer && !dom.kitDrawer.classList.contains("hidden");
-            setDrawerOpen(!isOpen);
-          });
-        }
-
-        if (dom.closeDrawerBtn) {
-          dom.closeDrawerBtn.addEventListener("click", function () {
-            setDrawerOpen(false);
-          });
-        }
-
-        if (dom.resetKitBtn) {
-          dom.resetKitBtn.addEventListener("click", function () {
-            state.progress = defaultProgress();
-            state.ultimatePreviewUnlocked = false;
-            saveProgress();
-            if (state.activeMode === "ultimate") {
-              selectMode("santa-beard");
-            } else {
-              renderPillsAndDrawer();
+        if (dom.welcomeStrip) {
+          dom.welcomeStrip.addEventListener("click", dismissWelcome);
+          dom.welcomeStrip.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              dismissWelcome();
             }
           });
         }
@@ -2607,57 +1973,60 @@
         if (dom.flipCamBtn) {
           dom.flipCamBtn.addEventListener("click", function () {
             state.facingMode = state.facingMode === "user" ? "environment" : "user";
-            startCamera(true);
+            enableCamera(true);
           });
         }
 
         if (dom.enableCamBtn) {
           dom.enableCamBtn.addEventListener("click", function () {
-            startCamera(true);
+            enableCamera(true);
           });
         }
 
-        if (dom.captureBtn) {
-          dom.captureBtn.addEventListener("click", snapPhoto);
+        if (dom.snapBtn) {
+          dom.snapBtn.addEventListener("click", snapPhoto);
         }
 
         if (dom.boothCanvas) {
-          dom.boothCanvas.addEventListener("pointerdown", handlePointerDown);
-          dom.boothCanvas.addEventListener("pointermove", handlePointerMove);
-          dom.boothCanvas.addEventListener("pointerup", handlePointerUp);
-          dom.boothCanvas.addEventListener("pointercancel", handlePointerUp);
+          dom.boothCanvas.addEventListener("click", handleCanvasTap);
         }
-
-        window.addEventListener("devicemotion", handleDeviceMotion);
 
         if (dom.closeModalBtn) {
-          dom.closeModalBtn.addEventListener("click", closePhotoModal);
+          dom.closeModalBtn.addEventListener("click", closeModal);
         }
 
-        if (dom.retakeBtn) {
-          dom.retakeBtn.addEventListener("click", closePhotoModal);
+        if (dom.keepShootingBtn) {
+          dom.keepShootingBtn.addEventListener("click", closeModal);
         }
 
-        if (dom.downloadPngBtn) {
-          dom.downloadPngBtn.addEventListener("click", savePng);
+        if (dom.savePngBtn) {
+          dom.savePngBtn.addEventListener("click", downloadPng);
         }
 
         if (dom.photoModal) {
           dom.photoModal.addEventListener("click", function (ev) {
-            if (ev.target === dom.photoModal) {
-              closePhotoModal();
-            }
+            if (ev.target === dom.photoModal) closeModal();
           });
         }
+
+        window.addEventListener("devicemotion", function (ev) {
+          if (state.mode !== "snowglobe") return;
+          const acc = ev.accelerationIncludingGravity;
+          if (!acc) return;
+          const mag = Math.hypot(acc.x || 0, acc.y || 0, acc.z || 0);
+          const now = performance.now();
+          if (mag > 22 && now - state.globe.lastMotionMs > 350) {
+            state.globe.lastMotionMs = now;
+            shakeGlobe(0.65);
+          }
+        });
 
         window.addEventListener("pagehide", function () {
           if (state.stream) {
             state.stream.getTracks().forEach(function (t) {
               try {
                 t.stop();
-              } catch (_err) {
-                // Ignore
-              }
+              } catch (_e) {}
             });
           }
         });
@@ -2665,33 +2034,34 @@
 
       function init() {
         try {
-          if (dom.headerLogoSlot) dom.headerLogoSlot.innerHTML = svgMarkup("wreath");
-          if (dom.drawerIconSlot) dom.drawerIconSlot.innerHTML = svgMarkup("checklist", "svg-icon");
-          if (dom.captureIconSlot) dom.captureIconSlot.innerHTML = svgMarkup("camera", "svg-icon");
+          if (dom.logoSlot) dom.logoSlot.innerHTML = getIconHtml("wreath");
+          if (dom.snapIconSlot) dom.snapIconSlot.innerHTML = getIconHtml("camera");
 
-          preloadSvgForCanvas();
-          state.progress = loadProgress();
+          initGlobeParticles();
+          state.visited = loadVisited();
+          const initial = parseInitialMode();
+          state.mode = initial;
 
-          const initialMode = readQueryItem();
-          state.activeMode = initialMode;
-          if (CORE_MODES.includes(initialMode)) {
-            state.progress[initialMode] = true;
-            saveProgress();
-          }
-          if (isAllCoreScanned()) {
-            state.ultimatePreviewUnlocked = true;
+          if (KIT_MODES.indexOf(initial) !== -1) {
+            state.visited[initial] = true;
+            saveVisited();
           }
 
-          configureActionButtons();
-          renderPillsAndDrawer();
+          const now = performance.now();
+          if (initial === "naughty-elf") {
+            hopElf(now);
+          } else if (initial === "snowglobe") {
+            shakeGlobe(0.45);
+          } else if (initial === "grinch") {
+            resetGrinchCheer(now);
+          }
+
+          renderChrome();
           bindEvents();
-          triggerCompactWelcomePulse();
-
-          window.requestAnimationFrame(renderLoop);
-          startCamera(false);
-          initMediaPipeFaceLandmarker();
+          window.setTimeout(dismissWelcome, 1400);
+          window.requestAnimationFrame(renderFrame);
         } catch (_err) {
-          // Safe initialization guard
+          // Safe guard so preview never hangs
         }
       }
 
