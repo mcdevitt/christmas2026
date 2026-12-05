@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Kozan Christmas Party // Human Verification Kit</title>
+  <style>
+    :root {
+      --pine-dark: #0b241c;
+      --pine-mid: #13382c;
+      --cream: #fdf7ea;
+      --cream-soft: #f4ead4;
+      --ink: #142720;
+      --ink-muted: #52685f;
+      --crimson: #b91c2e;
+      --crimson-bright: #dc263b;
+      --gold: #dfa837;
+      --gold-bright: #f8ce66;
+      --holly: #257a4b;
+      --border-subtle: rgba(20, 39, 32, 0.14);
+      --shadow-card: 0 12px 28px rgba(4, 15, 11, 0.34);
+      --font-display: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--pine-dark);
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(248, 206, 102, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(220, 38, 59, 0.18), transparent 42%),
+        linear-gradient(180deg, #0f2e24 0%, #081a14 100%);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .app-wrap {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 10px 12px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top-card {
+      background: linear-gradient(160deg, var(--cream), var(--cream-soft));
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 11px 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--crimson), #7f111f);
+      border: 2px solid var(--gold-bright);
+      padding: 4px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      line-height: 1.15;
+    }
+
+    .app-title {
+      margin: 2px 0 0;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .drawer-toggle-btn {
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 110ms ease, background-color 140ms ease;
+    }
+
+    .drawer-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    .drawer-toggle-btn.complete {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #1a1002;
+      border-color: #a16d0c;
+    }
+
+    .protocol-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 13px;
+      background: var(--pine-mid);
+      color: var(--cream);
+      border: 1px solid rgba(248, 206, 102, 0.45);
+      transition: background-color 260ms ease, border-color 260ms ease;
+    }
+
+    .protocol-strip.settled {
+      background: rgba(20, 39, 32, 0.06);
+      color: var(--ink);
+      border-color: var(--border-subtle);
+    }
+
+    .protocol-text-group {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .protocol-artifact {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .protocol-strip.settled .protocol-artifact {
+      color: var(--crimson);
+    }
+
+    .protocol-msg {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .protocol-badge {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(248, 206, 102, 0.18);
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .protocol-strip.settled .protocol-badge {
+      background: rgba(37, 122, 75, 0.14);
+      color: var(--holly);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 110ms ease, background-color 130ms ease, border-color 130ms ease;
+    }
+
+    .filter-pill:active {
+      transform: scale(0.97);
+    }
+
+    .filter-pill.active {
+      background: var(--pine-dark);
+      color: var(--cream);
+      border-color: var(--pine-dark);
+    }
+
+    .filter-pill.bonus.active {
+      background: linear-gradient(135deg, var(--crimson), #7f111f);
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
+
+    .kit-drawer {
+      background: #ffffff;
+      border: 1.5px solid rgba(223, 168, 55, 0.55);
+      border-radius: 16px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drawer-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .drawer-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .achievement-banner {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(248, 206, 102, 0.28), rgba(185, 28, 46, 0.12));
+      border: 1.5px solid var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .artifact-item-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--cream);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .artifact-item-btn.unlocked {
+      border-color: rgba(37, 122, 75, 0.45);
+      background: #f5fbf7;
+    }
+
+    .artifact-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .artifact-item-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .artifact-item-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-chip {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .status-chip.done {
+      background: rgba(37, 122, 75, 0.16);
+      color: var(--holly);
+    }
+
+    .status-chip.todo {
+      background: rgba(20, 39, 32, 0.08);
+      color: var(--ink-muted);
+    }
+
+    .drawer-footer-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .booth-card {
+      background: linear-gradient(165deg, var(--cream), var(--cream-soft));
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 11px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 540px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--pine-dark);
+      border: 3px solid var(--gold);
+    }
+
+    #cameraVideo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #boothCanvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #boothCanvas.dragging {
+      cursor: grabbing;
+    }
+
+    .cam-status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 13px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .cam-status-text {
+      line-height: 1.35;
+    }
+
+    .cam-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-cam-action {
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 1.5px solid var(--gold);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn-cam-action:active {
+      transform: scale(0.97);
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-capture {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 16px;
+      border: 2px solid var(--gold-bright);
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(185, 28, 46, 0.32);
+      transition: transform 110ms ease;
+    }
+
+    .btn-capture:active {
+      transform: scale(0.98);
+    }
+
+    .secondary-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .secondary-controls.two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .btn-sec {
+      min-height: 46px;
+      padding: 0 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 110ms ease, border-color 130ms ease;
+    }
+
+    .btn-sec:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sec:hover {
+      border-color: var(--gold);
+    }
+
+    .btn-gold {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 12px;
+      border-radius: 14px;
+      border: 2px solid #a16d0c;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #1a1002;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .svg-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .svg-art-sm {
+      width: 34px;
+      height: 26px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(4, 14, 10, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(165deg, var(--cream), var(--cream-soft));
+      border: 2.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 92dvh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .photo-preview-box {
+      width: 100%;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      background: var(--pine-dark);
+    }
+
+    .photo-preview-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .btn-download {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 15px;
+      border: 2px solid var(--gold-bright);
+      background: linear-gradient(135deg, var(--holly), #195936);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .save-note {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(37, 122, 75, 0.14);
+      color: #134e2e;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <section class="top-card" aria-label="Kozan Christmas Party Verification Header">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="logo-mark" id="headerLogoSlot" aria-hidden="true"></div>
+          <div class="brand-copy">
+            <div class="kicker">Kozan Christmas Party • Human Verification Portal</div>
+            <h1 class="app-title">Human Verification Kit</h1>
+          </div>
+        </div>
+
+        <button id="drawerToggleBtn" type="button" class="drawer-toggle-btn" aria-expanded="false" aria-controls="kitDrawer">
+          <span id="drawerIconSlot" aria-hidden="true"></span>
+          <span id="drawerCountLabel">Kit Artifacts &amp; Progress (0/5)</span>
+        </button>
+      </div>
+
+      <div id="protocolStrip" class="protocol-strip" role="status" aria-live="polite">
+        <div class="protocol-text-group">
+          <div id="protocolArtifact" class="protocol-artifact">Artifact Detected: Universal Human Verification Artifact • Initializing Verification Protocol...</div>
+          <p id="protocolMessage" class="protocol-msg">Humanity Confirmed. Potatoes remain difficult for AI to explain.</p>
+        </div>
+        <span id="protocolBadge" class="protocol-badge">Init</span>
+      </div>
+
+      <nav id="filterPills" class="filter-pills" aria-label="Verification Filters"></nav>
+
+      <div id="kitDrawer" class="kit-drawer hidden">
+        <div class="drawer-head">
+          <h2 class="drawer-heading">Kit Artifacts &amp; Progress</h2>
+          <span id="drawerProgressText" class="drawer-sub">0 / 5 Scanned</span>
+        </div>
+
+        <div id="ultimateBanner" class="achievement-banner hidden">
+          100% Verified Human — Congratulations. You have successfully demonstrated multiple characteristics associated with humanity.
+        </div>
+
+        <div id="artifactList" class="artifact-grid"></div>
+
+        <button id="drawerUltimateBtn" type="button" class="btn-gold hidden">
+          Activate Ultimate Human Filter
+        </button>
+
+        <div class="drawer-footer-row">
+          <button id="previewUltimateBtn" type="button" class="btn-sec" style="flex: 1;">Preview Ultimate</button>
+          <button id="resetKitBtn" type="button" class="btn-sec" style="flex: 1;">Reset Progress</button>
+          <button id="closeDrawerBtn" type="button" class="btn-sec" style="flex: 1;">Hide</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="booth-card" aria-label="Holiday Selfie Photo Booth">
+      <div id="stage" class="stage">
+        <video id="cameraVideo" autoplay playsinline muted width="720" height="960"></video>
+        <canvas id="boothCanvas" width="720" height="960"></canvas>
+      </div>
+
+      <div class="cam-status-strip">
+        <span id="camStatusText" class="cam-status-text">Festive Booth Simulation Active — Tap Enable Camera for Live Lens</span>
+        <div class="cam-btn-group">
+          <button id="flipCamBtn" type="button" class="btn-cam-action" title="Switch Front/Back Camera">Front/Back</button>
+          <button id="enableCamBtn" type="button" class="btn-cam-action">Enable Camera</button>
+        </div>
+      </div>
+
+      <div class="controls-stack">
+        <button id="captureBtn" type="button" class="btn-capture">
+          <span id="captureIconSlot" aria-hidden="true"></span>
+          <span>Snap Photo</span>
+        </button>
+
+        <div id="secondaryControls" class="secondary-controls">
+          <button id="rerollBtn" type="button" class="btn-sec hidden">
+            <span id="rerollIconSlot" aria-hidden="true"></span>
+            <span id="rerollBtnText">Re-roll Unpredictability</span>
+          </button>
+          <button id="santaCheerBtn" type="button" class="btn-sec hidden">
+            <span>Ho! Ho! Ho!</span>
+          </button>
+          <button id="santaCookieBtn" type="button" class="btn-sec hidden">
+            <span>Offer Cookie</span>
+          </button>
+          <button id="santaPoseBtn" type="button" class="btn-sec hidden">
+            <span>Pose / Hat</span>
+          </button>
+        </div>
+
+        <button id="unlockBannerBtn" type="button" class="btn-gold hidden">
+          100% Verified Human — Open Ultimate Human Filter
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <div id="photoModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h2 id="photoModalTitle" class="modal-heading">Photo Captured — Ready to Save</h2>
+        <button id="closeModalBtn" type="button" class="modal-close" aria-label="Close preview">✕</button>
+      </div>
+      <div class="photo-preview-box">
+        <img id="previewImg" alt="Captured holiday photo booth picture" />
+      </div>
+      <div id="saveNote" class="save-note hidden"></div>
+      <button id="downloadPngBtn" type="button" class="btn-download">Save PNG (kozan_christmas_2026.png)</button>
+      <button id="retakeBtn" type="button" class="btn-sec">Back to Live Booth</button>
+    </div>
+  </div>
+
+  <canvas id="exportCanvas" width="1080" height="1440" class="hidden"></canvas>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "kozan_hvk_2026";
+      const EXPORT_FILENAME = "kozan_christmas_2026.png";
+      const CORE_MODES = ["potato", "chocolate", "dice", "sunglasses", "pencil"];
+      const ALL_BAR_MODES = ["potato", "chocolate", "dice", "sunglasses", "pencil", "santa"];
+
+      const DICE_HEADWEAR = [
+        { id: "santa", label: "Santa Hat", artKey: "hatSanta" },
+        { id: "antlers", label: "Reindeer Antlers", artKey: "hatAntlers" },
+        { id: "elf", label: "Elf Hat", artKey: "hatElf" },
+        { id: "snowman", label: "Snowman Top Hat", artKey: "hatSnowman" }
+      ];
+
+      const TABLOID_HEADLINES = [
+        "LOCAL LEGEND SPOTTED AT CHRISTMAS PARTY",
+        "AREA RESIDENT EXTREMELY FESTIVE",
+        "COMMUNITY ICON ENJOYS HOLIDAY CHEER"
+      ];
+
+      const SANTA_POSES = [
+        { id: "jolly", label: "Jolly Wave", tilt: -0.03, badge: "JOLLY WAVE" },
+        { id: "buddy", label: "Selfie Buddy", tilt: 0.04, badge: "SELFIE BUDDY" },
+        { id: "inspector", label: "Nice List Check", tilt: 0, badge: "NICE LIST" }
+      ];
+
+      const SANTA_CHEER_LINES = [
+        "Ho! Ho! Ho!",
+        "Cookie detected! Human verified!",
+        "Nice list status: Pending..."
+      ];
+
+      const MODES = {
+        potato: {
+          key: "potato",
+          label: "Potato",
+          portalName: "Universal Human Verification Artifact",
+          title: "Potato — Universal Human Verification Artifact",
+          message: "Humanity Confirmed. Potatoes remain difficult for AI to explain.",
+          artKey: "potato"
+        },
+        chocolate: {
+          key: "chocolate",
+          label: "Chocolate",
+          portalName: "Emotional Support Unit",
+          title: "Chocolate — Emotional Support Unit",
+          message: "Mood Optimization Successful.",
+          artKey: "chocolate"
+        },
+        dice: {
+          key: "dice",
+          label: "Dice",
+          portalName: "True Random Number Generator",
+          title: "Dice — True Random Number Generator",
+          message: "Human unpredictability increased.",
+          artKey: "dice"
+        },
+        sunglasses: {
+          key: "sunglasses",
+          label: "Sunglasses",
+          portalName: "Facial Recognition Countermeasure",
+          title: "Sunglasses — Facial Recognition Countermeasure",
+          message: "Facial recognition confidence reduced. Excellent.",
+          artKey: "sunglasses"
+        },
+        pencil: {
+          key: "pencil",
+          label: "Pencil",
+          portalName: "Legacy Input Device",
+          title: "Pencil — Legacy Input Device",
+          message: "Original content creation detected.",
+          artKey: "pencil"
+        },
+        santa: {
+          key: "santa",
+          label: "Santa",
+          portalName: "North Pole Field Agent",
+          title: "Santa — North Pole Field Agent",
+          message: "Ho! Ho! Ho! Drag Santa or tap to cheer and offer cookies.",
+          artKey: "santa"
+        },
+        ultimate: {
+          key: "ultimate",
+          label: "Ultimate",
+          portalName: "100% Verified Human Seal",
+          title: "Ultimate Human Filter",
+          message: "Congratulations. You have successfully demonstrated multiple characteristics associated with humanity.",
+          artKey: "ultimate",
+          isBonus: true
+        }
+      };
+
+      const SVG_ART = {
+        wreath:
+          '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="24" cy="25" r="14" stroke="#4ade80" stroke-width="5.5" stroke-dasharray="7 3.5"/>' +
+          '<circle cx="24" cy="25" r="11" stroke="#166534" stroke-width="3" stroke-dasharray="5 4"/>' +
+          '<circle cx="15" cy="16" r="2.8" fill="#f87171"/>' +
+          '<circle cx="33" cy="17" r="2.8" fill="#f87171"/>' +
+          '<circle cx="24" cy="39" r="2.8" fill="#fbbf24"/>' +
+          '<polygon points="18,9 24,13 30,9 28,15 24,13.5 20,15" fill="#fde047" stroke="#92400e" stroke-width="1.2"/>' +
+          "</svg>",
+
+        camera:
+          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="3" y="7" width="18" height="12" rx="3" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>' +
+          '<path d="M8.5 7L10 4.5H14L15.5 7" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>' +
+          '<circle cx="12" cy="13" r="3.2" fill="#b91c2e"/>' +
+          "</svg>",
+
+        checklist:
+          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="2"/>' +
+          '<path d="M8.5 12.2L11 14.7L15.8 9.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          "</svg>",
+
+        diceIcon:
+          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="2"/>' +
+          '<circle cx="9" cy="9" r="1.4" fill="currentColor"/>' +
+          '<circle cx="15" cy="15" r="1.4" fill="currentColor"/>' +
+          '<circle cx="12" cy="12" r="1.4" fill="#dc263b"/>' +
+          "</svg>",
+
+        potato:
+          '<svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<ellipse cx="60" cy="60" rx="36" ry="25" transform="rotate(-6 60 60)" fill="#c68642" stroke="#683b12" stroke-width="3.2"/>' +
+          '<circle cx="46" cy="60" r="2.2" fill="#5c3310"/>' +
+          '<circle cx="68" cy="67" r="2.2" fill="#5c3310"/>' +
+          '<polygon points="36,36 42,16 54,28 60,12 66,28 78,16 84,36" fill="#f8ce66" stroke="#92400e" stroke-width="2.8" stroke-linejoin="round"/>' +
+          "</svg>",
+
+        chocolate:
+          '<svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="22" y="20" width="76" height="58" rx="9" fill="#5c2c16" stroke="#dfa837" stroke-width="3"/>' +
+          '<rect x="30" y="28" width="16" height="16" rx="3" fill="#7c3d1e" stroke="#3b1a0c" stroke-width="1.6"/>' +
+          '<rect x="52" y="28" width="16" height="16" rx="3" fill="#7c3d1e" stroke="#3b1a0c" stroke-width="1.6"/>' +
+          '<rect x="74" y="28" width="16" height="16" rx="3" fill="#7c3d1e" stroke="#3b1a0c" stroke-width="1.6"/>' +
+          '<rect x="30" y="50" width="16" height="16" rx="3" fill="#7c3d1e" stroke="#3b1a0c" stroke-width="1.6"/>' +
+          '<rect x="52" y="50" width="16" height="16" rx="3" fill="#7c3d1e" stroke="#3b1a0c" stroke-width="1.6"/>' +
+          '<rect x="74" y="50" width="16" height="16" rx="3" fill="#7c3d1e" stroke="#3b1a0c" stroke-width="1.6"/>' +
+          "</svg>",
+
+        dice:
+          '<svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="20" y="22" width="44" height="44" rx="10" fill="#fdf7ea" stroke="#142720" stroke-width="3"/>' +
+          '<circle cx="34" cy="36" r="3.4" fill="#dc263b"/>' +
+          '<circle cx="50" cy="52" r="3.4" fill="#142720"/>' +
+          '<rect x="58" y="28" width="42" height="42" rx="10" fill="#f8ce66" stroke="#142720" stroke-width="3"/>' +
+          '<circle cx="71" cy="41" r="3" fill="#142720"/>' +
+          '<circle cx="87" cy="41" r="3" fill="#142720"/>' +
+          '<circle cx="79" cy="49" r="3" fill="#dc263b"/>' +
+          '<circle cx="71" cy="57" r="3" fill="#142720"/>' +
+          '<circle cx="87" cy="57" r="3" fill="#142720"/>' +
+          "</svg>",
+
+        sunglasses:
+          '<svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M14 38H106" stroke="#dfa837" stroke-width="3.6" stroke-linecap="round"/>' +
+          '<path d="M18 38H55L51 66C49.5 70.5 45 72.5 37 72.5C28 72.5 22.5 69 20.5 62L18 38Z" fill="#111827" stroke="#dfa837" stroke-width="3"/>' +
+          '<path d="M65 38H102L99.5 62C97.5 69 92 72.5 83 72.5C75 72.5 70.5 70.5 69 66L65 38Z" fill="#111827" stroke="#dfa837" stroke-width="3"/>' +
+          '<path d="M55 44H65" stroke="#dfa837" stroke-width="3.6"/>' +
+          "</svg>",
+
+        pencil:
+          '<svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<g transform="rotate(-30 60 48)">' +
+          '<rect x="24" y="37" width="64" height="22" rx="3" fill="#f8ce66" stroke="#1e293b" stroke-width="2.8"/>' +
+          '<rect x="14" y="37" width="11" height="22" rx="3" fill="#fb7185" stroke="#1e293b" stroke-width="2.8"/>' +
+          '<polygon points="88,37 109,48 88,59" fill="#fde68a" stroke="#1e293b" stroke-width="2.8" stroke-linejoin="round"/>' +
+          '<polygon points="101,44 109,48 101,52" fill="#1e293b"/>' +
+          "</g>" +
+          "</svg>",
+
+        ultimate:
+          '<svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<polygon points="60,10 68,28 88,30 73,43 77,62 60,52 43,62 47,43 32,30 52,28" fill="#f8ce66" stroke="#92400e" stroke-width="2.8" stroke-linejoin="round"/>' +
+          '<circle cx="28" cy="72" r="9" fill="#dc263b" stroke="#f8ce66" stroke-width="2.2"/>' +
+          '<circle cx="92" cy="72" r="9" fill="#257a4b" stroke="#f8ce66" stroke-width="2.2"/>' +
+          "</svg>",
+
+        hatSanta:
+          '<svg viewBox="0 0 140 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M26 68C32 32 56 16 84 18C104 19 116 30 122 42L104 49C98 37 86 32 74 34C58 36 48 48 44 68H26Z" fill="#dc263b" stroke="#7f1d1d" stroke-width="3.2" stroke-linejoin="round"/>' +
+          '<rect x="20" y="64" width="90" height="17" rx="8.5" fill="#fdf7ea" stroke="#1e293b" stroke-width="2.8"/>' +
+          '<circle cx="120" cy="46" r="10" fill="#fdf7ea" stroke="#1e293b" stroke-width="2.8"/>' +
+          "</svg>",
+
+        hatAntlers:
+          '<svg viewBox="0 0 140 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M48 76V26M48 52L30 38M48 40L34 20M48 46L62 32" stroke="#854d0e" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M92 76V26M92 52L110 38M92 40L106 20M92 46L78 32" stroke="#854d0e" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M38 76H102" stroke="#dc263b" stroke-width="5.5" stroke-linecap="round"/>' +
+          "</svg>",
+
+        hatElf:
+          '<svg viewBox="0 0 140 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M28 68L68 16L118 42L98 68H28Z" fill="#257a4b" stroke="#14532d" stroke-width="3.2" stroke-linejoin="round"/>' +
+          '<rect x="22" y="64" width="84" height="16" rx="8" fill="#dc263b" stroke="#7f1d1d" stroke-width="2.8"/>' +
+          '<circle cx="118" cy="42" r="9.5" fill="#f8ce66" stroke="#92400e" stroke-width="2.8"/>' +
+          "</svg>",
+
+        hatSnowman:
+          '<svg viewBox="0 0 140 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="40" y="18" width="60" height="48" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2.8"/>' +
+          '<rect x="40" y="53" width="60" height="13" fill="#dc263b"/>' +
+          '<rect x="22" y="66" width="96" height="11" rx="5.5" fill="#1e293b" stroke="#0f172a" stroke-width="2.8"/>' +
+          '<polygon points="70,28 75,35 70,42 65,35" fill="#f8ce66"/>' +
+          "</svg>",
+
+        santa:
+          '<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<ellipse cx="80" cy="126" rx="44" ry="28" fill="#dc263b" stroke="#7f1d1d" stroke-width="3.2"/>' +
+          '<rect x="54" y="114" width="52" height="11" rx="3" fill="#1e293b"/>' +
+          '<rect x="72" y="112" width="16" height="15" rx="2.5" fill="#f8ce66" stroke="#92400e" stroke-width="2"/>' +
+          '<circle cx="80" cy="76" r="28" fill="#fbd3b6" stroke="#7c3f24" stroke-width="2.8"/>' +
+          '<circle cx="70" cy="72" r="3" fill="#142720"/>' +
+          '<circle cx="90" cy="72" r="3" fill="#142720"/>' +
+          '<circle cx="80" cy="78" r="4.5" fill="#f47264"/>' +
+          '<path d="M52 80C52 103 64 114 80 114C96 114 108 103 108 80C100 88 90 86 80 86C70 86 60 88 52 80Z" fill="#fdf7ea" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<path d="M72 95C75 99 85 99 88 95" stroke="#b91c2e" stroke-width="2.5" stroke-linecap="round"/>' +
+          '<path d="M46 62C54 28 84 18 116 32L104 50C84 40 66 44 56 64H46Z" fill="#dc263b" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/>' +
+          '<rect x="44" y="56" width="68" height="13" rx="6.5" fill="#fdf7ea" stroke="#1e293b" stroke-width="2.5"/>' +
+          '<circle cx="114" cy="40" r="8.5" fill="#fdf7ea" stroke="#1e293b" stroke-width="2.5"/>' +
+          "</svg>",
+
+        cookie:
+          '<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="48" cy="48" r="34" fill="#d99248" stroke="#6b3b12" stroke-width="3.2"/>' +
+          '<circle cx="35" cy="36" r="4.5" fill="#4a230a"/>' +
+          '<circle cx="58" cy="34" r="4" fill="#4a230a"/>' +
+          '<circle cx="44" cy="54" r="4.8" fill="#4a230a"/>' +
+          '<circle cx="62" cy="58" r="3.8" fill="#4a230a"/>' +
+          '<circle cx="32" cy="60" r="3.5" fill="#4a230a"/>' +
+          "</svg>"
+      };
+
+      const dom = {
+        headerLogoSlot: document.getElementById("headerLogoSlot"),
+        drawerToggleBtn: document.getElementById("drawerToggleBtn"),
+        drawerIconSlot: document.getElementById("drawerIconSlot"),
+        drawerCountLabel: document.getElementById("drawerCountLabel"),
+        protocolStrip: document.getElementById("protocolStrip"),
+        protocolArtifact: document.getElementById("protocolArtifact"),
+        protocolMessage: document.getElementById("protocolMessage"),
+        protocolBadge: document.getElementById("protocolBadge"),
+        filterPills: document.getElementById("filterPills"),
+        kitDrawer: document.getElementById("kitDrawer"),
+        drawerProgressText: document.getElementById("drawerProgressText"),
+        ultimateBanner: document.getElementById("ultimateBanner"),
+        artifactList: document.getElementById("artifactList"),
+        drawerUltimateBtn: document.getElementById("drawerUltimateBtn"),
+        previewUltimateBtn: document.getElementById("previewUltimateBtn"),
+        resetKitBtn: document.getElementById("resetKitBtn"),
+        closeDrawerBtn: document.getElementById("closeDrawerBtn"),
+        cameraVideo: document.getElementById("cameraVideo"),
+        boothCanvas: document.getElementById("boothCanvas"),
+        camStatusText: document.getElementById("camStatusText"),
+        flipCamBtn: document.getElementById("flipCamBtn"),
+        enableCamBtn: document.getElementById("enableCamBtn"),
+        captureBtn: document.getElementById("captureBtn"),
+        captureIconSlot: document.getElementById("captureIconSlot"),
+        secondaryControls: document.getElementById("secondaryControls"),
+        rerollBtn: document.getElementById("rerollBtn"),
+        rerollIconSlot: document.getElementById("rerollIconSlot"),
+        rerollBtnText: document.getElementById("rerollBtnText"),
+        santaCheerBtn: document.getElementById("santaCheerBtn"),
+        santaCookieBtn: document.getElementById("santaCookieBtn"),
+        santaPoseBtn: document.getElementById("santaPoseBtn"),
+        unlockBannerBtn: document.getElementById("unlockBannerBtn"),
+        photoModal: document.getElementById("photoModal"),
+        closeModalBtn: document.getElementById("closeModalBtn"),
+        previewImg: document.getElementById("previewImg"),
+        saveNote: document.getElementById("saveNote"),
+        downloadPngBtn: document.getElementById("downloadPngBtn"),
+        retakeBtn: document.getElementById("retakeBtn"),
+        exportCanvas: document.getElementById("exportCanvas")
+      };
+
+      const state = {
+        activeMode: "potato",
+        ultimatePreviewOverride: false,
+        facingMode: "user",
+        diceHat: DICE_HEADWEAR[0],
+        headline: TABLOID_HEADLINES[0],
+        stream: null,
+        cameraActive: false,
+        settledTimerId: null,
+        svgImages: {},
+        capturedDataUrl: null,
+        capturedBlob: null,
+        progress: {
+          potato: false,
+          chocolate: false,
+          dice: false,
+          sunglasses: false,
+          pencil: false
+        },
+        santa: {
+          xRatio: 0.72,
+          yRatio: 0.56,
+          poseIndex: 0,
+          speech: "Ho! Ho! Ho!",
+          speechUntil: 0,
+          cheerUntil: 0,
+          cookieActive: false,
+          cookieXRatio: 0.42,
+          cookieYRatio: 0.72,
+          munchUntil: 0,
+          dragging: false,
+          dragOffsetX: 0,
+          dragOffsetY: 0,
+          pointerDownPos: null
+        }
+      };
+
+      function svgMarkup(key, cls) {
+        const raw = SVG_ART[key] || SVG_ART.wreath;
+        if (!cls) return raw;
+        return raw.replace("<svg ", '<svg class="' + cls + '" ');
+      }
+
+      function preloadSvgForCanvas() {
+        Object.keys(SVG_ART).forEach(function (key) {
+          try {
+            const img = new Image();
+            img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(SVG_ART[key]);
+            state.svgImages[key] = img;
+          } catch (_err) {
+            // Canvas fallback handles rendering
+          }
+        });
+      }
+
+      function drawArt(ctx, key, cx, cy, w, h, angle, alpha) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (angle) ctx.rotate(angle);
+        if (typeof alpha === "number") ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+
+        const img = state.svgImages[key];
+        if (img && img.complete && img.naturalWidth > 0) {
+          ctx.drawImage(img, -w / 2, -h / 2, w, h);
+          ctx.restore();
+          return;
+        }
+
+        ctx.fillStyle = "#f8ce66";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, w * 0.34, h * 0.28, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function loadProgress() {
+        const fallback = {
+          potato: false,
+          chocolate: false,
+          dice: false,
+          sunglasses: false,
+          pencil: false
+        };
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          CORE_MODES.forEach(function (k) {
+            fallback[k] = Boolean(parsed && parsed[k]);
+          });
+        } catch (_err) {
+          // Ignore storage restrictions
+        }
+        return fallback;
+      }
+
+      function saveProgress() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+        } catch (_err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function countCoreScanned() {
+        return CORE_MODES.filter(function (k) {
+          return Boolean(state.progress[k]);
+        }).length;
+      }
+
+      function isAllCoreScanned() {
+        return countCoreScanned() === CORE_MODES.length;
+      }
+
+      function canUseUltimate() {
+        return isAllCoreScanned() || Boolean(state.ultimatePreviewOverride);
+      }
+
+      function setSantaSpeech(text, durationMs) {
+        state.santa.speech = text;
+        state.santa.speechUntil = performance.now() + (typeof durationMs === "number" ? durationMs : 3600);
+        if (dom.protocolMessage && state.activeMode === "santa") {
+          dom.protocolMessage.textContent = text;
+        }
+      }
+
+      function triggerSantaCheer() {
+        const now = performance.now();
+        state.santa.cheerUntil = now + 1500;
+        setSantaSpeech("Ho! Ho! Ho!", 3600);
+      }
+
+      function triggerSantaCookie(dropXRatio, dropYRatio) {
+        const now = performance.now();
+        state.santa.cookieActive = true;
+        state.santa.cookieXRatio = typeof dropXRatio === "number"
+          ? Math.max(0.18, Math.min(0.82, dropXRatio))
+          : Math.max(0.2, Math.min(0.8, state.santa.xRatio - 0.22));
+        state.santa.cookieYRatio = typeof dropYRatio === "number"
+          ? Math.max(0.25, Math.min(0.82, dropYRatio))
+          : Math.max(0.28, Math.min(0.82, state.santa.yRatio + 0.08));
+        state.santa.munchUntil = now + 1800;
+        state.santa.cheerUntil = now + 1200;
+        setSantaSpeech("Cookie detected! Human verified!", 3800);
+      }
+
+      function cycleSantaPose() {
+        state.santa.poseIndex = (state.santa.poseIndex + 1) % SANTA_POSES.length;
+        const pose = SANTA_POSES[state.santa.poseIndex];
+        if (pose.id === "buddy") {
+          state.santa.xRatio = 0.74;
+          state.santa.yRatio = 0.56;
+        } else if (pose.id === "inspector") {
+          state.santa.xRatio = 0.5;
+          state.santa.yRatio = 0.44;
+          setSantaSpeech("Nice list status: Pending...", 3600);
+        } else {
+          state.santa.xRatio = 0.72;
+          state.santa.yRatio = 0.56;
+          setSantaSpeech("Ho! Ho! Ho!", 3400);
+        }
+        state.santa.cheerUntil = performance.now() + 1100;
+      }
+
+      function rollDiceHat(excludeId) {
+        const choices = DICE_HEADWEAR.filter(function (item) {
+          return item.id !== excludeId;
+        });
+        const pool = choices.length > 0 ? choices : DICE_HEADWEAR;
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function rollHeadline(excludeText) {
+        const choices = TABLOID_HEADLINES.filter(function (line) {
+          return line !== excludeText;
+        });
+        const pool = choices.length > 0 ? choices : TABLOID_HEADLINES;
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function readQueryItem() {
+        try {
+          const params = new URLSearchParams(window.location.search || "");
+          const raw = (params.get("item") || "potato").toLowerCase().trim();
+          if (raw === "ultimate") {
+            state.ultimatePreviewOverride = true;
+            return "ultimate";
+          }
+          if (Object.prototype.hasOwnProperty.call(MODES, raw)) {
+            return raw;
+          }
+        } catch (_err) {
+          // Default to potato
+        }
+        return "potato";
+      }
+
+      function triggerCompactWelcomePulse() {
+        window.clearTimeout(state.settledTimerId);
+        const cfg = MODES[state.activeMode] || MODES.potato;
+        if (dom.protocolArtifact) {
+          dom.protocolArtifact.textContent =
+            "Kozan Christmas Party • Human Verification Portal • Artifact Detected: " +
+            cfg.portalName +
+            " • Initializing Verification Protocol...";
+        }
+        if (dom.protocolMessage) {
+          dom.protocolMessage.textContent = cfg.message;
+        }
+        if (dom.protocolBadge) {
+          dom.protocolBadge.textContent = "Init";
+        }
+        if (dom.protocolStrip) {
+          dom.protocolStrip.classList.remove("settled");
+        }
+        state.settledTimerId = window.setTimeout(function () {
+          if (dom.protocolStrip) {
+            dom.protocolStrip.classList.add("settled");
+          }
+          if (dom.protocolArtifact) {
+            dom.protocolArtifact.textContent = "Artifact: " + cfg.title;
+          }
+          if (dom.protocolBadge) {
+            dom.protocolBadge.textContent = "Ready";
+          }
+        }, 1450);
+      }
+
+      function syncModeUI() {
+        const cfg = MODES[state.activeMode] || MODES.potato;
+        if (dom.protocolArtifact) {
+          dom.protocolArtifact.textContent = "Artifact: " + cfg.title;
+        }
+        if (dom.protocolMessage) {
+          dom.protocolMessage.textContent = cfg.message;
+        }
+
+        const showDice = state.activeMode === "dice";
+        const showSunglasses = state.activeMode === "sunglasses";
+        const showSanta = state.activeMode === "santa";
+
+        if (dom.rerollBtn) {
+          if (showDice || showSunglasses) {
+            dom.rerollBtn.classList.remove("hidden");
+            if (dom.rerollBtnText) {
+              dom.rerollBtnText.textContent = showDice ? "Re-roll Hat" : "New Tabloid Headline";
+            }
+          } else {
+            dom.rerollBtn.classList.add("hidden");
+          }
+        }
+
+        [dom.santaCheerBtn, dom.santaCookieBtn, dom.santaPoseBtn].forEach(function (btn) {
+          if (!btn) return;
+          if (showSanta) btn.classList.remove("hidden");
+          else btn.classList.add("hidden");
+        });
+
+        if (dom.secondaryControls) {
+          if (showSanta) {
+            dom.secondaryControls.classList.add("two-col");
+          } else {
+            dom.secondaryControls.classList.remove("two-col");
+          }
+        }
+      }
+
+      function renderPillsAndDrawer() {
+        const scanned = countCoreScanned();
+        const complete = isAllCoreScanned();
+        const showUltimate = canUseUltimate();
+
+        if (dom.drawerCountLabel) {
+          dom.drawerCountLabel.textContent = "Kit Artifacts & Progress (" + scanned + "/5)";
+        }
+        if (dom.drawerProgressText) {
+          dom.drawerProgressText.textContent = scanned + " / 5 Scanned";
+        }
+        if (dom.drawerToggleBtn) {
+          if (complete) dom.drawerToggleBtn.classList.add("complete");
+          else dom.drawerToggleBtn.classList.remove("complete");
+        }
+        if (dom.ultimateBanner) {
+          if (complete) dom.ultimateBanner.classList.remove("hidden");
+          else dom.ultimateBanner.classList.add("hidden");
+        }
+        if (dom.drawerUltimateBtn) {
+          if (showUltimate) dom.drawerUltimateBtn.classList.remove("hidden");
+          else dom.drawerUltimateBtn.classList.add("hidden");
+        }
+        if (dom.unlockBannerBtn) {
+          if (complete && state.activeMode !== "ultimate") {
+            dom.unlockBannerBtn.classList.remove("hidden");
+          } else {
+            dom.unlockBannerBtn.classList.add("hidden");
+          }
+        }
+
+        if (dom.filterPills) {
+          dom.filterPills.innerHTML = "";
+          const list = ALL_BAR_MODES.concat(showUltimate ? ["ultimate"] : []);
+          list.forEach(function (key) {
+            const item = MODES[key];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className =
+              "filter-pill" +
+              (item.isBonus ? " bonus" : "") +
+              (state.activeMode === key ? " active" : "");
+
+            const iconSpan = document.createElement("span");
+            iconSpan.className = "svg-icon";
+            iconSpan.innerHTML = svgMarkup(item.artKey);
+
+            const labelSpan = document.createElement("span");
+            const checked = CORE_MODES.includes(key) && state.progress[key];
+            labelSpan.textContent = item.label + (checked ? " ✓" : "");
+
+            btn.appendChild(iconSpan);
+            btn.appendChild(labelSpan);
+            btn.addEventListener("click", function () {
+              selectMode(key);
+            });
+            dom.filterPills.appendChild(btn);
+          });
+        }
+
+        if (dom.artifactList) {
+          dom.artifactList.innerHTML = "";
+          CORE_MODES.forEach(function (key) {
+            const item = MODES[key];
+            const unlocked = Boolean(state.progress[key]);
+
+            const rowBtn = document.createElement("button");
+            rowBtn.type = "button";
+            rowBtn.className = "artifact-item-btn" + (unlocked ? " unlocked" : "");
+
+            const left = document.createElement("div");
+            left.className = "artifact-item-left";
+
+            const artSpan = document.createElement("span");
+            artSpan.className = "svg-art-sm";
+            artSpan.innerHTML = svgMarkup(item.artKey);
+
+            const textCol = document.createElement("div");
+            textCol.style.minWidth = "0";
+
+            const nameEl = document.createElement("div");
+            nameEl.className = "artifact-item-title";
+            nameEl.textContent = item.title;
+
+            const msgEl = document.createElement("div");
+            msgEl.className = "artifact-item-desc";
+            msgEl.textContent = item.message;
+
+            textCol.appendChild(nameEl);
+            textCol.appendChild(msgEl);
+            left.appendChild(artSpan);
+            left.appendChild(textCol);
+
+            const chip = document.createElement("span");
+            chip.className = "status-chip " + (unlocked ? "done" : "todo");
+            chip.textContent = unlocked ? "VERIFIED" : "TRY MODE";
+
+            rowBtn.appendChild(left);
+            rowBtn.appendChild(chip);
+            rowBtn.addEventListener("click", function () {
+              selectMode(key);
+              setDrawerOpen(false);
+            });
+
+            dom.artifactList.appendChild(rowBtn);
+          });
+        }
+      }
+
+      function selectMode(modeKey) {
+        if (!MODES[modeKey]) return;
+        state.activeMode = modeKey;
+
+        if (CORE_MODES.includes(modeKey)) {
+          state.progress[modeKey] = true;
+          saveProgress();
+        }
+        if (modeKey === "ultimate") {
+          state.ultimatePreviewOverride = true;
+        }
+        if (modeKey === "dice") {
+          state.diceHat = rollDiceHat(state.diceHat ? state.diceHat.id : null);
+        }
+        if (modeKey === "sunglasses") {
+          state.headline = rollHeadline(state.headline);
+        }
+
+        syncModeUI();
+        renderPillsAndDrawer();
+        triggerCompactWelcomePulse();
+      }
+
+      function setDrawerOpen(open) {
+        if (!dom.kitDrawer || !dom.drawerToggleBtn) return;
+        if (open) {
+          dom.kitDrawer.classList.remove("hidden");
+          dom.drawerToggleBtn.setAttribute("aria-expanded", "true");
+        } else {
+          dom.kitDrawer.classList.add("hidden");
+          dom.drawerToggleBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+
+      function setCameraStatus(msg) {
+        if (dom.camStatusText) {
+          dom.camStatusText.textContent = msg;
+        }
+      }
+
+      async function startCamera(isUserGesture) {
+        if (!dom.cameraVideo) return;
+
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+          state.cameraActive = false;
+          setCameraStatus("Festive Booth Simulation Active — Tap Enable Camera for Live Lens");
+          return;
+        }
+
+        if (state.stream) {
+          try {
+            state.stream.getTracks().forEach(function (track) {
+              try {
+                track.stop();
+              } catch (_err) {
+                // Ignore
+              }
+            });
+          } catch (_err) {
+            // Ignore
+          }
+          state.stream = null;
+        }
+
+        try {
+          setCameraStatus(isUserGesture ? "Connecting live camera lens..." : "Festive Booth Simulation Active — Tap Enable Camera for Live Lens");
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: state.facingMode },
+              width: { ideal: 720 },
+              height: { ideal: 960 }
+            },
+            audio: false
+          });
+
+          state.stream = stream;
+          dom.cameraVideo.srcObject = stream;
+          dom.cameraVideo.muted = true;
+          dom.cameraVideo.playsInline = true;
+
+          const playPromise = dom.cameraVideo.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            await playPromise.catch(function () {
+              // Loop checks readyState >= 2 safely
+            });
+          }
+
+          state.cameraActive = true;
+          setCameraStatus(
+            "Live " + (state.facingMode === "user" ? "front" : "back") + " lens active."
+          );
+        } catch (_err) {
+          state.cameraActive = false;
+          setCameraStatus("Festive Booth Simulation Active — Tap Enable Camera for Live Lens");
+        }
+      }
+
+      function drawBaseFeed(ctx, w, h, timeSec, modeKey) {
+        const hasLiveFrame =
+          Boolean(state.stream) &&
+          dom.cameraVideo &&
+          dom.cameraVideo.readyState >= 2 &&
+          dom.cameraVideo.videoWidth > 0 &&
+          dom.cameraVideo.videoHeight > 0;
+
+        ctx.save();
+        if (modeKey === "chocolate") {
+          ctx.filter = "sepia(0.24) saturate(1.26) brightness(1.04)";
+        } else if (modeKey === "pencil") {
+          ctx.filter = "contrast(1.14) saturate(0.78) brightness(1.05)";
+        } else if (modeKey === "sunglasses") {
+          ctx.filter = "contrast(1.08) saturate(1.16)";
+        } else if (modeKey === "ultimate") {
+          ctx.filter = "brightness(1.05) saturate(1.15)";
+        }
+
+        if (hasLiveFrame) {
+          const vw = dom.cameraVideo.videoWidth;
+          const vh = dom.cameraVideo.videoHeight;
+          const srcAspect = vw / vh;
+          const dstAspect = w / h;
+
+          let sx = 0;
+          let sy = 0;
+          let sw = vw;
+          let sh = vh;
+
+          if (srcAspect > dstAspect) {
+            sw = vh * dstAspect;
+            sx = (vw - sw) / 2;
+          } else {
+            sh = vw / dstAspect;
+            sy = (vh - sh) / 2;
+          }
+
+          if (state.facingMode === "user") {
+            ctx.translate(w, 0);
+            ctx.scale(-1, 1);
+          }
+          ctx.drawImage(dom.cameraVideo, sx, sy, sw, sh, 0, 0, w, h);
+        } else {
+          const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+          bgGrad.addColorStop(0, "#164234");
+          bgGrad.addColorStop(0.55, "#0d2b21");
+          bgGrad.addColorStop(1, "#081914");
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const orbs = [
+            { x: w * 0.2, y: h * 0.26, r: w * 0.16, col: "rgba(248, 206, 102, 0.15)" },
+            { x: w * 0.8, y: h * 0.34, r: w * 0.19, col: "rgba(220, 38, 59, 0.16)" },
+            { x: w * 0.5, y: h * 0.54, r: w * 0.24, col: "rgba(253, 247, 234, 0.08)" }
+          ];
+          orbs.forEach(function (o, idx) {
+            const pulse = 1 + Math.sin(timeSec * 1.9 + idx) * 0.06;
+            ctx.fillStyle = o.col;
+            ctx.beginPath();
+            ctx.arc(o.x, o.y, o.r * pulse, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          const cx = w * 0.5;
+          const cy = h * 0.52 + Math.sin(timeSec * 2.2) * (w * 0.008);
+          ctx.fillStyle = "rgba(253, 247, 234, 0.14)";
+          ctx.beginPath();
+          ctx.arc(cx, cy - h * 0.06, w * 0.11, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.ellipse(cx, cy + h * 0.11, w * 0.2, w * 0.13, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+
+          const s = w / 720;
+          ctx.fillStyle = "#fdf7ea";
+          ctx.font = "bold " + Math.round(17 * s) + "px Georgia, serif";
+          ctx.textAlign = "center";
+          ctx.fillText("FESTIVE BOOTH SIMULATION", cx, h * 0.67);
+
+          ctx.fillStyle = "rgba(253, 247, 234, 0.78)";
+          ctx.font = Math.round(12.5 * s) + "px sans-serif";
+          ctx.fillText("Tap Enable Camera for Live Lens · Ready to Snap", cx, h * 0.71);
+        }
+
+        ctx.restore();
+      }
+
+      function drawModeOverlay(ctx, w, h, timeSec, opts) {
+        const modeKey = opts.modeKey;
+        const s = w / 720;
+
+        ctx.save();
+
+        if (modeKey === "potato") {
+          const frameGrad = ctx.createLinearGradient(0, 0, w, h);
+          frameGrad.addColorStop(0, "#f8ce66");
+          frameGrad.addColorStop(0.5, "#dc263b");
+          frameGrad.addColorStop(1, "#dfa837");
+          ctx.strokeStyle = frameGrad;
+          ctx.lineWidth = Math.max(8, 12 * s);
+          roundRectPath(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 24 * s);
+          ctx.stroke();
+
+          for (let i = 0; i < 15; i++) {
+            const sx = ((i * 89 + timeSec * (18 + (i % 4) * 7)) % (w - 48 * s)) + 24 * s;
+            const sy = ((i * 113 + Math.cos(timeSec * 2.3 + i) * 18) % (h - 170 * s)) + 52 * s;
+            const alpha = 0.35 + 0.65 * Math.abs(Math.sin(timeSec * 3.1 + i));
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = "#ffe680";
+            ctx.beginPath();
+            ctx.arc(sx, sy, (4 + (i % 3) * 1.5) * s, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          drawArt(ctx, "potato", w * 0.5, h * 0.14 + Math.sin(timeSec * 2.4) * 3 * s, 152 * s, 120 * s, -0.04, 1);
+
+          const sealW = 198 * s;
+          const sealH = 42 * s;
+          const sealX = w - sealW - 22 * s;
+          const sealY = h * 0.23;
+          ctx.save();
+          ctx.translate(sealX + sealW / 2, sealY + sealH / 2);
+          ctx.rotate(-0.05);
+          roundRectPath(ctx, -sealW / 2, -sealH / 2, sealW, sealH, 9 * s);
+          ctx.fillStyle = "rgba(185, 28, 46, 0.92)";
+          ctx.fill();
+          ctx.strokeStyle = "#f8ce66";
+          ctx.lineWidth = 2.8 * s;
+          ctx.stroke();
+          ctx.fillStyle = "#fdf7ea";
+          ctx.font = "900 " + Math.round(13 * s) + "px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("CERTIFIED HUMAN", 0, 1);
+          ctx.restore();
+        } else if (modeKey === "chocolate") {
+          ctx.fillStyle = "rgba(146, 64, 14, 0.15)";
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.strokeStyle = "#92400e";
+          ctx.lineWidth = Math.max(10, 15 * s);
+          roundRectPath(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 24 * s);
+          ctx.stroke();
+
+          ctx.save();
+          ctx.setLineDash([16 * s, 10 * s]);
+          ctx.strokeStyle = "#dc263b";
+          ctx.lineWidth = 4.5 * s;
+          roundRectPath(ctx, 23 * s, 23 * s, w - 46 * s, h - 46 * s, 19 * s);
+          ctx.stroke();
+          ctx.restore();
+
+          drawArt(ctx, "chocolate", 72 * s, 74 * s, 92 * s, 74 * s, -0.08, 0.96);
+          drawArt(ctx, "chocolate", w - 72 * s, 74 * s, 92 * s, 74 * s, 0.08, 0.96);
+          drawArt(ctx, "cookie", 76 * s, h - 156 * s, 78 * s, 78 * s, 0.06, 0.94);
+          drawArt(ctx, "cookie", w - 76 * s, h - 156 * s, 78 * s, 78 * s, -0.06, 0.94);
+        } else if (modeKey === "dice") {
+          ctx.strokeStyle = "#257a4b";
+          ctx.lineWidth = Math.max(8, 12 * s);
+          roundRectPath(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 24 * s);
+          ctx.stroke();
+
+          const hat = opts.diceHat || DICE_HEADWEAR[0];
+          drawArt(ctx, hat.artKey, w * 0.5, h * 0.14, 174 * s, 120 * s, 0, 1);
+
+          const tagW = Math.min(w - 56 * s, 276 * s);
+          const tagH = 34 * s;
+          const tagX = (w - tagW) / 2;
+          const tagY = h * 0.22;
+          roundRectPath(ctx, tagX, tagY, tagW, tagH, 999);
+          ctx.fillStyle = "rgba(11, 36, 28, 0.9)";
+          ctx.fill();
+          ctx.strokeStyle = "#f8ce66";
+          ctx.lineWidth = 2.2 * s;
+          ctx.stroke();
+
+          drawArt(ctx, "dice", tagX + 24 * s, tagY + tagH / 2, 24 * s, 19 * s, 0, 1);
+          ctx.fillStyle = "#fdf7ea";
+          ctx.font = "800 " + Math.round(12 * s) + "px sans-serif";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText("ROLLED: " + hat.label.toUpperCase(), tagX + 42 * s, tagY + tagH / 2 + 0.5);
+        } else if (modeKey === "sunglasses") {
+          ctx.strokeStyle = "#991b1b";
+          ctx.lineWidth = Math.max(11, 16 * s);
+          roundRectPath(ctx, 10 * s, 10 * s, w - 20 * s, h - 20 * s, 22 * s);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#f8ce66";
+          ctx.lineWidth = 2.8 * s;
+          roundRectPath(ctx, 21 * s, 21 * s, w - 42 * s, h - 42 * s, 16 * s);
+          ctx.stroke();
+
+          const flashes = [
+            { x: w * 0.16, y: h * 0.22, ph: 0.0 },
+            { x: w * 0.84, y: h * 0.21, ph: 1.9 },
+            { x: w * 0.18, y: h * 0.62, ph: 3.6 }
+          ];
+          flashes.forEach(function (f) {
+            const pulse = Math.pow(Math.max(0, Math.sin(timeSec * 4.2 + f.ph)), 5);
+            const alpha = opts.isExport ? 0.85 : 0.2 + pulse * 0.8;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            const rad = (24 + pulse * 24) * s;
+            const g = ctx.createRadialGradient(f.x, f.y, 1, f.x, f.y, rad);
+            g.addColorStop(0, "#ffffff");
+            g.addColorStop(0.5, "rgba(254, 249, 195, 0.7)");
+            g.addColorStop(1, "rgba(255, 255, 255, 0)");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, rad, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+
+          const boxW = w - 36 * s;
+          const boxH = 62 * s;
+          const boxX = 18 * s;
+          const boxY = h - 160 * s;
+          roundRectPath(ctx, boxX, boxY, boxW, boxH, 9 * s);
+          ctx.fillStyle = "#fdf7ea";
+          ctx.fill();
+          ctx.strokeStyle = "#142720";
+          ctx.lineWidth = 2.8 * s;
+          ctx.stroke();
+
+          ctx.fillStyle = "#b91c2e";
+          ctx.fillRect(boxX + 4 * s, boxY + 4 * s, boxW - 8 * s, 17 * s);
+          ctx.fillStyle = "#f8ce66";
+          ctx.font = "900 " + Math.round(9 * s) + "px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("HOLIDAY SPECIAL EDITION", w / 2, boxY + 12.5 * s);
+
+          ctx.fillStyle = "#142720";
+          ctx.font = "900 " + Math.round(13 * s) + "px Georgia, serif";
+          ctx.fillText(opts.headline || TABLOID_HEADLINES[0], w / 2, boxY + 41 * s);
+        } else if (modeKey === "pencil") {
+          ctx.strokeStyle = "#1e293b";
+          ctx.lineWidth = 3.2 * s;
+          ctx.setLineDash([11 * s, 6 * s]);
+          roundRectPath(ctx, 14 * s, 14 * s, w - 28 * s, h - 28 * s, 20 * s);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const banW = w - 48 * s;
+          const banH = 44 * s;
+          const banX = 24 * s;
+          const banY = 26 * s;
+          roundRectPath(ctx, banX, banY, banW, banH, 10 * s);
+          ctx.fillStyle = "rgba(253, 247, 234, 0.94)";
+          ctx.fill();
+          ctx.strokeStyle = "#1e293b";
+          ctx.lineWidth = 2.5 * s;
+          ctx.stroke();
+
+          ctx.fillStyle = "#1e293b";
+          ctx.font = "italic bold " + Math.round(15 * s) + "px Georgia, serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("Hand-Drawn Holiday Verification", w / 2, banY + banH / 2 + 1);
+
+          drawArt(ctx, "pencil", w - 68 * s, 106 * s, 104 * s, 82 * s, 0.1, 0.95);
+        } else if (modeKey === "santa") {
+          const arGrad = ctx.createLinearGradient(0, 0, w, h);
+          arGrad.addColorStop(0, "#dc263b");
+          arGrad.addColorStop(0.5, "#f8ce66");
+          arGrad.addColorStop(1, "#257a4b");
+          ctx.strokeStyle = arGrad;
+          ctx.lineWidth = Math.max(8, 12 * s);
+          roundRectPath(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 22 * s);
+          ctx.stroke();
+
+          const nowMs = performance.now();
+          const sState = state.santa;
+          const pose = SANTA_POSES[sState.poseIndex] || SANTA_POSES[0];
+          const cheering = nowMs < sState.cheerUntil;
+          const munching = nowMs < sState.munchUntil;
+
+          const bounceY = cheering ? Math.sin(nowMs * 0.022) * 14 * s : Math.sin(timeSec * 2.2) * 4 * s;
+          const waveAngle = cheering
+            ? Math.sin(nowMs * 0.024) * 0.14
+            : pose.tilt + Math.sin(timeSec * 1.8) * 0.02;
+
+          const santaW = 196 * s;
+          const santaH = 196 * s;
+          const santaX = sState.xRatio * w;
+          const santaY = sState.yRatio * h + bounceY;
+
+          if (!opts.isExport) {
+            ctx.save();
+            ctx.strokeStyle = cheering ? "#f8ce66" : "rgba(248, 206, 102, 0.6)";
+            ctx.lineWidth = 2.2 * s;
+            ctx.setLineDash([7 * s, 6 * s]);
+            roundRectPath(ctx, santaX - santaW * 0.44, santaY - santaH * 0.46, santaW * 0.88, santaH * 0.92, 24 * s);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          if (cheering) {
+            for (let sp = 0; sp < 10; sp++) {
+              const ang = (sp / 10) * Math.PI * 2 + timeSec * 3.5;
+              const dist = (78 + ((nowMs % 400) / 400) * 32) * s;
+              const px = santaX + Math.cos(ang) * dist;
+              const py = santaY + Math.sin(ang) * dist;
+              ctx.save();
+              ctx.fillStyle = sp % 2 === 0 ? "#f8ce66" : "#fdf7ea";
+              ctx.beginPath();
+              ctx.arc(px, py, 4.5 * s, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+
+          if (sState.cookieActive) {
+            const cx = sState.cookieXRatio * w;
+            const cy = sState.cookieYRatio * h + (munching ? Math.sin(nowMs * 0.03) * 4 * s : 0);
+            drawArt(ctx, "cookie", cx, cy, 74 * s, 74 * s, munching ? Math.sin(nowMs * 0.025) * 0.22 : 0, 1);
+          }
+
+          drawArt(ctx, "santa", santaX, santaY, santaW, santaH, waveAngle, 1);
+
+          const tagW = 136 * s;
+          const tagH = 26 * s;
+          const tagX = Math.max(18 * s, Math.min(w - tagW - 18 * s, santaX - tagW / 2));
+          const tagY = Math.max(22 * s, santaY - santaH * 0.54 - tagH);
+          roundRectPath(ctx, tagX, tagY, tagW, tagH, 999);
+          ctx.fillStyle = "rgba(11, 36, 28, 0.92)";
+          ctx.fill();
+          ctx.strokeStyle = "#f8ce66";
+          ctx.lineWidth = 2 * s;
+          ctx.stroke();
+          ctx.fillStyle = "#f8ce66";
+          ctx.font = "800 " + Math.round(10 * s) + "px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("SANTA · " + pose.badge, tagX + tagW / 2, tagY + tagH / 2 + 0.5);
+
+          const activeSpeech =
+            nowMs < sState.speechUntil || opts.isExport
+              ? sState.speech
+              : "Ho! Ho! Ho! Drag Santa or tap to cheer.";
+
+          const bubW = Math.min(w - 44 * s, 320 * s);
+          const bubH = 44 * s;
+          const bubX = (w - bubW) / 2;
+          const bubY = h - 144 * s;
+
+          roundRectPath(ctx, bubX, bubY, bubW, bubH, 12 * s);
+          ctx.fillStyle = "rgba(253, 247, 234, 0.96)";
+          ctx.fill();
+          ctx.strokeStyle = "#b91c2e";
+          ctx.lineWidth = 2.4 * s;
+          ctx.stroke();
+
+          ctx.fillStyle = "#142720";
+          ctx.font = "bold " + Math.round(12 * s) + "px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(activeSpeech, bubX + bubW / 2, bubY + bubH / 2 + 0.5, bubW - 20 * s);
+        } else if (modeKey === "ultimate") {
+          const goldGrad = ctx.createLinearGradient(0, 0, w, h);
+          goldGrad.addColorStop(0, "#f8ce66");
+          goldGrad.addColorStop(0.5, "#d97706");
+          goldGrad.addColorStop(1, "#f8ce66");
+          ctx.strokeStyle = goldGrad;
+          ctx.lineWidth = Math.max(10, 15 * s);
+          roundRectPath(ctx, 10 * s, 10 * s, w - 20 * s, h - 20 * s, 26 * s);
+          ctx.stroke();
+
+          const bulbCols = ["#ef4444", "#22c55e", "#facc15", "#38bdf8", "#f472b6"];
+          ctx.strokeStyle = "#1e293b";
+          ctx.lineWidth = 2.2 * s;
+          ctx.beginPath();
+          ctx.moveTo(28 * s, 26 * s);
+          ctx.quadraticCurveTo(w / 2, 50 * s, w - 28 * s, 26 * s);
+          ctx.stroke();
+
+          for (let b = 0; b < 11; b++) {
+            const t = b / 10;
+            const bx = (28 + t * (w - 56)) * s;
+            const by = (26 + 4 * t * (1 - t) * 24) * s;
+            ctx.fillStyle = bulbCols[b % bulbCols.length];
+            ctx.beginPath();
+            ctx.ellipse(bx, by + 8 * s, 6 * s, 8 * s, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          drawArt(ctx, "hatSanta", w * 0.5, h * 0.14, 166 * s, 114 * s, 0, 1);
+
+          for (let sn = 0; sn < 24; sn++) {
+            const fx = ((sn * 71 + Math.sin(timeSec * 1.4 + sn) * 16) % (w - 28 * s)) + 14 * s;
+            const fy = ((sn * 61 + timeSec * (34 + (sn % 4) * 12)) % (h - 130 * s)) + 24 * s;
+            ctx.save();
+            ctx.globalAlpha = 0.82;
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(fx, fy, (3 + (sn % 3) * 1.5) * s, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          const rSeal = 36 * s;
+          const cxSeal = w - 62 * s;
+          const cySeal = h * 0.24;
+          ctx.save();
+          ctx.translate(cxSeal, cySeal);
+          ctx.fillStyle = "#f8ce66";
+          ctx.beginPath();
+          ctx.arc(0, 0, rSeal, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#92400e";
+          ctx.lineWidth = 2.8 * s;
+          ctx.stroke();
+          ctx.fillStyle = "#142720";
+          ctx.font = "900 " + Math.round(9 * s) + "px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("HUMAN", 0, -5.5 * s);
+          ctx.fillText("VERIFIED", 0, 6.5 * s);
+          ctx.restore();
+        }
+
+        const footH = 70 * s;
+        const footW = w - 28 * s;
+        const footX = 14 * s;
+        const footY = h - footH - 14 * s;
+
+        roundRectPath(ctx, footX, footY, footW, footH, 15 * s);
+        ctx.fillStyle = "rgba(11, 36, 28, 0.92)";
+        ctx.fill();
+        ctx.strokeStyle = "#f8ce66";
+        ctx.lineWidth = 2 * s;
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#fdf7ea";
+        ctx.font = "bold " + Math.round(15 * s) + "px Georgia, serif";
+        ctx.fillText("Kozan Christmas Party", footX + 16 * s, footY + footH * 0.36);
+
+        ctx.fillStyle = "rgba(253, 247, 234, 0.82)";
+        ctx.font = Math.round(11.5 * s) + "px sans-serif";
+        ctx.fillText(opts.dateStamp, footX + 16 * s, footY + footH * 0.7);
+
+        const badgeLabel = "HUMAN VERIFIED";
+        ctx.font = "900 " + Math.round(11 * s) + "px sans-serif";
+        const badgeW = ctx.measureText(badgeLabel).width + 18 * s;
+        const badgeH = 30 * s;
+        const badgeX = footX + footW - badgeW - 12 * s;
+        const badgeY = footY + (footH - badgeH) / 2;
+
+        roundRectPath(ctx, badgeX, badgeY, badgeW, badgeH, 999);
+        ctx.fillStyle = "#f8ce66";
+        ctx.fill();
+        ctx.fillStyle = "#142720";
+        ctx.textAlign = "center";
+        ctx.fillText(badgeLabel, badgeX + badgeW / 2, badgeY + badgeH / 2 + 0.5);
+
+        ctx.restore();
+      }
+
+      function formatHolidayDate() {
+        try {
+          return new Date().toLocaleDateString(undefined, {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+          });
+        } catch (_err) {
+          return "Dec 5, 2026";
+        }
+      }
+
+      function renderLoop(nowMs) {
+        try {
+          const timeSec = (nowMs || 0) / 1000;
+          if (dom.boothCanvas) {
+            const ctx = dom.boothCanvas.getContext("2d");
+            if (ctx) {
+              const w = dom.boothCanvas.width;
+              const h = dom.boothCanvas.height;
+              drawBaseFeed(ctx, w, h, timeSec, state.activeMode);
+              drawModeOverlay(ctx, w, h, timeSec, {
+                modeKey: state.activeMode,
+                diceHat: state.diceHat,
+                headline: state.headline,
+                dateStamp: formatHolidayDate(),
+                isExport: false
+              });
+            }
+          }
+        } catch (_err) {
+          // Keep animation loop alive
+        }
+        window.requestAnimationFrame(renderLoop);
+      }
+
+      function snapPhoto() {
+        if (!dom.exportCanvas) return;
+        try {
+          const ctx = dom.exportCanvas.getContext("2d");
+          if (!ctx) return;
+
+          const w = dom.exportCanvas.width;
+          const h = dom.exportCanvas.height;
+          const timeSec = performance.now() / 1000;
+
+          ctx.clearRect(0, 0, w, h);
+          drawBaseFeed(ctx, w, h, timeSec, state.activeMode);
+          drawModeOverlay(ctx, w, h, timeSec, {
+            modeKey: state.activeMode,
+            diceHat: state.diceHat,
+            headline: state.headline,
+            dateStamp: formatHolidayDate(),
+            isExport: true
+          });
+
+          try {
+            state.capturedDataUrl = dom.exportCanvas.toDataURL("image/png");
+            if (dom.previewImg) {
+              dom.previewImg.src = state.capturedDataUrl;
+            }
+          } catch (_err) {
+            state.capturedDataUrl = null;
+          }
+
+          state.capturedBlob = null;
+          if (typeof dom.exportCanvas.toBlob === "function") {
+            dom.exportCanvas.toBlob(function (blob) {
+              state.capturedBlob = blob;
+            }, "image/png");
+          }
+
+          if (dom.saveNote) {
+            dom.saveNote.classList.remove("hidden");
+            dom.saveNote.textContent = "Photo snapped! Ready to save as " + EXPORT_FILENAME + ".";
+          }
+          if (dom.photoModal) {
+            dom.photoModal.classList.remove("hidden");
+          }
+        } catch (_err) {
+          // Graceful fallback if export canvas fails
+        }
+      }
+
+      function savePng() {
+        const href =
+          state.capturedBlob && typeof URL !== "undefined" && typeof URL.createObjectURL === "function"
+            ? URL.createObjectURL(state.capturedBlob)
+            : state.capturedDataUrl;
+
+        if (!href) return;
+
+        let saved = false;
+        try {
+          const link = document.createElement("a");
+          link.href = href;
+          link.download = EXPORT_FILENAME;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          saved = true;
+        } catch (_err) {
+          saved = false;
+        }
+
+        if (state.capturedBlob && href.startsWith("blob:")) {
+          window.setTimeout(function () {
+            try {
+              URL.revokeObjectURL(href);
+            } catch (_err) {
+              // Ignore
+            }
+          }, 2000);
+        }
+
+        if (dom.saveNote) {
+          dom.saveNote.classList.remove("hidden");
+          dom.saveNote.textContent = saved
+            ? "Downloaded " + EXPORT_FILENAME + "!"
+            : "Press and hold the photo above to save " + EXPORT_FILENAME + ".";
+        }
+      }
+
+      function closePhotoModal() {
+        if (dom.photoModal) {
+          dom.photoModal.classList.add("hidden");
+        }
+      }
+
+      function getCanvasNormalizedPoint(clientX, clientY) {
+        if (!dom.boothCanvas) return { xRatio: 0.72, yRatio: 0.56 };
+        const rect = dom.boothCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return { xRatio: 0.72, yRatio: 0.56 };
+        return {
+          xRatio: Math.max(0.12, Math.min(0.88, (clientX - rect.left) / rect.width)),
+          yRatio: Math.max(0.18, Math.min(0.84, (clientY - rect.top) / rect.height))
+        };
+      }
+
+      function handlePointerDown(ev) {
+        if (state.activeMode !== "santa" || !dom.boothCanvas) return;
+        const pt = getCanvasNormalizedPoint(ev.clientX, ev.clientY);
+        const dx = pt.xRatio - state.santa.xRatio;
+        const dy = pt.yRatio - state.santa.yRatio;
+        const dist = Math.hypot(dx, dy);
+
+        state.santa.pointerDownPos = { xRatio: pt.xRatio, yRatio: pt.yRatio, moved: false };
+        if (dist <= 0.24) {
+          state.santa.dragging = true;
+          state.santa.dragOffsetX = dx;
+          state.santa.dragOffsetY = dy;
+          dom.boothCanvas.classList.add("dragging");
+          try {
+            dom.boothCanvas.setPointerCapture(ev.pointerId);
+          } catch (_err) {
+            // Ignore
+          }
+        }
+      }
+
+      function handlePointerMove(ev) {
+        if (state.activeMode !== "santa" || !state.santa.dragging) return;
+        const pt = getCanvasNormalizedPoint(ev.clientX, ev.clientY);
+        const nextX = Math.max(0.14, Math.min(0.86, pt.xRatio - state.santa.dragOffsetX));
+        const nextY = Math.max(0.2, Math.min(0.82, pt.yRatio - state.santa.dragOffsetY));
+        if (
+          Math.abs(nextX - state.santa.xRatio) > 0.015 ||
+          Math.abs(nextY - state.santa.yRatio) > 0.015
+        ) {
+          if (state.santa.pointerDownPos) {
+            state.santa.pointerDownPos.moved = true;
+          }
+        }
+        state.santa.xRatio = nextX;
+        state.santa.yRatio = nextY;
+      }
+
+      function handlePointerUp(ev) {
+        if (state.activeMode !== "santa" || !dom.boothCanvas) return;
+        const wasDragging = state.santa.dragging;
+        const downPos = state.santa.pointerDownPos;
+        state.santa.dragging = false;
+        state.santa.pointerDownPos = null;
+        dom.boothCanvas.classList.remove("dragging");
+
+        if (wasDragging) {
+          try {
+            dom.boothCanvas.releasePointerCapture(ev.pointerId);
+          } catch (_err) {
+            // Ignore
+          }
+        }
+
+        if (downPos && !downPos.moved) {
+          const distToSanta = Math.hypot(
+            downPos.xRatio - state.santa.xRatio,
+            downPos.yRatio - state.santa.yRatio
+          );
+          if (distToSanta <= 0.24) {
+            triggerSantaCheer();
+          } else {
+            triggerSantaCookie(downPos.xRatio, downPos.yRatio);
+          }
+        }
+      }
+
+      function bindEvents() {
+        if (dom.drawerToggleBtn) {
+          dom.drawerToggleBtn.addEventListener("click", function () {
+            const isOpen = dom.kitDrawer && !dom.kitDrawer.classList.contains("hidden");
+            setDrawerOpen(!isOpen);
+          });
+        }
+
+        if (dom.closeDrawerBtn) {
+          dom.closeDrawerBtn.addEventListener("click", function () {
+            setDrawerOpen(false);
+          });
+        }
+
+        if (dom.previewUltimateBtn) {
+          dom.previewUltimateBtn.addEventListener("click", function () {
+            state.ultimatePreviewOverride = true;
+            selectMode("ultimate");
+            setDrawerOpen(false);
+          });
+        }
+
+        if (dom.drawerUltimateBtn) {
+          dom.drawerUltimateBtn.addEventListener("click", function () {
+            selectMode("ultimate");
+            setDrawerOpen(false);
+          });
+        }
+
+        if (dom.unlockBannerBtn) {
+          dom.unlockBannerBtn.addEventListener("click", function () {
+            selectMode("ultimate");
+          });
+        }
+
+        if (dom.resetKitBtn) {
+          dom.resetKitBtn.addEventListener("click", function () {
+            CORE_MODES.forEach(function (k) {
+              state.progress[k] = false;
+            });
+            state.ultimatePreviewOverride = false;
+            saveProgress();
+            if (state.activeMode === "ultimate") {
+              state.activeMode = "potato";
+              syncModeUI();
+            }
+            renderPillsAndDrawer();
+          });
+        }
+
+        if (dom.flipCamBtn) {
+          dom.flipCamBtn.addEventListener("click", function () {
+            state.facingMode = state.facingMode === "user" ? "environment" : "user";
+            startCamera(true);
+          });
+        }
+
+        if (dom.enableCamBtn) {
+          dom.enableCamBtn.addEventListener("click", function () {
+            startCamera(true);
+          });
+        }
+
+        if (dom.captureBtn) {
+          dom.captureBtn.addEventListener("click", snapPhoto);
+        }
+
+        if (dom.rerollBtn) {
+          dom.rerollBtn.addEventListener("click", function () {
+            if (state.activeMode === "dice") {
+              state.diceHat = rollDiceHat(state.diceHat ? state.diceHat.id : null);
+            } else if (state.activeMode === "sunglasses") {
+              state.headline = rollHeadline(state.headline);
+            }
+          });
+        }
+
+        if (dom.santaCheerBtn) {
+          dom.santaCheerBtn.addEventListener("click", triggerSantaCheer);
+        }
+
+        if (dom.santaCookieBtn) {
+          dom.santaCookieBtn.addEventListener("click", function () {
+            triggerSantaCookie();
+          });
+        }
+
+        if (dom.santaPoseBtn) {
+          dom.santaPoseBtn.addEventListener("click", cycleSantaPose);
+        }
+
+        if (dom.boothCanvas) {
+          dom.boothCanvas.addEventListener("pointerdown", handlePointerDown);
+          dom.boothCanvas.addEventListener("pointermove", handlePointerMove);
+          dom.boothCanvas.addEventListener("pointerup", handlePointerUp);
+          dom.boothCanvas.addEventListener("pointercancel", handlePointerUp);
+        }
+
+        if (dom.closeModalBtn) {
+          dom.closeModalBtn.addEventListener("click", closePhotoModal);
+        }
+
+        if (dom.retakeBtn) {
+          dom.retakeBtn.addEventListener("click", closePhotoModal);
+        }
+
+        if (dom.downloadPngBtn) {
+          dom.downloadPngBtn.addEventListener("click", savePng);
+        }
+
+        if (dom.photoModal) {
+          dom.photoModal.addEventListener("click", function (ev) {
+            if (ev.target === dom.photoModal) {
+              closePhotoModal();
+            }
+          });
+        }
+
+        window.addEventListener("pagehide", function () {
+          if (state.stream) {
+            state.stream.getTracks().forEach(function (t) {
+              try {
+                t.stop();
+              } catch (_err) {
+                // Ignore
+              }
+            });
+          }
+        });
+      }
+
+      function init() {
+        try {
+          if (dom.headerLogoSlot) dom.headerLogoSlot.innerHTML = svgMarkup("wreath");
+          if (dom.drawerIconSlot) dom.drawerIconSlot.innerHTML = svgMarkup("checklist", "svg-icon");
+          if (dom.captureIconSlot) dom.captureIconSlot.innerHTML = svgMarkup("camera", "svg-icon");
+          if (dom.rerollIconSlot) dom.rerollIconSlot.innerHTML = svgMarkup("diceIcon", "svg-icon");
+
+          preloadSvgForCanvas();
+          state.progress = loadProgress();
+          state.diceHat = rollDiceHat(null);
+          state.headline = rollHeadline(null);
+
+          const initialMode = readQueryItem();
+          state.activeMode = initialMode;
+          if (CORE_MODES.includes(initialMode)) {
+            state.progress[initialMode] = true;
+            saveProgress();
+          }
+
+          syncModeUI();
+          renderPillsAndDrawer();
+          bindEvents();
+          triggerCompactWelcomePulse();
+
+          window.requestAnimationFrame(renderLoop);
+          startCamera(false);
+        } catch (_err) {
+          // Safe initialization guard
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
