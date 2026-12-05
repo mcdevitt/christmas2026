@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crisp SVG in HTML</title>
+  <style>
+    .character-stage {
+      width: min(100%, 420px);
+      margin: 2rem auto;
+    }
+    .character-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      shape-rendering: geometricPrecision;
+    }
+  </style>
+</head>
+<body>
+  <div class="character-stage">
+    <!-- Always include a clean viewBox matching your vector coordinate space -->
+    <svg viewBox="0 0 400 560" role="img" aria-label="Illustrated green holiday character in a Santa suit">
+      <defs>
+        <linearGradient id="suitRed" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e1251b" />
+          <stop offset="65%" stop-color="#b81414" />
+          <stop offset="100%" stop-color="#7c0a0a" />
+        </linearGradient>
+        <radialGradient id="furGreen" cx="45%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#9ad134" />
+          <stop offset="70%" stop-color="#6fa61c" />
+          <stop offset="100%" stop-color="#47730c" />
+        </radialGradient>
+      </defs>
+
+      <!-- Replace with your exported, optimized vector <path>, <g>, and gradient/filter definitions -->
+      <g id="artwork"></g>
+    </svg>
+  </div>
+</body>
+</html>
