@@ -2,270 +2,295 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Kozan Christmas Party — Human Verification Kit</title>
   <style>
-    /* Holiday palette and mobile-first layout tokens */
+    /* =========================================================================
+       1. Design Tokens & Mobile-First Festive Photo Booth Styles
+       ========================================================================= */
     :root {
-      --cream: #fcf6e8;
-      --cream-warm: #f2e4c6;
-      --pine: #103327;
-      --pine-deep: #071b14;
-      --holly: #1c7c4c;
-      --crimson: #b81d30;
-      --crimson-bright: #dc263c;
-      --gold: #dfa837;
-      --gold-bright: #fad16b;
-      --ink: #142820;
-      --ink-soft: #4d645b;
-      --border: rgba(20, 40, 32, 0.16);
-      --shadow: 0 12px 28px rgba(4, 15, 11, 0.36);
-      --font-display: Georgia, "Times New Roman", serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --bg-deep: #071911;
+      --bg-mid: #0f3324;
+      --bg-rich: #174d36;
+      --card-cream: #fcf5e3;
+      --card-border: #dfc38d;
+      --ink: #10241b;
+      --ink-muted: #466054;
+      --crimson: #c8221d;
+      --crimson-dark: #8c120e;
+      --gold: #e7b848;
+      --gold-light: #ffe28c;
+      --ice: #bae6fd;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --shadow-card: 0 16px 36px rgba(0, 0, 0, 0.45);
+      --shadow-cta: 0 5px 0 var(--crimson-dark), 0 10px 20px rgba(0, 0, 0, 0.3);
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
-      min-height: 100dvh;
-      font-family: var(--font-sans);
-      color: var(--ink);
-      background-color: var(--pine-deep);
-      background-image:
-        radial-gradient(circle at 15% 8%, rgba(250, 209, 107, 0.18), transparent 42%),
-        radial-gradient(circle at 86% 12%, rgba(220, 38, 60, 0.18), transparent 44%),
-        linear-gradient(180deg, #103327 0%, #061711 100%);
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-
-    .app-shell {
+      min-height: 100%;
       width: 100%;
-      max-width: 480px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(200, 34, 29, 0.24), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(231, 184, 72, 0.2), transparent 45%),
+        linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 560px;
       margin: 0 auto;
-      padding: 10px 12px 32px;
+      padding: 12px 12px 32px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .card {
-      background: linear-gradient(165deg, var(--cream), var(--cream-warm));
-      border: 2px solid var(--gold);
-      border-radius: 20px;
-      padding: 11px 12px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .header-top {
+    /* Header */
+    .header-card {
+      background: linear-gradient(135deg, var(--bg-rich) 0%, #0a251a 100%);
+      border: 1.5px solid rgba(255, 226, 140, 0.45);
+      border-radius: var(--radius-xl);
+      padding: 12px 14px;
+      color: var(--card-cream);
+      box-shadow: var(--shadow-card);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--crimson-bright), #7c111e);
-      border: 2px solid var(--gold-bright);
-      padding: 4px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-copy {
-      min-width: 0;
-    }
-
-    .eyebrow {
+    .kicker {
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      color: var(--crimson);
+      color: var(--gold-light);
+    }
+
+    .app-title {
+      margin: 2px 0 0;
+      font-size: 18px;
+      font-weight: 900;
       line-height: 1.15;
     }
 
-    .title {
-      margin: 2px 0 0;
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .app-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: rgba(252, 245, 227, 0.85);
+      line-height: 1.3;
     }
 
     .progress-pill {
-      min-height: 36px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 11.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
       flex-shrink: 0;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      border-radius: var(--radius-pill);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
     }
 
-    .progress-pill.complete {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      border-color: #9e6b0b;
-      color: #1c1102;
+    /* Booth Main Card */
+    .booth-panel {
+      background: var(--card-cream);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
     }
 
     .mode-bar {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
     }
 
-    .mode-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .mode-pill {
-      min-height: 42px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: rgba(255, 255, 255, 0.86);
+    .mode-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #c9ae78;
+      background: #fffdf7;
       color: var(--ink);
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      white-space: nowrap;
       cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-btn:active {
+      transform: scale(0.95);
+    }
+
+    .mode-btn.active {
+      background: var(--bg-rich);
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    .mode-btn.bonus-btn {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #fff5cf 0%, #fbe192 100%);
+    }
+
+    .mode-btn.bonus-btn.active {
+      background: linear-gradient(135deg, var(--crimson-dark) 0%, var(--crimson) 100%);
+      color: var(--gold-light);
+    }
+
+    .mode-btn.locked {
+      opacity: 0.72;
+    }
+
+    .mode-btn svg {
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
-      transition: transform 110ms ease, background-color 140ms ease, border-color 140ms ease;
     }
 
-    .mode-pill:active {
-      transform: scale(0.96);
-    }
-
-    .mode-pill.active {
-      background: var(--pine);
-      color: var(--cream);
-      border-color: var(--pine);
-    }
-
-    .mode-pill.bonus.active {
-      background: linear-gradient(135deg, var(--crimson-bright), #7c111e);
-      color: var(--gold-bright);
-      border-color: var(--gold-bright);
-    }
-
-    .mode-banner {
+    /* Mode Info */
+    .mode-header {
+      margin-top: 10px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 11px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid var(--border);
+      gap: 10px;
     }
 
-    .mode-banner-title {
-      font-size: 12.5px;
-      font-weight: 800;
+    .mode-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
       color: var(--ink);
     }
 
-    .mode-banner-desc {
-      margin: 2px 0 0;
-      font-size: 11.5px;
-      color: var(--ink-soft);
-      line-height: 1.3;
+    .mode-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.38;
     }
 
-    .hud-chip {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: var(--pine);
-      color: var(--gold-bright);
-      white-space: nowrap;
+    .state-badge {
       flex-shrink: 0;
+      background: #123425;
+      color: var(--gold-light);
+      border-radius: var(--radius-pill);
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
-    .stage-wrap {
+    /* Stage Canvas */
+    .canvas-stage {
       position: relative;
+      margin-top: 10px;
       width: 100%;
       aspect-ratio: 3 / 4;
-      max-height: 520px;
-      border-radius: 18px;
+      max-height: 63vh;
+      min-height: 310px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      background: var(--pine-deep);
+      background: #081a13;
       border: 3px solid var(--gold);
+      touch-action: none;
+      user-select: none;
     }
 
-    #cameraVideo {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    #boothCanvas {
-      position: relative;
-      z-index: 2;
+    #photoCanvas {
       width: 100%;
       height: 100%;
       display: block;
-      touch-action: none;
       cursor: pointer;
     }
 
-    .cam-row {
+    #hiddenVideo {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.001;
+      pointer-events: none;
+      top: -20px;
+      left: -20px;
+    }
+
+    /* Action Buttons */
+    .action-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .action-grid.two-up {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ui-btn {
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 2px solid #b8995d;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .ui-btn:active {
+      transform: scale(0.95);
+    }
+
+    .ui-btn.primary {
+      background: var(--bg-rich);
+      border-color: #0e3826;
+      color: #ffffff;
+    }
+
+    /* Camera Bar */
+    .cam-bar {
+      margin-top: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 7px 10px;
+      background: #f2e6ca;
+      border: 1.5px solid #dcc088;
       border-radius: 13px;
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink);
+      padding: 8px 10px;
     }
 
-    .cam-label {
+    .cam-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
       line-height: 1.3;
-      min-width: 0;
     }
 
     .cam-actions {
@@ -274,792 +299,578 @@
       flex-shrink: 0;
     }
 
-    .btn-mini {
-      min-height: 40px;
-      padding: 0 10px;
-      border-radius: 10px;
-      border: 1.5px solid var(--gold);
-      background: var(--cream);
-      color: var(--ink);
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-mini:active {
-      transform: scale(0.96);
-    }
-
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn-snap {
+    /* Export CTA */
+    .export-cta {
+      margin-top: 10px;
       width: 100%;
       min-height: 52px;
+      padding: 12px 16px;
+      border: none;
       border-radius: 15px;
-      border: 2px solid var(--gold-bright);
-      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      background: linear-gradient(180deg, #e22c25 0%, var(--crimson) 100%);
       color: #ffffff;
-      font-family: var(--font-display);
-      font-size: 16.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 8px 18px rgba(184, 29, 48, 0.3);
-    }
-
-    .btn-snap:active {
-      transform: scale(0.98);
-    }
-
-    .mode-actions {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .mode-actions.two-col {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .btn-sec {
-      min-height: 44px;
-      padding: 0 11px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .btn-sec:active {
-      transform: scale(0.97);
-    }
-
-    .btn-sec.accent {
-      border-color: var(--gold);
-      background: var(--cream);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(4, 14, 10, 0.8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      overflow-y: auto;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: linear-gradient(165deg, var(--cream), var(--cream-warm));
-      border: 2.5px solid var(--gold);
-      border-radius: 20px;
-      padding: 13px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 92dvh;
-      overflow-y: auto;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .modal-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 16.5px;
-      color: var(--ink);
-    }
-
-    .modal-close {
-      min-width: 42px;
-      min-height: 42px;
-      border-radius: 11px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--ink);
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      box-shadow: var(--shadow-cta);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease;
     }
 
-    .snapshot-frame {
-      width: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid var(--gold);
-      background: var(--pine-deep);
+    .export-cta:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--crimson-dark), 0 5px 10px rgba(0, 0, 0, 0.25);
     }
 
-    .snapshot-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .btn-save {
-      width: 100%;
-      min-height: 48px;
-      border-radius: 14px;
-      border: 2px solid var(--gold-bright);
-      background: linear-gradient(135deg, var(--holly), #155836);
-      color: #ffffff;
-      font-size: 14.5px;
+    .feedback-msg {
+      margin-top: 8px;
+      min-height: 18px;
+      font-size: 12.5px;
       font-weight: 800;
-      cursor: pointer;
-    }
-
-    .status-note {
-      padding: 7px 10px;
-      border-radius: 10px;
-      background: rgba(28, 124, 76, 0.14);
-      color: #124b2e;
-      font-size: 11.5px;
-      font-weight: 700;
+      color: var(--bg-rich);
       text-align: center;
     }
 
-    .svg-icon {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
+    .preview-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #d4b880;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preview-drawer.open {
+      display: flex;
+    }
+
+    .preview-drawer img {
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
       display: block;
     }
 
-    .hidden {
-      display: none !important;
+    .preview-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .download-link {
+      flex: 1;
+      min-height: 44px;
+      text-decoration: none;
+      background: var(--bg-rich);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      border-radius: 11px;
+      padding: 9px 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reset-wrap {
+      margin-top: 4px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: rgba(252, 245, 227, 0.72);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 6px 10px;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="card" aria-label="Kozan Christmas Party Header">
-      <div class="header-top">
-        <div class="brand">
-          <div id="logoSlot" class="brand-badge" aria-hidden="true"></div>
-          <div class="brand-copy">
-            <div class="eyebrow">Kozan Christmas Party</div>
-            <h1 class="title">Human Verification Kit</h1>
-          </div>
-        </div>
-        <div id="progressPill" class="progress-pill" title="Kit modes explored">
-          <span id="progressText">0 / 5 Scanned</span>
-        </div>
+  <div class="shell">
+    <header class="header-card">
+      <div>
+        <div class="kicker">Kozan Christmas Party · Dec 5, 2026</div>
+        <div class="app-title">Human Verification Kit</div>
+        <div class="app-sub">Visit all 5 core modes to unlock 100% Verified Bonus</div>
       </div>
-
-      <nav id="modeBar" class="mode-bar" aria-label="Party Booth Modes"></nav>
-
-      <div class="mode-banner">
-        <div>
-          <div id="modeTitle" class="mode-banner-title">Naughty / Nice Scanner</div>
-          <p id="modeDesc" class="mode-banner-desc">Press Scan Now to sweep a festive scanner beam and lock in a verdict.</p>
-        </div>
-        <span id="hudChip" class="hud-chip">READY</span>
-      </div>
+      <div id="progressBadge" class="progress-pill">0 / 5 Modes</div>
     </header>
 
-    <main class="card" aria-label="Holiday Photo Booth Stage">
-      <div class="stage-wrap">
-        <video id="cameraVideo" autoplay playsinline muted width="720" height="960"></video>
-        <canvas id="boothCanvas" width="720" height="960"></canvas>
+    <main class="booth-panel">
+      <div id="modeBar" class="mode-bar" role="tablist" aria-label="Verification Modes"></div>
+
+      <div class="mode-header">
+        <div>
+          <h1 id="modeTitle" class="mode-title">Naughty / Nice Scanner</h1>
+          <p id="modeDesc" class="mode-desc">Press Scan Now to run a festive sweep and lock in a NAUGHTY or NICE verdict.</p>
+        </div>
+        <div id="stateBadge" class="state-badge">READY</div>
       </div>
 
-      <div class="cam-row">
-        <span id="camStatus" class="cam-label">Holiday Room Simulation Active — Tap Enable Camera for live lens</span>
+      <div id="canvasStage" class="canvas-stage">
+        <canvas id="photoCanvas"></canvas>
+      </div>
+
+      <div id="actionGrid" class="action-grid"></div>
+
+      <div class="cam-bar">
+        <div id="camStatus" class="cam-status">Starting camera...</div>
         <div class="cam-actions">
-          <button id="flipCamBtn" type="button" class="btn-mini">Front/Back</button>
-          <button id="enableCamBtn" type="button" class="btn-mini">Enable Camera</button>
+          <button id="flipCamBtn" type="button" class="ui-btn">Front/Back</button>
+          <button id="restartCamBtn" type="button" class="ui-btn">Enable Cam</button>
         </div>
       </div>
 
-      <div class="controls">
-        <button id="snapBtn" type="button" class="btn-snap">
-          <span id="snapIconSlot" aria-hidden="true"></span>
-          <span>Snap Photo</span>
-        </button>
+      <button id="exportPhotoBtn" type="button" class="export-cta">
+        <span>Save Photo (kozan_christmas_2026.png)</span>
+      </button>
 
-        <div id="modeActions" class="mode-actions"></div>
+      <div id="feedbackMsg" class="feedback-msg" aria-live="polite"></div>
+
+      <div id="previewDrawer" class="preview-drawer">
+        <img id="previewImage" alt="Kozan Christmas Party 2026 photo snapshot" />
+        <div class="preview-row">
+          <a id="downloadPhotoLink" class="download-link" download="kozan_christmas_2026.png">Download kozan_christmas_2026.png</a>
+          <button id="closePreviewBtn" type="button" class="ui-btn">Hide</button>
+        </div>
       </div>
     </main>
-  </div>
 
-  <div id="photoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="modalHeading" class="modal-title">Keepsake Photo Ready</h2>
-        <button id="closeModalBtn" type="button" class="modal-close" aria-label="Close preview">✕</button>
-      </div>
-      <div class="snapshot-frame">
-        <img id="snapshotImg" alt="Captured Kozan Christmas Party photo booth frame" />
-      </div>
-      <div id="saveNote" class="status-note hidden"></div>
-      <button id="savePngBtn" type="button" class="btn-save">Download PNG (kozan_christmas_2026.png)</button>
-      <button id="keepShootingBtn" type="button" class="btn-sec">Back to Booth</button>
+    <div class="reset-wrap">
+      <button id="resetAllBtn" type="button" class="reset-btn">Reset Verification Progress</button>
     </div>
   </div>
 
-  <canvas id="exportCanvas" width="1080" height="1440" class="hidden"></canvas>
+  <video id="hiddenVideo" playsinline autoplay muted></video>
 
   <script>
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "kozan_hvk_2026_modes";
-      const EXPORT_FILENAME = "kozan_christmas_2026.png";
-      const DATE_LABEL = "Dec 5, 2026";
-      const KIT_MODES = ["naughty-nice", "snowball-tap", "naughty-elf", "snowglobe", "grinch"];
+      /* =======================================================================
+         1. Modes, LocalStorage Tracking & URL Parameter Parsing
+         ======================================================================= */
+      const STORAGE_KEY = "kozan_christmas_2026_verified_modes";
+      const CORE_MODES = ["naughty-nice", "snowball-tap", "naughty-elf", "snowglobe", "grinch"];
+      const ALL_MODES = CORE_MODES.concat(["ultimate"]);
 
       const VERDICTS = [
-        "NICE LIST CONFIRMED",
-        "NAUGHTY LIST — COAL INCOMING",
-        "CERTIFIED FESTIVE HUMAN",
-        "EGGNOG OVERDOSE",
-        "NICE LIST (BARELY)",
-        "COOKIE HEIST SUSPECT"
+        { text: "NICE VERDICT — CERTIFIED HOLIDAY HUMAN", kind: "nice" },
+        { text: "NAUGHTY VERDICT — STOCKING FULL OF COAL", kind: "naughty" },
+        { text: "NICE VERDICT — ELITE PEPPERMINT STANDING", kind: "nice" },
+        { text: "NAUGHTY VERDICT — UNPAID REINDEER OVERTIME", kind: "naughty" },
+        { text: "NICE VERDICT — APPROVED FOR EXTRA COOKIES", kind: "nice" },
+        { text: "NAUGHTY VERDICT — SUSPICIOUS SNOWBALL AIM", kind: "naughty" }
       ];
 
-      const MODE_META = {
+      const MODE_INFO = {
         "naughty-nice": {
-          label: "Naughty / Nice",
+          pill: "Naughty / Nice",
           title: "Naughty / Nice Scanner",
-          desc: "Press Scan Now to sweep a festive scanner beam and lock in a verdict.",
-          icon: "scanner"
+          desc: "Press Scan Now to run a festive sweep and lock in a NAUGHTY or NICE verdict.",
+          svg: '<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 12H21" stroke="#c8221d" stroke-width="2.2"/></svg>'
         },
         "snowball-tap": {
-          label: "Snowball Throw",
+          pill: "Snowball Tap",
           title: "Snowball Throwing Simulator",
-          desc: "Tap anywhere on the preview (or Throw Volley) to hurl snowballs with splats.",
-          icon: "snowball"
+          desc: "Tap the camera feed to throw snowballs with curved arcs, trails, and snow splats—or toss a volley.",
+          svg: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7" fill="#e0f2fe" stroke="currentColor" stroke-width="2"/><path d="M16 5L19 8" stroke="#c8221d" stroke-width="2" stroke-linecap="round"/></svg>'
         },
         "naughty-elf": {
-          label: "Naughty Elf",
+          pill: "Naughty Elf",
           title: "Naughty Elf Game",
-          desc: "Tap the mischievous elf popping up around the screen before it hops away!",
-          icon: "elf"
+          desc: "Tap the mischievous red-suited elf popping up around the screen to catch it before it darts away!",
+          svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3L17 11H7L12 3Z" fill="#c8221d" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15" r="4.5" fill="#fbd3b6" stroke="currentColor" stroke-width="1.8"/></svg>'
         },
         "snowglobe": {
-          label: "Snow Globe",
+          pill: "Snow Globe",
           title: "Snow Globe Simulator",
-          desc: "Tap Shake Globe or shake your phone for swirling snow inside a glass globe.",
-          icon: "globe"
+          desc: "Your camera feed lives inside a snow globe with evergreens, snowy base, and swirling snow when shaken.",
+          svg: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="10.5" r="7" fill="#e0f2fe" stroke="currentColor" stroke-width="1.8"/><rect x="7.5" y="17.5" width="9" height="3" rx="1.5" fill="#78350f"/></svg>'
         },
         "grinch": {
-          label: "Grinch",
+          pill: "Grinch",
           title: "Grinch Cheer Hijack",
           desc: "Starts cheerful with a holiday spirit meter, then springs a Grinch jumpscare!",
-          icon: "grinch"
+          svg: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="6.5" fill="#84cc16" stroke="currentColor" stroke-width="1.8"/><path d="M6 9L18 9L14 3L9 5Z" fill="#c8221d" stroke="currentColor" stroke-width="1.6"/></svg>'
         },
         "ultimate": {
-          label: "Ultimate Human",
+          pill: "100% Verified",
           title: "100% Verified Human Bonus",
-          desc: "All 5 kit modes unlocked! Golden snowfall, festive lights & 100% seal.",
-          icon: "crown",
-          bonus: true
+          desc: "All 5 core verification modes completed! Kozan Christmas Party 100% Verified badge unlocked.",
+          svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 17L6.5 8L12 12L17.5 8L20 17H4Z" fill="#ffe28c" stroke="currentColor" stroke-width="1.8"/></svg>'
         }
       };
 
-      const SVG_ICONS = {
-        wreath:
-          '<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<circle cx="20" cy="21" r="11.5" stroke="#4ade80" stroke-width="4.5" stroke-dasharray="6 3"/>' +
-          '<circle cx="12" cy="14" r="2.4" fill="#f87171"/>' +
-          '<circle cx="28" cy="14" r="2.4" fill="#f87171"/>' +
-          '<polygon points="15,7 20,10.5 25,7 23.5,12 20,10.5 16.5,12" fill="#fde047"/>' +
-          "</svg>",
-        camera:
-          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<rect x="3" y="7" width="18" height="12" rx="3" fill="#ffffff"/>' +
-          '<path d="M8.5 7L10 4.5H14L15.5 7" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>' +
-          '<circle cx="12" cy="13" r="3.2" fill="#b81d30"/>' +
-          "</svg>",
-        scanner:
-          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="2"/>' +
-          '<path d="M3 12H21" stroke="#dc263c" stroke-width="2.4" stroke-linecap="round"/>' +
-          "</svg>",
-        snowball:
-          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<circle cx="12" cy="12" r="7.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
-          '<circle cx="9.5" cy="9.5" r="1.4" fill="#ffffff"/>' +
-          "</svg>",
-        elf:
-          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<path d="M5 12L12 4L20 9L16 14H5Z" fill="#1c7c4c" stroke="#14532d" stroke-width="1.6" stroke-linejoin="round"/>' +
-          '<circle cx="19.5" cy="9" r="2.2" fill="#fad16b"/>' +
-          '<circle cx="12" cy="16.5" r="4.5" fill="#fbd3b6" stroke="#7c3f24" stroke-width="1.5"/>' +
-          "</svg>",
-        globe:
-          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<circle cx="12" cy="10.5" r="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>' +
-          '<rect x="7.5" y="17.5" width="9" height="3" rx="1.5" fill="#92400e"/>' +
-          "</svg>",
-        grinch:
-          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<circle cx="12" cy="13" r="7" fill="#65c93b" stroke="#1f4d14" stroke-width="1.8"/>' +
-          '<path d="M7.5 10.5L10.5 12M16.5 10.5L13.5 12" stroke="#1f4d14" stroke-width="1.6" stroke-linecap="round"/>' +
-          '<path d="M8.5 15.5C10.5 17.5 13.5 17.5 15.5 15.5" stroke="#142720" stroke-width="1.8" stroke-linecap="round"/>' +
-          "</svg>",
-        crown:
-          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<polygon points="4,17 6,7 12,12 18,7 20,17" fill="#fad16b" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round"/>' +
-          "</svg>"
-      };
+      function loadVerifiedList() {
+        try {
+          if (!window.localStorage) return [];
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(function (slug) {
+            return CORE_MODES.indexOf(slug) !== -1;
+          });
+        } catch (_err) {
+          return [];
+        }
+      }
 
-      const dom = {
-        logoSlot: document.getElementById("logoSlot"),
-        progressPill: document.getElementById("progressPill"),
-        progressText: document.getElementById("progressText"),
-        modeBar: document.getElementById("modeBar"),
-        modeTitle: document.getElementById("modeTitle"),
-        modeDesc: document.getElementById("modeDesc"),
-        hudChip: document.getElementById("hudChip"),
-        cameraVideo: document.getElementById("cameraVideo"),
-        boothCanvas: document.getElementById("boothCanvas"),
-        camStatus: document.getElementById("camStatus"),
-        flipCamBtn: document.getElementById("flipCamBtn"),
-        enableCamBtn: document.getElementById("enableCamBtn"),
-        snapBtn: document.getElementById("snapBtn"),
-        snapIconSlot: document.getElementById("snapIconSlot"),
-        modeActions: document.getElementById("modeActions"),
-        photoModal: document.getElementById("photoModal"),
-        closeModalBtn: document.getElementById("closeModalBtn"),
-        snapshotImg: document.getElementById("snapshotImg"),
-        saveNote: document.getElementById("saveNote"),
-        savePngBtn: document.getElementById("savePngBtn"),
-        keepShootingBtn: document.getElementById("keepShootingBtn"),
-        exportCanvas: document.getElementById("exportCanvas")
-      };
+      function saveVerifiedList(list) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          }
+        } catch (_err) {
+          // Ignore storage restrictions
+        }
+      }
 
+      function readRequestedMode() {
+        try {
+          const params = new URLSearchParams(window.location.search || "");
+          const itemParam = (params.get("item") || "").trim().toLowerCase();
+          if (ALL_MODES.indexOf(itemParam) !== -1) {
+            return itemParam;
+          }
+          const hashParam = (window.location.hash || "").replace(/^#/, "").trim().toLowerCase();
+          if (ALL_MODES.indexOf(hashParam) !== -1) {
+            return hashParam;
+          }
+        } catch (_err) {
+          // Fallback to scanner
+        }
+        return "naughty-nice";
+      }
+
+      /* =======================================================================
+         2. Application State & Web Audio Synthesizer
+         ======================================================================= */
       const state = {
-        mode: "naughty-nice",
+        mode: readRequestedMode(),
+        verified: loadVerifiedList(),
         facingMode: "user",
         stream: null,
-        visited: {
-          "naughty-nice": false,
-          "snowball-tap": false,
-          "naughty-elf": false,
-          "snowglobe": false,
-          "grinch": false
-        },
         scanner: {
           scanning: false,
-          scanStartMs: 0,
-          scanDurationMs: 1050,
-          beamYRatio: 0.24,
-          verdict: ""
+          startMs: 0,
+          durationMs: 900,
+          verdict: null
         },
-        snowballs: {
-          hits: 0,
-          projectiles: [],
-          splats: []
+        snowball: {
+          balls: [],
+          splats: [],
+          throws: 0,
+          hits: 0
         },
         elf: {
           score: 0,
-          combo: 0,
           round: 1,
-          secondsLeft: 20,
-          xRatio: 0.5,
-          yRatio: 0.45,
-          visible: true,
-          hopAtMs: 0,
-          spawnedAtMs: 0,
-          caughtAnimUntilMs: 0,
-          caughtXRatio: 0.5,
-          caughtYRatio: 0.45,
-          lastSecTickMs: 0,
-          popMsg: "",
-          popUntilMs: 0
+          xNorm: 0.5,
+          yNorm: 0.5,
+          spawnMs: 0,
+          lifeMs: 1850,
+          hitSquashUntilMs: 0,
+          rings: []
         },
         globe: {
-          storm: 0.18,
+          storm: 0.22,
           shakeUntilMs: 0,
           lastMotionMs: 0,
           flakes: []
         },
         grinch: {
-          scared: false,
+          jumpscare: false,
           cheerStartMs: 0,
-          scareDelayMs: 2800,
           scareStartMs: 0,
-          soundOn: true,
-          audioCtx: null
+          cheerCount: 0,
+          carolerBounceUntilMs: 0,
+          soundOn: true
         },
-        exportUrl: null,
-        exportBlob: null
+        audioCtx: null,
+        msgTimer: null
       };
 
-      function getIconHtml(name) {
-        return SVG_ICONS[name] || SVG_ICONS.crown;
+      for (let i = 0; i < 82; i++) {
+        state.globe.flakes.push({
+          u: ((i * 37) % 100) / 100,
+          v: ((i * 61) % 100) / 100,
+          r: 1.8 + (i % 4) * 1.2,
+          speed: 0.08 + (i % 5) * 0.025,
+          phase: i * 0.68
+        });
       }
 
-      function easeOutBack(t) {
-        const c = Math.max(0, Math.min(1, t));
-        const c1 = 1.70158;
-        const c3 = c1 + 1;
-        return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
-      }
-
-      function easeOutCubic(t) {
-        const c = Math.max(0, Math.min(1, t));
-        return 1 - Math.pow(1 - c, 3);
-      }
-
-      function playSound(kind) {
+      function playSynthSound(type) {
         if (!state.grinch.soundOn) return;
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
-          if (!state.grinch.audioCtx) {
-            state.grinch.audioCtx = new AudioCtx();
+          if (!state.audioCtx) {
+            state.audioCtx = new AudioCtx();
           }
-          const actx = state.grinch.audioCtx;
-          if (actx.state === "suspended" && typeof actx.resume === "function") {
-            actx.resume().catch(function () {});
+          if (state.audioCtx.state === "suspended") {
+            state.audioCtx.resume().catch(function () {});
           }
-          const now = actx.currentTime;
-          const osc = actx.createOscillator();
-          const gain = actx.createGain();
 
-          if (kind === "scare") {
-            osc.type = "sawtooth";
-            osc.frequency.setValueAtTime(155, now);
-            osc.frequency.exponentialRampToValueAtTime(520, now + 0.18);
-            osc.frequency.exponentialRampToValueAtTime(92, now + 0.55);
-            gain.gain.setValueAtTime(0.16, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
-            osc.connect(gain);
-            gain.connect(actx.destination);
-            osc.start(now);
-            osc.stop(now + 0.6);
-          } else if (kind === "catch") {
+          const now = state.audioCtx.currentTime;
+          const osc = state.audioCtx.createOscillator();
+          const gain = state.audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(state.audioCtx.destination);
+
+          if (type === "scan") {
             osc.type = "triangle";
-            osc.frequency.setValueAtTime(540, now);
-            osc.frequency.exponentialRampToValueAtTime(980, now + 0.14);
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(1040, now + 0.18);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+            osc.start(now);
+            osc.stop(now + 0.21);
+          } else if (type === "throw") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(380, now);
+            osc.frequency.exponentialRampToValueAtTime(150, now + 0.12);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+            osc.start(now);
+            osc.stop(now + 0.14);
+          } else if (type === "catch") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(600, now);
+            osc.frequency.setValueAtTime(900, now + 0.07);
             gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.start(now);
+            osc.stop(now + 0.19);
+          } else if (type === "shake") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(760, now);
+            osc.frequency.setValueAtTime(1120, now + 0.06);
+            gain.gain.setValueAtTime(0.07, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-            osc.connect(gain);
-            gain.connect(actx.destination);
             osc.start(now);
             osc.stop(now + 0.17);
-          } else if (kind === "splat") {
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(240, now);
-            osc.frequency.exponentialRampToValueAtTime(85, now + 0.1);
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-            osc.connect(gain);
-            gain.connect(actx.destination);
+          } else if (type === "scare") {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(165, now);
+            osc.frequency.linearRampToValueAtTime(680, now + 0.1);
+            osc.frequency.exponentialRampToValueAtTime(82, now + 0.58);
+            gain.gain.setValueAtTime(0.19, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
             osc.start(now);
-            osc.stop(now + 0.13);
-          } else if (kind === "scan") {
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(660, now);
-            osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
-            gain.gain.setValueAtTime(0.07, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-            osc.connect(gain);
-            gain.connect(actx.destination);
-            osc.start(now);
-            osc.stop(now + 0.15);
+            osc.stop(now + 0.64);
           }
         } catch (_err) {
-          // Safe ignore when audio is restricted
+          // Audio blocked or unsupported
         }
       }
 
-      function loadVisited() {
-        const fallback = {
-          "naughty-nice": false,
-          "snowball-tap": false,
-          "naughty-elf": false,
-          "snowglobe": false,
-          "grinch": false
-        };
-        try {
-          if (typeof window.localStorage === "undefined") return fallback;
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== "object") return fallback;
-          KIT_MODES.forEach(function (k) {
-            fallback[k] = Boolean(parsed[k]);
-          });
-        } catch (_err) {
-          // Ignore storage restrictions
+      /* =======================================================================
+         3. Inline SVG Vector Data-URL Sprites (Elf & Snow Globe Accents)
+         ======================================================================= */
+      function svgToImage(svgString) {
+        const img = new Image();
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString);
+        return img;
+      }
+
+      const ELF_SVG_SPRITE = svgToImage(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">' +
+          '<rect x="34" y="66" width="52" height="54" rx="14" fill="#c8221d" stroke="#132219" stroke-width="4"/>' +
+          '<polygon points="38,66 49,81 60,69 71,81 82,66" fill="#ffffff" stroke="#132219" stroke-width="3.5" stroke-linejoin="round"/>' +
+          '<circle cx="60" cy="48" r="21" fill="#fbd3b6" stroke="#132219" stroke-width="4"/>' +
+          '<polygon points="39,47 25,42 40,54" fill="#fbd3b6" stroke="#132219" stroke-width="3.5" stroke-linejoin="round"/>' +
+          '<polygon points="81,47 95,42 80,54" fill="#fbd3b6" stroke="#132219" stroke-width="3.5" stroke-linejoin="round"/>' +
+          '<circle cx="52.5" cy="47" r="3" fill="#132219"/>' +
+          '<circle cx="67.5" cy="47" r="3" fill="#132219"/>' +
+          '<path d="M52 55 Q60 62 68 55" fill="none" stroke="#132219" stroke-width="3" stroke-linecap="round"/>' +
+          '<polygon points="38,34 60,-4 82,34" fill="#c8221d" stroke="#132219" stroke-width="4" stroke-linejoin="round"/>' +
+          '<rect x="35" y="29" width="50" height="9" rx="4.5" fill="#ffffff" stroke="#132219" stroke-width="3.5"/>' +
+          '<circle cx="60" cy="-6" r="6" fill="#ffe28c" stroke="#132219" stroke-width="3.5"/>' +
+        '</svg>'
+      );
+
+      const GLOBE_SCENE_SVG_SPRITE = svgToImage(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">' +
+          '<path d="M0 124 Q60 112 120 120 T240 116 L240 160 L0 160 Z" fill="#ffffff" opacity="0.88"/>' +
+          '<polygon points="56,56 34,98 78,98" fill="#14532d"/>' +
+          '<polygon points="56,74 28,116 84,116" fill="#166534"/>' +
+          '<polygon points="186,62 166,100 206,100" fill="#14532d"/>' +
+          '<polygon points="186,78 160,116 212,116" fill="#166534"/>' +
+          '<rect x="92" y="88" width="56" height="36" rx="4" fill="#c8221d" stroke="#132219" stroke-width="2.5"/>' +
+          '<polygon points="85,90 120,65 155,90" fill="#ffffff" stroke="#132219" stroke-width="2.5" stroke-linejoin="round"/>' +
+          '<rect x="101" y="96" width="12" height="12" fill="#ffe28c" stroke="#132219" stroke-width="2"/>' +
+          '<rect x="127" y="96" width="12" height="12" fill="#ffe28c" stroke="#132219" stroke-width="2"/>' +
+        '</svg>'
+      );
+
+      /* =======================================================================
+         4. DOM Elements & UI Controls
+         ======================================================================= */
+      const ui = {
+        progressBadge: document.getElementById("progressBadge"),
+        modeBar: document.getElementById("modeBar"),
+        modeTitle: document.getElementById("modeTitle"),
+        modeDesc: document.getElementById("modeDesc"),
+        stateBadge: document.getElementById("stateBadge"),
+        canvasStage: document.getElementById("canvasStage"),
+        photoCanvas: document.getElementById("photoCanvas"),
+        hiddenVideo: document.getElementById("hiddenVideo"),
+        actionGrid: document.getElementById("actionGrid"),
+        camStatus: document.getElementById("camStatus"),
+        flipCamBtn: document.getElementById("flipCamBtn"),
+        restartCamBtn: document.getElementById("restartCamBtn"),
+        exportPhotoBtn: document.getElementById("exportPhotoBtn"),
+        feedbackMsg: document.getElementById("feedbackMsg"),
+        previewDrawer: document.getElementById("previewDrawer"),
+        previewImage: document.getElementById("previewImage"),
+        downloadPhotoLink: document.getElementById("downloadPhotoLink"),
+        closePreviewBtn: document.getElementById("closePreviewBtn"),
+        resetAllBtn: document.getElementById("resetAllBtn")
+      };
+
+      const ctx = ui.photoCanvas ? ui.photoCanvas.getContext("2d") : null;
+
+      function showMessage(text) {
+        if (!ui.feedbackMsg) return;
+        ui.feedbackMsg.textContent = text || "";
+        if (state.msgTimer) {
+          window.clearTimeout(state.msgTimer);
         }
-        return fallback;
-      }
-
-      function saveVisited() {
-        try {
-          if (typeof window.localStorage === "undefined") return;
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.visited));
-        } catch (_err) {
-          // Ignore storage restrictions
-        }
-      }
-
-      function countVisited() {
-        let n = 0;
-        KIT_MODES.forEach(function (k) {
-          if (state.visited[k]) n += 1;
-        });
-        return n;
-      }
-
-      function isUltimateUnlocked() {
-        return countVisited() >= KIT_MODES.length;
-      }
-
-      function parseInitialMode() {
-        try {
-          const params = new URLSearchParams(window.location.search || "");
-          const item = (params.get("item") || "").trim().toLowerCase();
-          if (KIT_MODES.indexOf(item) !== -1) return item;
-          if (item === "ultimate" && isUltimateUnlocked()) return "ultimate";
-        } catch (_err) {
-          // Default to naughty-nice
-        }
-        return "naughty-nice";
-      }
-
-      function initGlobeParticles() {
-        const list = [];
-        for (let i = 0; i < 72; i++) {
-          list.push({
-            u: (i * 0.137) % 1,
-            v: (i * 0.293) % 1,
-            r: 2.2 + (i % 4) * 1.15,
-            speed: 0.14 + (i % 5) * 0.04,
-            swayPhase: i * 0.85
-          });
-        }
-        state.globe.flakes = list;
-      }
-
-      function startScan(nowMs) {
-        playSound("scan");
-        state.scanner.scanning = true;
-        state.scanner.scanStartMs = typeof nowMs === "number" ? nowMs : performance.now();
-        renderModeActions();
-        updateHudChip();
-      }
-
-      function throwSnowballTo(targetX, targetY, nowMs) {
-        const t = typeof nowMs === "number" ? nowMs : performance.now();
-        const sideLeft = state.snowballs.projectiles.length % 2 === 0;
-        state.snowballs.projectiles.push({
-          startX: sideLeft ? 0.16 : 0.84,
-          startY: 0.94,
-          targetX: Math.max(0.12, Math.min(0.88, targetX)),
-          targetY: Math.max(0.16, Math.min(0.82, targetY)),
-          startMs: t,
-          durationMs: 300
-        });
-      }
-
-      function throwVolley() {
-        const now = performance.now();
-        const targets = [
-          [0.26, 0.34],
-          [0.5, 0.28],
-          [0.74, 0.36],
-          [0.36, 0.56],
-          [0.64, 0.54]
-        ];
-        targets.forEach(function (pt, idx) {
-          window.setTimeout(function () {
-            if (state.mode === "snowball-tap") {
-              throwSnowballTo(pt[0], pt[1], performance.now());
-            }
-          }, idx * 85);
-        });
-        if (now > 0) updateHudChip();
-      }
-
-      function clearSnowballs() {
-        state.snowballs.projectiles = [];
-        state.snowballs.splats = [];
-        state.snowballs.hits = 0;
-        updateHudChip();
-      }
-
-      function hopElf(nowMs) {
-        const t = typeof nowMs === "number" ? nowMs : performance.now();
-        state.elf.xRatio = 0.2 + Math.random() * 0.6;
-        state.elf.yRatio = 0.26 + Math.random() * 0.44;
-        state.elf.visible = true;
-        state.elf.spawnedAtMs = t;
-        state.elf.hopAtMs = t + 1150;
-      }
-
-      function startElfRound(nowMs) {
-        const t = typeof nowMs === "number" ? nowMs : performance.now();
-        state.elf.score = 0;
-        state.elf.combo = 0;
-        state.elf.round += 1;
-        state.elf.secondsLeft = 20;
-        state.elf.lastSecTickMs = t;
-        state.elf.caughtAnimUntilMs = 0;
-        state.elf.popMsg = "";
-        state.elf.popUntilMs = 0;
-        hopElf(t);
-        updateHudChip();
-      }
-
-      function shakeGlobe(boost) {
-        const now = performance.now();
-        state.globe.storm = Math.min(1, Math.max(state.globe.storm + (boost || 0.5), 0.65));
-        state.globe.shakeUntilMs = now + 900;
-        updateHudChip();
-      }
-
-      function calmGlobe() {
-        state.globe.storm = 0.14;
-        state.globe.shakeUntilMs = 0;
-        updateHudChip();
-      }
-
-      function resetGrinchCheer(nowMs) {
-        const t = typeof nowMs === "number" ? nowMs : performance.now();
-        state.grinch.scared = false;
-        state.grinch.cheerStartMs = t;
-        renderModeActions();
-        updateHudChip();
-      }
-
-      function triggerGrinchScare(nowMs) {
-        const t = typeof nowMs === "number" ? nowMs : performance.now();
-        state.grinch.scared = true;
-        state.grinch.scareStartMs = t;
-        playSound("scare");
-        renderModeActions();
-        updateHudChip();
-      }
-
-      function setMode(nextMode) {
-        if (!MODE_META[nextMode]) return;
-        if (nextMode === "ultimate" && !isUltimateUnlocked()) return;
-
-        state.mode = nextMode;
-        if (KIT_MODES.indexOf(nextMode) !== -1) {
-          state.visited[nextMode] = true;
-          saveVisited();
-        }
-
-        const now = performance.now();
-        if (nextMode === "naughty-elf") {
-          state.elf.lastSecTickMs = now;
-          if (!state.elf.visible) hopElf(now);
-        } else if (nextMode === "snowglobe") {
-          shakeGlobe(0.45);
-        } else if (nextMode === "grinch") {
-          resetGrinchCheer(now);
-        }
-
-        renderChrome();
-      }
-
-      function updateHudChip() {
-        if (!dom.hudChip) return;
-        const m = state.mode;
-        if (m === "naughty-nice") {
-          if (state.scanner.scanning) dom.hudChip.textContent = "SCANNING...";
-          else if (state.scanner.verdict) dom.hudChip.textContent = "LOCKED";
-          else dom.hudChip.textContent = "READY";
-        } else if (m === "snowball-tap") {
-          dom.hudChip.textContent = "HITS: " + state.snowballs.hits;
-        } else if (m === "naughty-elf") {
-          dom.hudChip.textContent = "SCORE " + state.elf.score + " · " + state.elf.secondsLeft + "s";
-        } else if (m === "snowglobe") {
-          dom.hudChip.textContent = "STORM " + Math.round(state.globe.storm * 100) + "%";
-        } else if (m === "grinch") {
-          dom.hudChip.textContent = state.grinch.scared ? "JUMPSCARE!" : "CHEER MODE";
-        } else if (m === "ultimate") {
-          dom.hudChip.textContent = "100% VERIFIED";
+        if (text) {
+          state.msgTimer = window.setTimeout(function () {
+            if (ui.feedbackMsg) ui.feedbackMsg.textContent = "";
+          }, 3200);
         }
       }
 
-      function renderModeActions() {
-        if (!dom.modeActions) return;
-        dom.modeActions.innerHTML = "";
-        dom.modeActions.classList.remove("two-col");
+      function markVerified(modeSlug) {
+        if (CORE_MODES.indexOf(modeSlug) !== -1 && state.verified.indexOf(modeSlug) === -1) {
+          state.verified.push(modeSlug);
+          saveVerifiedList(state.verified);
+        }
+      }
 
-        const addBtn = function (label, onClick, isAccent) {
+      function bonusUnlocked() {
+        return state.verified.length >= CORE_MODES.length;
+      }
+
+      function refreshProgressBadge() {
+        if (ui.progressBadge) {
+          ui.progressBadge.textContent = state.verified.length + " / " + CORE_MODES.length + " Modes";
+        }
+      }
+
+      function refreshStateBadge() {
+        if (!ui.stateBadge) return;
+        if (state.mode === "naughty-nice") {
+          ui.stateBadge.textContent = state.scanner.scanning
+            ? "SCANNING"
+            : (state.scanner.verdict ? "LOCKED" : "READY");
+        } else if (state.mode === "snowball-tap") {
+          ui.stateBadge.textContent = "HITS " + state.snowball.hits + " · THROWS " + state.snowball.throws;
+        } else if (state.mode === "naughty-elf") {
+          ui.stateBadge.textContent = "SCORE " + state.elf.score + " · RND " + state.elf.round;
+        } else if (state.mode === "snowglobe") {
+          ui.stateBadge.textContent = "SNOW " + Math.round(state.globe.storm * 100) + "%";
+        } else if (state.mode === "grinch") {
+          const spirit = Math.min(100, 25 + state.grinch.cheerCount * 25);
+          ui.stateBadge.textContent = state.grinch.jumpscare ? "GRINCH JUMPSCARE" : "SPIRIT " + spirit + "%";
+        } else {
+          ui.stateBadge.textContent = "100% VERIFIED";
+        }
+      }
+
+      function renderActionGrid() {
+        if (!ui.actionGrid) return;
+        ui.actionGrid.innerHTML = "";
+        ui.actionGrid.classList.remove("two-up");
+
+        function addActionBtn(label, handler, primary) {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "btn-sec" + (isAccent ? " accent" : "");
+          btn.className = "ui-btn" + (primary ? " primary" : "");
           btn.textContent = label;
-          btn.addEventListener("click", onClick);
-          dom.modeActions.appendChild(btn);
+          btn.addEventListener("click", handler);
+          ui.actionGrid.appendChild(btn);
           return btn;
-        };
+        }
 
         if (state.mode === "naughty-nice") {
-          addBtn(
-            state.scanner.scanning ? "Scanning..." : (state.scanner.verdict ? "Scan Again" : "Scan Now"),
+          addActionBtn(
+            state.scanner.scanning
+              ? "Scanning..."
+              : (state.scanner.verdict ? "Scan Again" : "Scan Now"),
             function () {
-              if (!state.scanner.scanning) startScan(performance.now());
+              if (!state.scanner.scanning) {
+                startScanSweep(performance.now());
+              }
             },
             true
           );
         } else if (state.mode === "snowball-tap") {
-          dom.modeActions.classList.add("two-col");
-          addBtn("Throw Volley", throwVolley, true);
-          addBtn("Clear Snow", clearSnowballs, false);
+          ui.actionGrid.classList.add("two-up");
+          addActionBtn("Throw Volley", throwVolley, true);
+          addActionBtn("Reset Counter", function () {
+            state.snowball.balls = [];
+            state.snowball.splats = [];
+            state.snowball.throws = 0;
+            state.snowball.hits = 0;
+            refreshStateBadge();
+            showMessage("Snowball counter reset.");
+          }, false);
         } else if (state.mode === "naughty-elf") {
-          addBtn("New Round", function () {
-            startElfRound(performance.now());
+          ui.actionGrid.classList.add("two-up");
+          addActionBtn("Reset / New Round", function () {
+            state.elf.score = 0;
+            state.elf.round = 1;
+            relocateElf(performance.now());
+            refreshStateBadge();
+            showMessage("Started a fresh Naughty Elf round!");
           }, true);
+          addActionBtn("Pop New Spot", function () {
+            relocateElf(performance.now());
+          }, false);
         } else if (state.mode === "snowglobe") {
-          dom.modeActions.classList.add("two-col");
-          addBtn("Shake Globe", function () {
-            shakeGlobe(0.75);
+          ui.actionGrid.classList.add("two-up");
+          addActionBtn("Shake Globe", function () {
+            triggerGlobeShake(0.88);
           }, true);
-          addBtn("Calm Globe", calmGlobe, false);
+          addActionBtn("Settle Snow", function () {
+            state.globe.storm = 0.14;
+            refreshStateBadge();
+          }, false);
         } else if (state.mode === "grinch") {
-          dom.modeActions.classList.add("two-col");
-          addBtn(
-            state.grinch.scared ? "Replay Scare" : "Trigger Jumpscare",
+          ui.actionGrid.classList.add("two-up");
+          addActionBtn(
+            state.grinch.jumpscare ? "JUMPSCARE!" : "JUMPSCARE!",
             function () {
               triggerGrinchScare(performance.now());
             },
             true
           );
-          addBtn(
-            state.grinch.scared
-              ? "Reset Cheer"
-              : (state.grinch.soundOn ? "Sound: On" : "Sound: Muted"),
+          addActionBtn(
+            state.grinch.jumpscare
+              ? "Reset Cheer Meter"
+              : "Spread Cheer (" + Math.min(100, 25 + state.grinch.cheerCount * 25) + "%)",
             function () {
-              if (state.grinch.scared) {
-                resetGrinchCheer(performance.now());
+              if (state.grinch.jumpscare) {
+                resetCheerPhase(performance.now());
+                showMessage("Holiday spirit meter reset to cheerful mode!");
               } else {
-                state.grinch.soundOn = !state.grinch.soundOn;
-                renderModeActions();
+                interactWithCarolers(performance.now());
               }
             },
             false
@@ -1067,196 +878,238 @@
         }
       }
 
-      function renderChrome() {
-        const count = countVisited();
-        const unlocked = isUltimateUnlocked();
+      function renderModeBar() {
+        if (!ui.modeBar) return;
+        ui.modeBar.innerHTML = "";
+        const unlocked = bonusUnlocked();
 
-        if (dom.progressText) {
-          dom.progressText.textContent = count + " / 5 Scanned" + (unlocked ? " • 100%" : "");
-        }
-        if (dom.progressPill) {
-          if (unlocked) dom.progressPill.classList.add("complete");
-          else dom.progressPill.classList.remove("complete");
-        }
+        ALL_MODES.forEach(function (slug) {
+          const info = MODE_INFO[slug];
+          if (!info) return;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isActive = state.mode === slug;
+          const isBonus = slug === "ultimate";
+          const isDone = CORE_MODES.indexOf(slug) !== -1 && state.verified.indexOf(slug) !== -1;
 
-        const meta = MODE_META[state.mode] || MODE_META["naughty-nice"];
-        if (dom.modeTitle) dom.modeTitle.textContent = meta.title;
-        if (dom.modeDesc) dom.modeDesc.textContent = meta.desc;
+          btn.className =
+            "mode-btn" +
+            (isActive ? " active" : "") +
+            (isBonus ? " bonus-btn" : "") +
+            (isBonus && !unlocked ? " locked" : "");
 
-        if (dom.modeBar) {
-          dom.modeBar.innerHTML = "";
-          const order = KIT_MODES.concat(unlocked ? ["ultimate"] : []);
-          order.forEach(function (key) {
-            const item = MODE_META[key];
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className =
-              "mode-pill" +
-              (item.bonus ? " bonus" : "") +
-              (state.mode === key ? " active" : "");
+          const suffix = isDone
+            ? " ✓"
+            : (isBonus && !unlocked ? " (" + state.verified.length + "/5)" : "");
 
-            const spanIcon = document.createElement("span");
-            spanIcon.className = "svg-icon";
-            spanIcon.innerHTML = getIconHtml(item.icon);
-
-            const spanText = document.createElement("span");
-            const doneMark = KIT_MODES.indexOf(key) !== -1 && state.visited[key] ? " ✓" : "";
-            spanText.textContent = item.label + doneMark;
-
-            btn.appendChild(spanIcon);
-            btn.appendChild(spanText);
-            btn.addEventListener("click", function () {
-              setMode(key);
-            });
-            dom.modeBar.appendChild(btn);
+          btn.innerHTML = info.svg + "<span>" + info.pill + suffix + "</span>";
+          btn.addEventListener("click", function () {
+            selectMode(slug);
           });
-        }
-
-        renderModeActions();
-        updateHudChip();
+          ui.modeBar.appendChild(btn);
+        });
       }
 
-      async function enableCamera(userInitiated) {
-        if (!dom.cameraVideo) return;
-        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
-          if (dom.camStatus) {
-            dom.camStatus.textContent = "Holiday Room Simulation Active — Camera API unavailable in this frame";
+      function selectMode(slug) {
+        if (ALL_MODES.indexOf(slug) === -1) return;
+        if (slug === "ultimate" && !bonusUnlocked()) {
+          showMessage("Complete all 5 modes (" + state.verified.length + "/5) to unlock 100% Verified!");
+          return;
+        }
+
+        const prevCount = state.verified.length;
+        state.mode = slug;
+        markVerified(slug);
+
+        if (slug === "naughty-elf") {
+          relocateElf(performance.now());
+        } else if (slug === "grinch") {
+          resetCheerPhase(performance.now());
+        }
+
+        const info = MODE_INFO[slug];
+        if (ui.modeTitle) ui.modeTitle.textContent = info.title;
+        if (ui.modeDesc) ui.modeDesc.textContent = info.desc;
+
+        refreshProgressBadge();
+        renderModeBar();
+        renderActionGrid();
+        refreshStateBadge();
+
+        if (prevCount < CORE_MODES.length && state.verified.length === CORE_MODES.length) {
+          showMessage("All 5 modes verified! 100% Verified Human bonus unlocked!");
+        }
+      }
+
+      /* =======================================================================
+         5. Mode Actions & Interactive Gameplay
+         ======================================================================= */
+      function startScanSweep(nowMs) {
+        state.scanner.scanning = true;
+        state.scanner.startMs = nowMs;
+        state.scanner.verdict = null;
+        playSynthSound("scan");
+        renderActionGrid();
+        refreshStateBadge();
+      }
+
+      function throwSnowball(normX, normY, nowMs) {
+        const tx = Math.max(0.12, Math.min(0.88, normX));
+        const ty = Math.max(0.16, Math.min(0.82, normY));
+        state.snowball.balls.push({
+          startX: 0.5 + (Math.random() - 0.5) * 0.24,
+          startY: 0.94,
+          targetX: tx,
+          targetY: ty,
+          startMs: nowMs,
+          durationMs: 360
+        });
+        state.snowball.throws += 1;
+        playSynthSound("throw");
+        refreshStateBadge();
+      }
+
+      function throwVolley() {
+        const coords = [
+          [0.24, 0.36],
+          [0.5, 0.28],
+          [0.76, 0.38],
+          [0.35, 0.55],
+          [0.65, 0.54]
+        ];
+        coords.forEach(function (pt, idx) {
+          window.setTimeout(function () {
+            throwSnowball(pt[0], pt[1], performance.now());
+          }, idx * 75);
+        });
+      }
+
+      function relocateElf(nowMs) {
+        state.elf.xNorm = 0.2 + Math.random() * 0.6;
+        state.elf.yNorm = 0.25 + Math.random() * 0.45;
+        state.elf.spawnMs = nowMs;
+      }
+
+      function triggerGlobeShake(intensity) {
+        state.globe.storm = Math.min(1, Math.max(state.globe.storm + (intensity || 0.65), 0.78));
+        state.globe.shakeUntilMs = performance.now() + 860;
+        playSynthSound("shake");
+        refreshStateBadge();
+      }
+
+      function resetCheerPhase(nowMs) {
+        state.grinch.jumpscare = false;
+        state.grinch.cheerStartMs = nowMs;
+        state.grinch.cheerCount = 0;
+        state.grinch.carolerBounceUntilMs = 0;
+        renderActionGrid();
+        refreshStateBadge();
+      }
+
+      function triggerGrinchScare(nowMs) {
+        state.grinch.jumpscare = true;
+        state.grinch.scareStartMs = nowMs;
+        playSynthSound("scare");
+        renderActionGrid();
+        refreshStateBadge();
+      }
+
+      function interactWithCarolers(nowMs) {
+        if (state.grinch.jumpscare) {
+          triggerGrinchScare(nowMs);
+          return;
+        }
+        state.grinch.cheerCount += 1;
+        state.grinch.carolerBounceUntilMs = nowMs + 420;
+        playSynthSound("catch");
+        if (state.grinch.cheerCount >= 3) {
+          triggerGrinchScare(nowMs);
+        } else {
+          refreshStateBadge();
+        }
+      }
+
+      function handleStagePointer(clientX, clientY) {
+        if (!ui.canvasStage) return;
+        const rect = ui.canvasStage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const normX = (clientX - rect.left) / rect.width;
+        const normY = (clientY - rect.top) / rect.height;
+        const now = performance.now();
+
+        if (state.mode === "snowball-tap") {
+          throwSnowball(normX, normY, now);
+        } else if (state.mode === "naughty-elf") {
+          const dist = Math.hypot(normX - state.elf.xNorm, normY - state.elf.yNorm);
+          if (dist <= 0.18) {
+            state.elf.score += 1;
+            state.elf.round = Math.floor(state.elf.score / 5) + 1;
+            state.elf.hitSquashUntilMs = now + 220;
+            state.elf.rings.push({
+              xNorm: state.elf.xNorm,
+              yNorm: state.elf.yNorm,
+              startMs: now
+            });
+            playSynthSound("catch");
+            relocateElf(now);
+            refreshStateBadge();
           }
+        } else if (state.mode === "snowglobe") {
+          triggerGlobeShake(0.68);
+        } else if (state.mode === "grinch") {
+          interactWithCarolers(now);
+        }
+      }
+
+      /* =======================================================================
+         6. Non-Blocking Camera Initialization & Simulation Fallback
+         ======================================================================= */
+      async function startCamera() {
+        if (!ui.hiddenVideo) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (ui.camStatus) ui.camStatus.textContent = "Live holiday party simulation active";
           return;
         }
 
         if (state.stream) {
           try {
-            state.stream.getTracks().forEach(function (tr) {
-              try {
-                tr.stop();
-              } catch (_e) {}
+            state.stream.getTracks().forEach(function (track) {
+              track.stop();
             });
-          } catch (_e) {}
+          } catch (_err) {}
           state.stream = null;
         }
 
         try {
-          if (userInitiated && dom.camStatus) {
-            dom.camStatus.textContent = "Requesting camera access...";
-          }
           const stream = await navigator.mediaDevices.getUserMedia({
-            video: {
-              facingMode: { ideal: state.facingMode },
-              width: { ideal: 720 },
-              height: { ideal: 960 }
-            },
+            video: { facingMode: state.facingMode },
             audio: false
           });
           state.stream = stream;
-          dom.cameraVideo.srcObject = stream;
-          dom.cameraVideo.muted = true;
-          dom.cameraVideo.playsInline = true;
-          const playRet = dom.cameraVideo.play();
-          if (playRet && typeof playRet.then === "function") {
-            await playRet.catch(function () {});
-          }
-          if (dom.camStatus) {
-            dom.camStatus.textContent =
-              "Live " + (state.facingMode === "user" ? "front" : "back") + " camera active";
+          ui.hiddenVideo.srcObject = stream;
+          await ui.hiddenVideo.play().catch(function () {});
+          if (ui.camStatus) {
+            ui.camStatus.textContent =
+              state.facingMode === "user" ? "Front camera active" : "Rear camera active";
           }
         } catch (_err) {
-          if (dom.camStatus) {
-            dom.camStatus.textContent = "Holiday Room Simulation Active — Tap Enable Camera for live lens";
+          if (ui.camStatus) {
+            ui.camStatus.textContent = "Live holiday party simulation active";
           }
         }
       }
 
-      function roundRect(ctx, x, y, w, h, r) {
-        const rad = Math.min(r, w / 2, h / 2);
-        ctx.beginPath();
-        ctx.moveTo(x + rad, y);
-        ctx.arcTo(x + w, y, x + w, y + h, rad);
-        ctx.arcTo(x + w, y + h, x, y + h, rad);
-        ctx.arcTo(x, y + h, x, y, rad);
-        ctx.arcTo(x, y, x + w, y, rad);
-        ctx.closePath();
-      }
-
-      function stepSimulation(nowMs) {
-        if (state.mode === "naughty-nice" && state.scanner.scanning) {
-          const elapsed = nowMs - state.scanner.scanStartMs;
-          const p = Math.min(1, elapsed / state.scanner.scanDurationMs);
-          state.scanner.beamYRatio = 0.16 + 0.66 * (0.5 - 0.5 * Math.cos(p * Math.PI * 2));
-          if (p >= 1) {
-            state.scanner.scanning = false;
-            const pool = VERDICTS.filter(function (v) {
-              return v !== state.scanner.verdict;
-            });
-            state.scanner.verdict = pool[Math.floor(Math.random() * pool.length)] || VERDICTS[0];
-            renderModeActions();
-            updateHudChip();
-          }
-        }
-
-        if (state.mode === "snowball-tap") {
-          const nextProj = [];
-          state.snowballs.projectiles.forEach(function (pr) {
-            const rawP = Math.min(1, Math.max(0, (nowMs - pr.startMs) / pr.durationMs));
-            if (rawP >= 1) {
-              state.snowballs.hits += 1;
-              playSound("splat");
-              state.snowballs.splats.push({
-                xRatio: pr.targetX,
-                yRatio: pr.targetY,
-                bornMs: nowMs
-              });
-              updateHudChip();
-            } else {
-              nextProj.push(pr);
-            }
-          });
-          state.snowballs.projectiles = nextProj;
-
-          state.snowballs.splats = state.snowballs.splats.filter(function (sp) {
-            return nowMs - sp.bornMs < 650;
-          });
-        }
-
-        if (state.mode === "naughty-elf") {
-          if (state.elf.secondsLeft > 0 && nowMs - state.elf.lastSecTickMs >= 1000) {
-            state.elf.secondsLeft = Math.max(0, state.elf.secondsLeft - 1);
-            state.elf.lastSecTickMs = nowMs;
-            if (state.elf.secondsLeft === 0) {
-              state.elf.visible = false;
-            }
-            updateHudChip();
-          }
-          if (state.elf.secondsLeft > 0 && nowMs >= state.elf.hopAtMs) {
-            hopElf(nowMs);
-          }
-        }
-
-        if (state.mode === "snowglobe") {
-          if (nowMs > state.globe.shakeUntilMs) {
-            state.globe.storm = Math.max(0.14, state.globe.storm - 0.005);
-          }
-        }
-
-        if (state.mode === "grinch" && !state.grinch.scared) {
-          if (nowMs - state.grinch.cheerStartMs >= state.grinch.scareDelayMs) {
-            triggerGrinchScare(nowMs);
-          }
-        }
-      }
-
-      function drawBackgroundFeed(ctx, w, h, timeSec) {
-        const videoReady =
+      function drawCameraFeed(targetCtx, w, h, tSec) {
+        const hasFrame =
           Boolean(state.stream) &&
-          dom.cameraVideo &&
-          dom.cameraVideo.readyState >= 2 &&
-          dom.cameraVideo.videoWidth > 0 &&
-          dom.cameraVideo.videoHeight > 0;
+          ui.hiddenVideo &&
+          ui.hiddenVideo.readyState >= 2 &&
+          ui.hiddenVideo.videoWidth > 0 &&
+          ui.hiddenVideo.videoHeight > 0;
 
-        ctx.save();
-        if (videoReady) {
-          const vw = dom.cameraVideo.videoWidth;
-          const vh = dom.cameraVideo.videoHeight;
+        if (hasFrame) {
+          const vw = ui.hiddenVideo.videoWidth;
+          const vh = ui.hiddenVideo.videoHeight;
           const srcRatio = vw / vh;
           const dstRatio = w / h;
           let sx = 0;
@@ -1270,1004 +1123,881 @@
             sh = vw / dstRatio;
             sy = (vh - sh) / 2;
           }
+
+          targetCtx.save();
           if (state.facingMode === "user") {
-            ctx.translate(w, 0);
-            ctx.scale(-1, 1);
+            targetCtx.translate(w, 0);
+            targetCtx.scale(-1, 1);
           }
-          ctx.drawImage(dom.cameraVideo, sx, sy, sw, sh, 0, 0, w, h);
-        } else {
-          // Festive simulated holiday scene fallback
-          const grad = ctx.createLinearGradient(0, 0, 0, h);
-          grad.addColorStop(0, "#174837");
-          grad.addColorStop(0.58, "#0e2f24");
-          grad.addColorStop(1, "#081b15");
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-
-          const s = w / 720;
-          ctx.strokeStyle = "#2b4d40";
-          ctx.lineWidth = 3 * s;
-          ctx.beginPath();
-          ctx.moveTo(24 * s, 54 * s);
-          ctx.quadraticCurveTo(w / 2, 86 * s, w - 24 * s, 54 * s);
-          ctx.stroke();
-
-          const bulbColors = ["#f87171", "#fde047", "#4ade80", "#60a5fa"];
-          for (let i = 0; i < 9; i++) {
-            const t = (i + 1) / 10;
-            const bx = 24 * s + t * (w - 48 * s);
-            const by = (1 - t) * (1 - t) * 54 * s + 2 * (1 - t) * t * 86 * s + t * t * 54 * s;
-            const pulse = 0.72 + 0.28 * Math.sin(timeSec * 3.2 + i);
-            ctx.fillStyle = bulbColors[i % bulbColors.length];
-            ctx.globalAlpha = pulse;
-            ctx.beginPath();
-            ctx.arc(bx, by + 5 * s, 6.5 * s, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.globalAlpha = 1;
-
-          // Cozy tree silhouette in simulated room
-          ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
-          ctx.beginPath();
-          ctx.arc(w * 0.5, h * 0.44, 155 * s, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = "#16533c";
-          ctx.beginPath();
-          ctx.moveTo(w * 0.5, h * 0.29);
-          ctx.lineTo(w * 0.34, h * 0.48);
-          ctx.lineTo(w * 0.66, h * 0.48);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.fillStyle = "#1c684b";
-          ctx.beginPath();
-          ctx.moveTo(w * 0.5, h * 0.37);
-          ctx.lineTo(w * 0.3, h * 0.59);
-          ctx.lineTo(w * 0.7, h * 0.59);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.fillStyle = "#5c3419";
-          ctx.fillRect(w * 0.465, h * 0.59, w * 0.07, h * 0.07);
+          targetCtx.drawImage(ui.hiddenVideo, sx, sy, sw, sh, 0, 0, w, h);
+          targetCtx.restore();
+          return;
         }
-        ctx.restore();
+
+        // Animated holiday party room fallback
+        const grad = targetCtx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, "#19523c");
+        grad.addColorStop(0.62, "#0d3023");
+        grad.addColorStop(1, "#071a13");
+        targetCtx.fillStyle = grad;
+        targetCtx.fillRect(0, 0, w, h);
+
+        const s = w / 560;
+        targetCtx.strokeStyle = "#335c4b";
+        targetCtx.lineWidth = 2.5 * s;
+        targetCtx.beginPath();
+        targetCtx.moveTo(20 * s, 42 * s);
+        targetCtx.quadraticCurveTo(w * 0.5, 68 * s, w - 20 * s, 42 * s);
+        targetCtx.stroke();
+
+        const colors = ["#f87171", "#fde047", "#4ade80", "#93c5fd"];
+        for (let i = 0; i < 8; i++) {
+          const u = (i + 1) / 9;
+          const bx = 20 * s + u * (w - 40 * s);
+          const by = (1 - u) * (1 - u) * 42 * s + 2 * (1 - u) * u * 68 * s + u * u * 42 * s;
+          targetCtx.fillStyle = colors[i % colors.length];
+          targetCtx.globalAlpha = 0.65 + 0.35 * Math.sin(tSec * 3.4 + i);
+          targetCtx.beginPath();
+          targetCtx.arc(bx, by + 5 * s, 5.5 * s, 0, Math.PI * 2);
+          targetCtx.fill();
+        }
+        targetCtx.globalAlpha = 1;
+
+        targetCtx.fillStyle = "#155a40";
+        targetCtx.beginPath();
+        targetCtx.moveTo(w * 0.5, h * 0.27);
+        targetCtx.lineTo(w * 0.34, h * 0.47);
+        targetCtx.lineTo(w * 0.66, h * 0.47);
+        targetCtx.closePath();
+        targetCtx.fill();
+
+        targetCtx.beginPath();
+        targetCtx.moveTo(w * 0.5, h * 0.37);
+        targetCtx.lineTo(w * 0.28, h * 0.6);
+        targetCtx.lineTo(w * 0.72, h * 0.6);
+        targetCtx.closePath();
+        targetCtx.fill();
+
+        targetCtx.fillStyle = "#5d3518";
+        targetCtx.fillRect(w * 0.465, h * 0.6, w * 0.07, h * 0.075);
       }
 
-      /* Tall pointed-hat red elf inspired by classic holiday shelf elf illustration */
-      function drawElfProp(ctx, cx, cy, size, timeSec, nowMs) {
-        const age = Math.max(0, (nowMs - state.elf.spawnedAtMs) / 240);
-        const pop = easeOutBack(age);
-        const sqX = pop * (1 + Math.sin(timeSec * 11) * 0.05);
-        const sqY = pop * (1 - Math.sin(timeSec * 11) * 0.05);
-
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(Math.sin(timeSec * 7.5) * 0.08);
-        ctx.scale(sqX, sqY);
-
-        const outline = Math.max(2.5, size * 0.032);
-        ctx.strokeStyle = "#1b1614";
-        ctx.lineWidth = outline;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-
-        // Tall pointed red hat
-        ctx.fillStyle = "#c9241e";
-        ctx.beginPath();
-        ctx.moveTo(-size * 0.2, -size * 0.14);
-        ctx.lineTo(0, -size * 0.72);
-        ctx.lineTo(size * 0.2, -size * 0.14);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // White hat trim
-        ctx.fillStyle = "#f8fafc";
-        roundRect(ctx, -size * 0.23, -size * 0.17, size * 0.46, size * 0.11, size * 0.05);
-        ctx.fill();
-        ctx.stroke();
-
-        // Ears & head
-        ctx.fillStyle = "#f3c5a2";
-        ctx.beginPath();
-        ctx.ellipse(-size * 0.23, size * 0.01, size * 0.065, size * 0.05, 0, 0, Math.PI * 2);
-        ctx.ellipse(size * 0.23, size * 0.01, size * 0.065, size * 0.05, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(0, size * 0.01, size * 0.18, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Eyes & smile
-        ctx.fillStyle = "#1b1614";
-        ctx.beginPath();
-        ctx.arc(-size * 0.065, size * 0.01, size * 0.024, 0, Math.PI * 2);
-        ctx.arc(size * 0.065, size * 0.01, size * 0.024, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(0, size * 0.065, size * 0.065, 0.15 * Math.PI, 0.85 * Math.PI);
-        ctx.stroke();
-
-        // Jagged white collar & red body
-        ctx.fillStyle = "#c9241e";
-        ctx.beginPath();
-        ctx.moveTo(-size * 0.16, size * 0.18);
-        ctx.lineTo(-size * 0.28, size * 0.44);
-        ctx.lineTo(-size * 0.16, size * 0.48);
-        ctx.lineTo(-size * 0.11, size * 0.34);
-        ctx.lineTo(-size * 0.14, size * 0.68);
-        ctx.lineTo(-size * 0.04, size * 0.68);
-        ctx.lineTo(0, size * 0.48);
-        ctx.lineTo(size * 0.04, size * 0.68);
-        ctx.lineTo(size * 0.14, size * 0.68);
-        ctx.lineTo(size * 0.11, size * 0.34);
-        ctx.lineTo(size * 0.16, size * 0.48);
-        ctx.lineTo(size * 0.28, size * 0.44);
-        ctx.lineTo(size * 0.16, size * 0.18);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.beginPath();
-        ctx.moveTo(-size * 0.17, size * 0.18);
-        ctx.lineTo(-size * 0.08, size * 0.24);
-        ctx.lineTo(0, size * 0.18);
-        ctx.lineTo(size * 0.08, size * 0.24);
-        ctx.lineTo(size * 0.17, size * 0.18);
-        ctx.lineTo(size * 0.05, size * 0.29);
-        ctx.lineTo(0, size * 0.23);
-        ctx.lineTo(-size * 0.05, size * 0.29);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.restore();
+      /* =======================================================================
+         7. Mode Artwork: Snow Globe, Elf, Carolers & Cartoon Grinch
+         ======================================================================= */
+      function roundBoxPath(targetCtx, x, y, w, h, r) {
+        const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+        targetCtx.beginPath();
+        targetCtx.moveTo(x + rad, y);
+        targetCtx.arcTo(x + w, y, x + w, y + h, rad);
+        targetCtx.arcTo(x + w, y + h, x, y + h, rad);
+        targetCtx.arcTo(x, y + h, x, y, rad);
+        targetCtx.arcTo(x, y, x + w, y, rad);
+        targetCtx.closePath();
       }
 
-      /* Green cartoon Grinch in red Santa suit with white fur trim and leaning hat */
-      function drawGrinchProp(ctx, cx, cy, size, angle, scaleMult) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(angle || 0);
-        ctx.scale(scaleMult || 1, scaleMult || 1);
+      function drawSnowGlobe(targetCtx, w, h, s, tSec, nowMs) {
+        const shaking = nowMs < state.globe.shakeUntilMs;
+        const mag = shaking ? 10 * s : 0;
+        const jx = shaking ? Math.sin(nowMs * 0.12) * mag : 0;
+        const jy = shaking ? Math.cos(nowMs * 0.14) * mag * 0.7 : 0;
 
-        const r = size * 0.36;
-        const lw = Math.max(3, size * 0.024);
-        ctx.strokeStyle = "#141b14";
-        ctx.lineWidth = lw;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
+        const backGrad = targetCtx.createLinearGradient(0, 0, 0, h);
+        backGrad.addColorStop(0, "#143b2c");
+        backGrad.addColorStop(1, "#081b13");
+        targetCtx.fillStyle = backGrad;
+        targetCtx.fillRect(0, 0, w, h);
 
-        // Leaning Santa hat & white pom-pom
-        ctx.fillStyle = "#c91d2e";
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.72, -r * 0.62);
-        ctx.quadraticCurveTo(-r * 0.2, -r * 1.62, r * 0.96, -r * 1.18);
-        ctx.quadraticCurveTo(r * 1.24, -r * 1.05, r * 1.12, -r * 0.72);
-        ctx.lineTo(r * 0.86, -r * 0.78);
-        ctx.quadraticCurveTo(r * 0.92, -r * 1.05, r * 0.28, -r * 0.62);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+        const cx = w * 0.5 + jx;
+        const cy = h * 0.48 + jy;
+        const radius = Math.min(w * 0.39, h * 0.31);
 
-        ctx.fillStyle = "#f8fafc";
-        ctx.beginPath();
-        ctx.arc(r * 1.08, -r * 0.62, r * 0.21, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        // Festive snow globe base
+        const baseW = radius * 1.26;
+        const baseH = Math.max(30, 44 * s);
+        const baseX = cx - baseW / 2;
+        const baseY = cy + radius - 10 * s;
 
-        // Hat fur band
-        ctx.fillStyle = "#f8fafc";
-        roundRect(ctx, -r * 0.86, -r * 0.68, r * 1.72, r * 0.24, r * 0.12);
-        ctx.fill();
-        ctx.stroke();
+        targetCtx.save();
+        roundBoxPath(targetCtx, baseX, baseY, baseW, baseH, 10 * s);
+        targetCtx.fillStyle = "#5c2d12";
+        targetCtx.fill();
+        targetCtx.strokeStyle = "#ffe28c";
+        targetCtx.lineWidth = 2.5 * s;
+        targetCtx.stroke();
 
-        // Grinch head & fur tufts
-        ctx.fillStyle = "#7ec82d";
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.72, -r * 0.44);
-        ctx.lineTo(-r * 0.95, -r * 0.32);
-        ctx.lineTo(-r * 0.78, -r * 0.18);
-        ctx.lineTo(-r * 1.02, -r * 0.04);
-        ctx.lineTo(-r * 0.76, r * 0.12);
-        ctx.quadraticCurveTo(-r * 0.56, r * 0.76, 0, r * 0.92);
-        ctx.quadraticCurveTo(r * 0.56, r * 0.76, r * 0.76, r * 0.12);
-        ctx.lineTo(r * 1.02, -r * 0.04);
-        ctx.lineTo(r * 0.78, -r * 0.18);
-        ctx.lineTo(r * 0.95, -r * 0.32);
-        ctx.lineTo(r * 0.72, -r * 0.44);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+        // Clip live camera feed inside the snow globe dome
+        targetCtx.beginPath();
+        targetCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+        targetCtx.clip();
 
-        // Slanted brows & yellow eyes with red pupils
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.62, -r * 0.28);
-        ctx.lineTo(-r * 0.1, -r * 0.08);
-        ctx.moveTo(r * 0.62, -r * 0.28);
-        ctx.lineTo(r * 0.1, -r * 0.08);
-        ctx.stroke();
+        targetCtx.save();
+        targetCtx.translate(cx - radius, cy - radius);
+        drawCameraFeed(targetCtx, radius * 2, radius * 2, tSec);
+        targetCtx.restore();
 
-        [-r * 0.32, r * 0.32].forEach(function (ex) {
-          ctx.fillStyle = "#facc15";
-          ctx.beginPath();
-          ctx.ellipse(ex, -r * 0.03, r * 0.2, r * 0.12, ex < 0 ? 0.2 : -0.2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
+        // Evergreen trees & cabin vector accent inside lower dome
+        if (GLOBE_SCENE_SVG_SPRITE.complete && GLOBE_SCENE_SVG_SPRITE.naturalWidth > 0) {
+          try {
+            targetCtx.drawImage(
+              GLOBE_SCENE_SVG_SPRITE,
+              cx - radius * 0.95,
+              cy + radius * 0.08,
+              radius * 1.9,
+              radius * 0.95
+            );
+          } catch (_err) {}
+        }
 
-          ctx.fillStyle = "#dc2626";
-          ctx.beginPath();
-          ctx.arc(ex, -r * 0.03, r * 0.065, 0, Math.PI * 2);
-          ctx.fill();
+        // Swirling snow inside globe
+        const count = Math.round(22 + state.globe.storm * 60);
+        for (let i = 0; i < count; i++) {
+          const fl = state.globe.flakes[i];
+          const fall = (fl.v + tSec * fl.speed * (0.5 + state.globe.storm * 2.4)) % 1;
+          const sway = Math.sin(tSec * (1.8 + state.globe.storm * 4.5) + fl.phase) * (6 + state.globe.storm * 14) * s;
+          const fx = cx - radius + fl.u * radius * 2 + sway;
+          const fy = cy - radius + fall * radius * 2;
+
+          targetCtx.fillStyle = "rgba(255, 255, 255, 0.92)";
+          targetCtx.beginPath();
+          targetCtx.arc(fx, fy, fl.r * s, 0, Math.PI * 2);
+          targetCtx.fill();
+        }
+
+        // Glass specular highlight arc
+        targetCtx.strokeStyle = "rgba(255, 255, 255, 0.48)";
+        targetCtx.lineWidth = 4 * s;
+        targetCtx.beginPath();
+        targetCtx.arc(cx, cy, radius - 6 * s, Math.PI * 1.12, Math.PI * 1.52);
+        targetCtx.stroke();
+
+        targetCtx.restore();
+
+        // Crisp snow globe rim
+        targetCtx.save();
+        targetCtx.strokeStyle = "#e0f2fe";
+        targetCtx.lineWidth = 4 * s;
+        targetCtx.beginPath();
+        targetCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+        targetCtx.stroke();
+        targetCtx.restore();
+      }
+
+      function drawElfSprite(targetCtx, cx, cy, s, nowMs) {
+        const age = Math.min(1, Math.max(0, (nowMs - state.elf.spawnMs) / state.elf.lifeMs));
+        const pop = age < 0.16 ? 0.55 + (age / 0.16) * 0.45 : 1;
+        const squashing = nowMs < state.elf.hitSquashUntilMs;
+        const sx = squashing ? 1.24 : 1 + Math.sin(nowMs * 0.013) * 0.04;
+        const sy = squashing ? 0.78 : 1 - Math.sin(nowMs * 0.013) * 0.04;
+
+        targetCtx.save();
+        targetCtx.translate(cx, cy);
+        targetCtx.scale(s * 1.15 * pop * sx, s * 1.15 * pop * sy);
+
+        if (ELF_SVG_SPRITE.complete && ELF_SVG_SPRITE.naturalWidth > 0) {
+          targetCtx.drawImage(ELF_SVG_SPRITE, -54, -64, 108, 126);
+        } else {
+          targetCtx.fillStyle = "#c8221d";
+          targetCtx.beginPath();
+          targetCtx.arc(0, 0, 28, 0, Math.PI * 2);
+          targetCtx.fill();
+        }
+        targetCtx.restore();
+      }
+
+      function drawCarolersScene(targetCtx, w, h, s, tSec, nowMs) {
+        const boost = nowMs < state.grinch.carolerBounceUntilMs ? 1.12 : 1;
+        const cols = [0.27, 0.5, 0.73];
+        const coats = ["#c8221d", "#186842", "#991713"];
+
+        cols.forEach(function (xr, idx) {
+          const hop = Math.abs(Math.sin(tSec * 3.8 + idx * 1.1)) * 9 * s;
+          const px = w * xr;
+          const py = h * 0.74 - hop;
+
+          targetCtx.save();
+          targetCtx.translate(px, py);
+          targetCtx.scale(s * boost, s * boost);
+          targetCtx.lineJoin = "round";
+          targetCtx.lineCap = "round";
+
+          targetCtx.fillStyle = coats[idx];
+          targetCtx.strokeStyle = "#12241c";
+          targetCtx.lineWidth = 2.6;
+          roundBoxPath(targetCtx, -22, 12, 44, 48, 12);
+          targetCtx.fill();
+          targetCtx.stroke();
+
+          targetCtx.fillStyle = "#fffdf7";
+          roundBoxPath(targetCtx, -18, 22, 36, 20, 4);
+          targetCtx.fill();
+          targetCtx.stroke();
+
+          targetCtx.fillStyle = "#fbd3b6";
+          targetCtx.beginPath();
+          targetCtx.arc(0, -4, 16, 0, Math.PI * 2);
+          targetCtx.fill();
+          targetCtx.stroke();
+
+          targetCtx.fillStyle = "#12241c";
+          targetCtx.beginPath();
+          targetCtx.arc(-5.5, -6, 2.2, 0, Math.PI * 2);
+          targetCtx.arc(5.5, -6, 2.2, 0, Math.PI * 2);
+          targetCtx.fill();
+
+          targetCtx.fillStyle = "#7f1d1d";
+          targetCtx.beginPath();
+          targetCtx.ellipse(0, 2, 4.5, 5.5, 0, 0, Math.PI * 2);
+          targetCtx.fill();
+
+          targetCtx.fillStyle = "#c8221d";
+          targetCtx.beginPath();
+          targetCtx.moveTo(-16, -15);
+          targetCtx.quadraticCurveTo(2, -42, 22, -20);
+          targetCtx.lineTo(12, -14);
+          targetCtx.closePath();
+          targetCtx.fill();
+          targetCtx.stroke();
+
+          targetCtx.fillStyle = "#ffffff";
+          targetCtx.beginPath();
+          targetCtx.arc(22, -20, 5, 0, Math.PI * 2);
+          targetCtx.fill();
+          targetCtx.stroke();
+
+          targetCtx.restore();
         });
 
-        // Nose & sly grin
-        ctx.fillStyle = "#5aa318";
-        ctx.beginPath();
-        ctx.ellipse(0, r * 0.16, r * 0.14, r * 0.09, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.58, r * 0.24);
-        ctx.quadraticCurveTo(0, r * 0.84, r * 0.58, r * 0.24);
-        ctx.stroke();
-
-        // Red Santa suit torso, arms akimbo & white fur trim
-        ctx.fillStyle = "#c91d2e";
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.52, r * 0.84);
-        ctx.lineTo(-r * 1.24, r * 1.25);
-        ctx.lineTo(-r * 0.82, r * 1.48);
-        ctx.lineTo(-r * 0.68, r * 1.98);
-        ctx.lineTo(r * 0.68, r * 1.98);
-        ctx.lineTo(r * 0.82, r * 1.48);
-        ctx.lineTo(r * 1.24, r * 1.25);
-        ctx.lineTo(r * 0.52, r * 0.84);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // Green hands
-        ctx.fillStyle = "#7ec82d";
-        ctx.beginPath();
-        ctx.arc(-r * 0.88, r * 1.42, r * 0.16, 0, Math.PI * 2);
-        ctx.arc(r * 0.88, r * 1.42, r * 0.16, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // White collar & bottom trim
-        ctx.fillStyle = "#f8fafc";
-        roundRect(ctx, -r * 0.64, r * 0.78, r * 1.28, r * 0.22, r * 0.11);
-        ctx.fill();
-        ctx.stroke();
-        roundRect(ctx, -r * 0.76, r * 1.84, r * 1.52, r * 0.22, r * 0.11);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.restore();
+        targetCtx.save();
+        targetCtx.fillStyle = "#ffe28c";
+        targetCtx.font = "900 " + Math.max(15, Math.round(18 * s)) + "px sans-serif";
+        targetCtx.textAlign = "center";
+        const noteY = h * 0.55 - ((tSec * 24) % (36 * s));
+        targetCtx.fillText("♪  ♫  ♪", w * 0.5, noteY);
+        targetCtx.restore();
       }
 
-      /* Vintage snow globe with pine trees, snowy cabin & dark base */
-      function drawSnowGlobeScene(ctx, cx, cy, r, s, timeSec, nowMs) {
-        const shakeDecay = state.globe.shakeUntilMs > nowMs
-          ? Math.min(1, (state.globe.shakeUntilMs - nowMs) / 900)
-          : 0;
-        const gsx = Math.sin(nowMs * 0.085) * 10 * s * shakeDecay;
-        const gsy = Math.cos(nowMs * 0.1) * 7 * s * shakeDecay;
-
-        ctx.save();
-        ctx.translate(gsx, gsy);
-
-        // Dark rectangular base
-        const baseW = r * 1.32;
-        const baseH = 38 * s;
-        ctx.fillStyle = "#192e17";
-        ctx.strokeStyle = "#fad16b";
-        ctx.lineWidth = 2.5 * s;
-        roundRect(ctx, cx - baseW / 2, cy + r - 6 * s, baseW, baseH, 5 * s);
-        ctx.fill();
-        ctx.stroke();
-
-        // Clipped snow globe interior
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.clip();
-
-        const skyGrad = ctx.createLinearGradient(0, cy - r, 0, cy + r);
-        skyGrad.addColorStop(0, "#cfe3e1");
-        skyGrad.addColorStop(0.7, "#e5f0ef");
-        skyGrad.addColorStop(1, "#ffffff");
-        ctx.fillStyle = skyGrad;
-        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-
-        // Snow hills
-        ctx.fillStyle = "#b7cfce";
-        ctx.beginPath();
-        ctx.ellipse(cx - r * 0.34, cy + r * 0.22, r * 0.42, r * 0.28, 0, 0, Math.PI * 2);
-        ctx.ellipse(cx + r * 0.34, cy + r * 0.16, r * 0.36, r * 0.24, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Pine trees
-        const drawPine = function (px, py, ph) {
-          ctx.fillStyle = "#2d4c26";
-          for (let tier = 0; tier < 3; tier++) {
-            const ty = py - ph * (0.25 + tier * 0.24);
-            const tw = ph * (0.46 - tier * 0.09);
-            ctx.beginPath();
-            ctx.moveTo(px, ty - ph * 0.26);
-            ctx.lineTo(px - tw, ty + ph * 0.08);
-            ctx.lineTo(px + tw, ty + ph * 0.08);
-            ctx.closePath();
-            ctx.fill();
+      function drawFluffyFur(targetCtx, pts, puffRad) {
+        targetCtx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i];
+          const b = pts[(i + 1) % pts.length];
+          const steps = Math.max(2, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / (puffRad * 0.92)));
+          for (let j = 0; j < steps; j++) {
+            const t = j / steps;
+            const px = a[0] + (b[0] - a[0]) * t;
+            const py = a[1] + (b[1] - a[1]) * t;
+            const r = puffRad * (0.88 + 0.22 * Math.sin((i * 5 + j) * 1.85));
+            targetCtx.moveTo(px + r, py);
+            targetCtx.arc(px, py, r, 0, Math.PI * 2);
           }
-          ctx.fillStyle = "#2d4c26";
-          ctx.fillRect(px - ph * 0.06, py - ph * 0.06, ph * 0.12, ph * 0.14);
-        };
-
-        drawPine(cx - r * 0.26, cy + r * 0.56, r * 0.92);
-        drawPine(cx + r * 0.34, cy + r * 0.62, r * 0.76);
-        drawPine(cx - r * 0.22, cy + r * 0.68, r * 0.54);
-
-        // Red snowy cabin
-        const cabW = r * 0.58;
-        const cabH = r * 0.42;
-        const cabX = cx + r * 0.02 - cabW / 2;
-        const cabY = cy + r * 0.14;
-
-        ctx.fillStyle = "#d9452b";
-        ctx.fillRect(cabX, cabY, cabW, cabH);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.moveTo(cabX - cabW * 0.12, cabY + 2 * s);
-        ctx.lineTo(cabX + cabW / 2, cabY - cabH * 0.52);
-        ctx.lineTo(cabX + cabW * 1.12, cabY + 2 * s);
-        ctx.closePath();
-        ctx.fill();
-
-        // Cabin windows
-        ctx.fillStyle = "#fffbeb";
-        ctx.strokeStyle = "#2d4c26";
-        ctx.lineWidth = 2.5 * s;
-        const winW = cabW * 0.24;
-        const winH = cabH * 0.34;
-        roundRect(ctx, cabX + cabW * 0.18, cabY + cabH * 0.28, winW, winH, 2 * s);
-        ctx.fill();
-        ctx.stroke();
-        roundRect(ctx, cabX + cabW * 0.58, cabY + cabH * 0.28, winW, winH, 2 * s);
-        ctx.fill();
-        ctx.stroke();
-
-        // Snowbank
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.moveTo(cx - r * 1.05, cy + r * 0.36);
-        ctx.quadraticCurveTo(cx - r * 0.25, cy + r * 0.24, cx + r * 0.25, cy + r * 0.34);
-        ctx.quadraticCurveTo(cx + r * 0.72, cy + r * 0.24, cx + r * 1.05, cy + r * 0.36);
-        ctx.lineTo(cx + r * 1.05, cy + r * 1.05);
-        ctx.lineTo(cx - r * 1.05, cy + r * 1.05);
-        ctx.closePath();
-        ctx.fill();
-
-        // Swirling multi-depth snow
-        const storm = state.globe.storm;
-        const count = Math.round(28 + storm * 44);
-        for (let i = 0; i < count && i < state.globe.flakes.length; i++) {
-          const fl = state.globe.flakes[i];
-          const fallSpeed = fl.speed * (0.65 + storm * 2.5);
-          const yProg = (fl.v + timeSec * fallSpeed) % 1;
-          const sway = Math.sin(timeSec * (2.6 + storm * 5.2) + fl.swayPhase) * (10 + storm * 26) * s;
-          const fx = cx - r + fl.u * (r * 2) + sway;
-          const fy = cy - r + yProg * (r * 2);
-
-          ctx.fillStyle = i % 3 === 0 ? "#ffffff" : "rgba(255, 255, 255, 0.85)";
-          ctx.beginPath();
-          ctx.arc(fx, fy, fl.r * s, 0, Math.PI * 2);
-          ctx.fill();
         }
-
-        // Glass sheen
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.52)";
-        ctx.lineWidth = 7 * s;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.arc(cx, cy, r - 10 * s, -Math.PI * 0.84, -Math.PI * 0.46);
-        ctx.stroke();
-
-        ctx.restore();
-
-        // Outer snow globe dome rim
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 7 * s;
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.restore();
       }
 
-      function getModeBadgeText() {
-        if (state.mode === "naughty-nice") {
-          return state.scanner.verdict || "NAUGHTY / NICE SCANNER";
+      function drawCartoonGrinch(targetCtx, w, h, s, ageSec, nowMs) {
+        const lungeT = Math.min(1, ageSec / 0.24);
+        const eased = 1 - Math.pow(1 - lungeT, 3) + Math.sin(lungeT * Math.PI) * 0.16;
+        const flashFade = Math.max(0, 1 - ageSec * 1.5);
+        const shakeDecay = Math.max(0.16, Math.exp(-ageSec * 2.0));
+        const jx = (Math.sin(nowMs * 0.13) * 14 + Math.cos(nowMs * 0.19) * 6) * s * shakeDecay;
+        const jy = (Math.cos(nowMs * 0.15) * 10 + Math.sin(nowMs * 0.21) * 5) * s * shakeDecay;
+
+        const zoom = 1.0 + eased * 0.34 + Math.sin(nowMs * 0.011) * 0.025;
+        const squash = 1 + Math.sin(lungeT * Math.PI) * 0.11;
+        const stretch = 2 - squash;
+
+        targetCtx.save();
+
+        // Crimson & emerald jumpscare screen flashes
+        const pulse = Math.sin(ageSec * 30);
+        if (ageSec < 0.9 && pulse > 0.12) {
+          targetCtx.fillStyle = pulse > 0.6
+            ? "rgba(220, 38, 38, " + (0.34 * flashFade).toFixed(3) + ")"
+            : "rgba(34, 197, 94, " + (0.22 * flashFade).toFixed(3) + ")";
+          targetCtx.fillRect(0, 0, w, h);
         }
-        if (state.mode === "snowball-tap") {
-          return "SNOWBALL HITS: " + state.snowballs.hits;
-        }
-        if (state.mode === "naughty-elf") {
-          return "ELF SCORE: " + state.elf.score;
-        }
-        if (state.mode === "snowglobe") {
-          return "SNOW GLOBE · " + Math.round(state.globe.storm * 100) + "%";
-        }
-        if (state.mode === "grinch") {
-          return state.grinch.scared ? "GRINCH JUMPSCARE" : "FESTIVE CHEER";
-        }
-        return "100% VERIFIED HUMAN";
+
+        targetCtx.translate(w * 0.5 + jx, h * 0.53 + jy);
+        targetCtx.scale(zoom * squash * s * 1.24, zoom * stretch * s * 1.24);
+        targetCtx.lineJoin = "round";
+        targetCtx.lineCap = "round";
+
+        // Bold cartoon red suit torso + white fur cuffs/collar/hem
+        targetCtx.fillStyle = "#c8221d";
+        targetCtx.strokeStyle = "#111612";
+        targetCtx.lineWidth = 4.6;
+        targetCtx.beginPath();
+        targetCtx.moveTo(-54, 34);
+        targetCtx.lineTo(-96, 62);
+        targetCtx.lineTo(-78, 82);
+        targetCtx.lineTo(-50, 68);
+        targetCtx.lineTo(-54, 114);
+        targetCtx.lineTo(54, 114);
+        targetCtx.lineTo(50, 68);
+        targetCtx.lineTo(78, 82);
+        targetCtx.lineTo(96, 62);
+        targetCtx.lineTo(54, 34);
+        targetCtx.closePath();
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        // Green hands peeking out of suit cuffs
+        targetCtx.fillStyle = "#84cc16";
+        targetCtx.lineWidth = 4.2;
+        targetCtx.beginPath();
+        targetCtx.arc(-84, 74, 12, 0, Math.PI * 2);
+        targetCtx.arc(84, 74, 12, 0, Math.PI * 2);
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        // Crisp white fur collar, cuffs, and bottom hem
+        targetCtx.fillStyle = "#ffffff";
+        targetCtx.lineWidth = 4.2;
+        roundBoxPath(targetCtx, -46, 26, 92, 16, 8);
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        roundBoxPath(targetCtx, -98, 56, 26, 24, 10);
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        roundBoxPath(targetCtx, 72, 56, 26, 24, 10);
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        roundBoxPath(targetCtx, -60, 106, 120, 18, 9);
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        // Bold spiky lime-green Grinch head & neck
+        targetCtx.fillStyle = "#84cc16";
+        targetCtx.strokeStyle = "#111612";
+        targetCtx.lineWidth = 4.6;
+        targetCtx.beginPath();
+        targetCtx.moveTo(-20, 28);
+        targetCtx.lineTo(-42, 10);
+        targetCtx.lineTo(-68, 6);
+        targetCtx.lineTo(-56, -4);
+        targetCtx.lineTo(-74, -10);
+        targetCtx.lineTo(-58, -20);
+        targetCtx.lineTo(-74, -28);
+        targetCtx.lineTo(-54, -38);
+        targetCtx.quadraticCurveTo(-48, -66, -14, -72);
+        targetCtx.quadraticCurveTo(16, -76, 44, -56);
+        targetCtx.lineTo(66, -44);
+        targetCtx.lineTo(52, -32);
+        targetCtx.lineTo(72, -22);
+        targetCtx.lineTo(54, -12);
+        targetCtx.lineTo(70, -2);
+        targetCtx.lineTo(44, 10);
+        targetCtx.lineTo(20, 28);
+        targetCtx.closePath();
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        // Olive-green nose
+        targetCtx.fillStyle = "#4d7c0f";
+        targetCtx.lineWidth = 3.6;
+        targetCtx.beginPath();
+        targetCtx.ellipse(0, -1, 11, 7.5, 0, 0, Math.PI * 2);
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        // Yellow-amber mischievous eyes + dark pupils + thick furrowed brows
+        [-22, 22].forEach(function (ex, idx) {
+          const sign = idx === 0 ? 1 : -1;
+          targetCtx.save();
+          targetCtx.translate(ex, -17);
+          targetCtx.rotate(sign * 0.24);
+
+          targetCtx.fillStyle = "#facc15";
+          targetCtx.strokeStyle = "#111612";
+          targetCtx.lineWidth = 3.4;
+          targetCtx.beginPath();
+          targetCtx.ellipse(0, 0, 14, 9.5, 0, 0, Math.PI * 2);
+          targetCtx.fill();
+          targetCtx.stroke();
+
+          targetCtx.fillStyle = "#dc2626";
+          targetCtx.beginPath();
+          targetCtx.arc(sign * 1.2, 0, 4.2, 0, Math.PI * 2);
+          targetCtx.fill();
+
+          targetCtx.fillStyle = "#111612";
+          targetCtx.beginPath();
+          targetCtx.arc(sign * 1.2, 0, 2.2, 0, Math.PI * 2);
+          targetCtx.fill();
+
+          targetCtx.restore();
+        });
+
+        targetCtx.strokeStyle = "#111612";
+        targetCtx.lineWidth = 4.6;
+        targetCtx.beginPath();
+        targetCtx.moveTo(-40, -32);
+        targetCtx.lineTo(-8, -22);
+        targetCtx.moveTo(40, -32);
+        targetCtx.lineTo(8, -22);
+        targetCtx.stroke();
+
+        // Iconic wide sneaky grin
+        targetCtx.strokeStyle = "#111612";
+        targetCtx.lineWidth = 4.2;
+        targetCtx.beginPath();
+        targetCtx.moveTo(-36, 8);
+        targetCtx.quadraticCurveTo(0, 26, 36, 8);
+        targetCtx.moveTo(-36, 8);
+        targetCtx.quadraticCurveTo(-24, 18, -14, 12);
+        targetCtx.moveTo(36, 8);
+        targetCtx.quadraticCurveTo(24, 18, 14, 12);
+        targetCtx.stroke();
+
+        // Red Santa hat leaning right with bold white brim & pom-pom
+        targetCtx.fillStyle = "#c8221d";
+        targetCtx.strokeStyle = "#111612";
+        targetCtx.lineWidth = 4.6;
+        targetCtx.beginPath();
+        targetCtx.moveTo(-52, -62);
+        targetCtx.quadraticCurveTo(-36, -124, 18, -118);
+        targetCtx.quadraticCurveTo(64, -112, 64, -68);
+        targetCtx.lineTo(44, -68);
+        targetCtx.quadraticCurveTo(42, -92, 12, -94);
+        targetCtx.quadraticCurveTo(-22, -96, -34, -62);
+        targetCtx.closePath();
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        roundBoxPath(targetCtx, -60, -68, 120, 18, 9);
+        targetCtx.fillStyle = "#ffffff";
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        targetCtx.beginPath();
+        targetCtx.arc(62, -60, 15, 0, Math.PI * 2);
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        targetCtx.restore();
       }
 
-      function drawOverlay(ctx, w, h, timeSec, nowMs) {
-        const s = w / 720;
-        ctx.save();
+      /* =======================================================================
+         8. Main Canvas Loop & PNG Snapshot Compositor
+         ======================================================================= */
+      function drawFrame(targetCtx, w, h, nowMs) {
+        const tSec = nowMs / 1000;
+        const s = w / 560;
 
-        if (state.mode === "naughty-nice") {
-          ctx.strokeStyle = "#1c7c4c";
-          ctx.lineWidth = 10 * s;
-          roundRect(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 22 * s);
-          ctx.stroke();
-
-          const beamY = state.scanner.scanning
-            ? state.scanner.beamYRatio * h
-            : h * 0.24;
-
-          ctx.save();
-          const beamGrad = ctx.createLinearGradient(0, beamY - 22 * s, 0, beamY + 22 * s);
-          beamGrad.addColorStop(0, "rgba(220, 38, 60, 0)");
-          beamGrad.addColorStop(0.5, "rgba(220, 38, 60, 0.74)");
-          beamGrad.addColorStop(1, "rgba(220, 38, 60, 0)");
-          ctx.fillStyle = beamGrad;
-          ctx.fillRect(20 * s, beamY - 22 * s, w - 40 * s, 44 * s);
-
-          ctx.strokeStyle = "#fad16b";
-          ctx.lineWidth = 3 * s;
-          ctx.beginPath();
-          ctx.moveTo(22 * s, beamY);
-          ctx.lineTo(w - 22 * s, beamY);
-          ctx.stroke();
-          ctx.restore();
-
-          if (state.scanner.verdict) {
-            const boxW = Math.min(w - 40 * s, 540 * s);
-            const boxH = 64 * s;
-            const boxX = (w - boxW) / 2;
-            const boxY = h * 0.14;
-            roundRect(ctx, boxX, boxY, boxW, boxH, 14 * s);
-            ctx.fillStyle = "rgba(16, 51, 39, 0.94)";
-            ctx.fill();
-            ctx.strokeStyle = "#fad16b";
-            ctx.lineWidth = 2.8 * s;
-            ctx.stroke();
-
-            ctx.fillStyle = "#fad16b";
-            ctx.font = "900 " + Math.round(11 * s) + "px sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText("SCANNER VERDICT LOCKED", w / 2, boxY + boxH * 0.34);
-
-            ctx.fillStyle = "#fcf6e8";
-            ctx.font = "bold " + Math.round(15 * s) + "px Georgia, serif";
-            ctx.fillText(state.scanner.verdict, w / 2, boxY + boxH * 0.7, boxW - 24 * s);
-          }
-        } else if (state.mode === "snowball-tap") {
-          ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = 9 * s;
-          roundRect(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 22 * s);
-          ctx.stroke();
-
-          state.snowballs.projectiles.forEach(function (pr) {
-            const rawP = Math.min(1, Math.max(0, (nowMs - pr.startMs) / pr.durationMs));
-            const p = easeOutCubic(rawP);
-            const arc = Math.sin(rawP * Math.PI) * 0.16;
-            const px = (pr.startX + (pr.targetX - pr.startX) * p) * w;
-            const py = (pr.startY + (pr.targetY - pr.startY) * p - arc) * h;
-            const rad = (19 - rawP * 4) * s;
-
-            // Motion trail
-            const trailRaw = Math.max(0, rawP - 0.15);
-            const trailP = easeOutCubic(trailRaw);
-            const trailArc = Math.sin(trailRaw * Math.PI) * 0.16;
-            const tx = (pr.startX + (pr.targetX - pr.startX) * trailP) * w;
-            const ty = (pr.startY + (pr.targetY - pr.startY) * trailP - trailArc) * h;
-            ctx.save();
-            ctx.globalAlpha = 0.42;
-            ctx.fillStyle = "#e0f2fe";
-            ctx.beginPath();
-            ctx.arc(tx, ty, rad * 0.72, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-
-            // Squash & stretch snowball
-            ctx.save();
-            ctx.translate(px, py);
-            const stretch = 1 + Math.sin(rawP * Math.PI) * 0.16;
-            ctx.scale(stretch, 1 / stretch);
-            ctx.fillStyle = "#ffffff";
-            ctx.strokeStyle = "#0284c7";
-            ctx.lineWidth = 2.5 * s;
-            ctx.beginPath();
-            ctx.arc(0, 0, rad, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.restore();
-          });
-
-          state.snowballs.splats.forEach(function (sp) {
-            const age = (nowMs - sp.bornMs) / 650;
-            const alpha = Math.max(0, 1 - age);
-            const sx = sp.xRatio * w;
-            const sy = sp.yRatio * h;
-            ctx.save();
-            ctx.globalAlpha = alpha;
-            ctx.fillStyle = "#f0f9ff";
-            ctx.beginPath();
-            ctx.arc(sx, sy, (16 + age * 28) * s, 0, Math.PI * 2);
-            ctx.fill();
-
-            for (let k = 0; k < 6; k++) {
-              const ang = (k / 6) * Math.PI * 2 + 0.3;
-              const dist = (18 + age * 36) * s;
-              ctx.beginPath();
-              ctx.arc(sx + Math.cos(ang) * dist, sy + Math.sin(ang) * dist, 5.5 * s, 0, Math.PI * 2);
-              ctx.fill();
-            }
-            ctx.restore();
-          });
-        } else if (state.mode === "naughty-elf") {
-          ctx.strokeStyle = "#1c7c4c";
-          ctx.lineWidth = 9 * s;
-          roundRect(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 22 * s);
-          ctx.stroke();
-
-          if (nowMs < state.elf.caughtAnimUntilMs) {
-            const catchP = 1 - (state.elf.caughtAnimUntilMs - nowMs) / 320;
-            const cbx = state.elf.caughtXRatio * w;
-            const cby = state.elf.caughtYRatio * h;
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, 1 - catchP);
-            ctx.strokeStyle = "#fad16b";
-            ctx.lineWidth = 4 * s;
-            ctx.beginPath();
-            ctx.arc(cbx, cby, (18 + catchP * 48) * s, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-          }
-
-          if (state.elf.visible) {
-            const ex = state.elf.xRatio * w;
-            const ey = state.elf.yRatio * h;
-            drawElfProp(ctx, ex, ey, 145 * s, timeSec, nowMs);
-          }
-
-          if (nowMs < state.elf.popUntilMs && state.elf.popMsg) {
-            ctx.fillStyle = "#fad16b";
-            ctx.strokeStyle = "#142820";
-            ctx.lineWidth = 2.5 * s;
-            const pw = 270 * s;
-            const ph = 36 * s;
-            const px = (w - pw) / 2;
-            const py = h * 0.13;
-            roundRect(ctx, px, py, pw, ph, 10 * s);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = "#142820";
-            ctx.font = "900 " + Math.round(12.5 * s) + "px sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(state.elf.popMsg, w / 2, py + ph / 2 + 0.5);
-          }
-        } else if (state.mode === "snowglobe") {
-          const cx = w * 0.5;
-          const cy = h * 0.45;
-          const r = Math.min(w, h * 0.78) * 0.42;
-          drawSnowGlobeScene(ctx, cx, cy, r, s, timeSec, nowMs);
-        } else if (state.mode === "grinch") {
-          if (!state.grinch.scared) {
-            ctx.strokeStyle = "#fad16b";
-            ctx.lineWidth = 9 * s;
-            roundRect(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 22 * s);
-            ctx.stroke();
-
-            const elapsed = Math.max(0, nowMs - state.grinch.cheerStartMs);
-            const pct = Math.min(100, Math.round((elapsed / state.grinch.scareDelayMs) * 100));
-
-            const cardW = Math.min(w - 44 * s, 460 * s);
-            const cardH = 58 * s;
-            const cardX = (w - cardW) / 2;
-            const cardY = h * 0.14;
-            roundRect(ctx, cardX, cardY, cardW, cardH, 13 * s);
-            ctx.fillStyle = "rgba(16, 51, 39, 0.94)";
-            ctx.fill();
-            ctx.strokeStyle = "#fad16b";
-            ctx.lineWidth = 2.5 * s;
-            ctx.stroke();
-
-            ctx.fillStyle = "#fad16b";
-            ctx.font = "900 " + Math.round(11 * s) + "px sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText("COZY HOLIDAY SPIRIT METER", w / 2, cardY + cardH * 0.34);
-
-            ctx.fillStyle = "#fcf6e8";
-            ctx.font = "bold " + Math.round(12 * s) + "px sans-serif";
-            ctx.fillText("Festive Cheer: " + pct + "% (Tap for instant surprise)", w / 2, cardY + cardH * 0.7);
-          } else {
-            const ageSec = Math.max(0, (nowMs - state.grinch.scareStartMs) / 1000);
-            const damp = Math.max(0, 1 - ageSec * 1.25);
-            const jx = Math.sin(nowMs * 0.095) * 22 * s * damp;
-            const jy = Math.cos(nowMs * 0.11) * 16 * s * damp;
-            const zoom = 1 + Math.max(0, 0.28 * Math.exp(-ageSec * 4.5)) + Math.sin(ageSec * 10) * 0.03;
-
-            ctx.save();
-            ctx.translate(jx, jy);
-
-            ctx.fillStyle = ageSec < 0.35 ? "rgba(220, 38, 60, 0.36)" : "rgba(126, 200, 45, 0.18)";
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.strokeStyle = "#ef4444";
-            ctx.lineWidth = 11 * s;
-            roundRect(ctx, 10 * s, 10 * s, w - 20 * s, h - 20 * s, 22 * s);
-            ctx.stroke();
-
-            drawGrinchProp(
-              ctx,
-              w * 0.5,
-              h * 0.42,
-              275 * s,
-              Math.sin(nowMs * 0.03) * 0.05 * (0.25 + damp),
-              zoom
-            );
-
-            const alertW = Math.min(w - 40 * s, 450 * s);
-            const alertH = 48 * s;
-            const alertX = (w - alertW) / 2;
-            const alertY = h * 0.13;
-            roundRect(ctx, alertX, alertY, alertW, alertH, 12 * s);
-            ctx.fillStyle = "rgba(153, 27, 27, 0.96)";
-            ctx.fill();
-            ctx.strokeStyle = "#bef264";
-            ctx.lineWidth = 2.8 * s;
-            ctx.stroke();
-
-            ctx.fillStyle = "#bef264";
-            ctx.font = "900 " + Math.round(13.5 * s) + "px sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText("GRINCH JUMPSCARE! CHEER HIJACKED!", w / 2, alertY + alertH / 2 + 0.5);
-
-            ctx.restore();
-          }
-        } else if (state.mode === "ultimate") {
-          const goldGrad = ctx.createLinearGradient(0, 0, w, h);
-          goldGrad.addColorStop(0, "#fad16b");
-          goldGrad.addColorStop(0.5, "#d97706");
-          goldGrad.addColorStop(1, "#fad16b");
-          ctx.strokeStyle = goldGrad;
-          ctx.lineWidth = 14 * s;
-          roundRect(ctx, 10 * s, 10 * s, w - 20 * s, h - 20 * s, 24 * s);
-          ctx.stroke();
-
-          for (let sn = 0; sn < 28; sn++) {
-            const fx = ((sn * 73 + Math.sin(timeSec * 1.5 + sn) * 18) % (w - 32 * s)) + 16 * s;
-            const fy = ((sn * 59 + timeSec * (36 + (sn % 4) * 11)) % (h - 140 * s)) + 24 * s;
-            ctx.fillStyle = "rgba(250, 209, 107, 0.85)";
-            ctx.beginPath();
-            ctx.arc(fx, fy, (3.2 + (sn % 3) * 1.4) * s, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          const sealR = 40 * s;
-          const sealX = w - 68 * s;
-          const sealY = h * 0.2;
-          ctx.fillStyle = "#fad16b";
-          ctx.strokeStyle = "#92400e";
-          ctx.lineWidth = 3 * s;
-          ctx.beginPath();
-          ctx.arc(sealX, sealY, sealR, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = "#142820";
-          ctx.font = "900 " + Math.round(10 * s) + "px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("100%", sealX, sealY - 8 * s);
-          ctx.fillText("VERIFIED", sealX, sealY + 5 * s);
-        }
-
-        // Footer stamp included in preview & PNG export
-        const footH = 72 * s;
-        const footW = w - 28 * s;
-        const footX = 14 * s;
-        const footY = h - footH - 14 * s;
-        roundRect(ctx, footX, footY, footW, footH, 14 * s);
-        ctx.fillStyle = "rgba(16, 51, 39, 0.94)";
-        ctx.fill();
-        ctx.strokeStyle = "#fad16b";
-        ctx.lineWidth = 2 * s;
-        ctx.stroke();
-
-        ctx.textAlign = "left";
-        ctx.textBaseline = "middle";
-        ctx.fillStyle = "#fcf6e8";
-        ctx.font = "bold " + Math.round(15 * s) + "px Georgia, serif";
-        ctx.fillText("Kozan Christmas Party", footX + 16 * s, footY + footH * 0.36);
-
-        ctx.fillStyle = "rgba(252, 246, 232, 0.8)";
-        ctx.font = Math.round(11.5 * s) + "px sans-serif";
-        ctx.fillText(DATE_LABEL, footX + 16 * s, footY + footH * 0.7);
-
-        const badgeText = getModeBadgeText();
-        ctx.font = "900 " + Math.round(10.5 * s) + "px sans-serif";
-        const maxBadgeW = footW * 0.52;
-        const badgeW = Math.min(maxBadgeW, ctx.measureText(badgeText).width + 20 * s);
-        const badgeH = 30 * s;
-        const badgeX = footX + footW - badgeW - 12 * s;
-        const badgeY = footY + (footH - badgeH) / 2;
-
-        roundRect(ctx, badgeX, badgeY, badgeW, badgeH, 999);
-        ctx.fillStyle = "#fad16b";
-        ctx.fill();
-        ctx.fillStyle = "#142820";
-        ctx.textAlign = "center";
-        ctx.fillText(badgeText, badgeX + badgeW / 2, badgeY + badgeH / 2 + 0.5, badgeW - 12 * s);
-
-        ctx.restore();
-      }
-
-      function renderFrame(nowMs) {
         try {
-          stepSimulation(nowMs);
-          if (dom.boothCanvas) {
-            const ctx = dom.boothCanvas.getContext("2d");
-            if (ctx) {
-              const w = dom.boothCanvas.width;
-              const h = dom.boothCanvas.height;
-              const tSec = nowMs / 1000;
-              drawBackgroundFeed(ctx, w, h, tSec);
-              drawOverlay(ctx, w, h, tSec, nowMs);
+          if (state.mode === "naughty-nice" && state.scanner.scanning) {
+            if (nowMs - state.scanner.startMs >= state.scanner.durationMs) {
+              state.scanner.scanning = false;
+              state.scanner.verdict = VERDICTS[Math.floor(Math.random() * VERDICTS.length)];
+              renderActionGrid();
+              refreshStateBadge();
             }
+          }
+
+          if (state.mode === "naughty-elf") {
+            if (nowMs - state.elf.spawnMs >= state.elf.lifeMs) {
+              relocateElf(nowMs);
+            }
+          }
+
+          if (nowMs > state.globe.shakeUntilMs && state.globe.storm > 0.14) {
+            state.globe.storm = Math.max(0.14, state.globe.storm - 0.0035);
+          }
+
+          if (state.mode === "snowglobe") {
+            drawSnowGlobe(targetCtx, w, h, s, tSec, nowMs);
+          } else {
+            drawCameraFeed(targetCtx, w, h, tSec);
+          }
+
+          if (state.mode === "naughty-nice") {
+            if (state.scanner.scanning) {
+              const frac = ((nowMs - state.scanner.startMs) % 480) / 480;
+              const beamY = h * (0.18 + frac * 0.62);
+              targetCtx.save();
+              targetCtx.strokeStyle = "#ffe28c";
+              targetCtx.lineWidth = 4 * s;
+              targetCtx.beginPath();
+              targetCtx.moveTo(24 * s, beamY);
+              targetCtx.lineTo(w - 24 * s, beamY);
+              targetCtx.stroke();
+
+              targetCtx.fillStyle = "rgba(255, 226, 140, 0.2)";
+              targetCtx.fillRect(24 * s, beamY - 12 * s, w - 48 * s, 24 * s);
+              targetCtx.restore();
+            } else if (state.scanner.verdict) {
+              const boxW = Math.min(w - 36 * s, 450 * s);
+              const boxH = 54 * s;
+              const bx = (w - boxW) / 2;
+              const by = h * 0.15;
+              const isNice = state.scanner.verdict.kind === "nice";
+
+              targetCtx.save();
+              roundBoxPath(targetCtx, bx, by, boxW, boxH, 13 * s);
+              targetCtx.fillStyle = isNice ? "rgba(20, 83, 45, 0.94)" : "rgba(127, 29, 29, 0.94)";
+              targetCtx.fill();
+              targetCtx.strokeStyle = "#ffe28c";
+              targetCtx.lineWidth = 2.5 * s;
+              targetCtx.stroke();
+
+              targetCtx.fillStyle = "#ffe28c";
+              targetCtx.font = "900 " + Math.max(12, Math.round(13.5 * s)) + "px sans-serif";
+              targetCtx.textAlign = "center";
+              targetCtx.textBaseline = "middle";
+              targetCtx.fillText(state.scanner.verdict.text, w * 0.5, by + boxH * 0.52);
+              targetCtx.restore();
+            }
+          } else if (state.mode === "snowball-tap") {
+            const activeBalls = [];
+            state.snowball.balls.forEach(function (ball) {
+              const t = (nowMs - ball.startMs) / ball.durationMs;
+              if (t < 1) {
+                const eased = 1 - Math.pow(1 - t, 2);
+                const lift = Math.sin(t * Math.PI) * 74 * s;
+                const x = (ball.startX + (ball.targetX - ball.startX) * eased) * w;
+                const y = (ball.startY + (ball.targetY - ball.startY) * eased) * h - lift;
+                const squash = 1 + Math.sin(t * Math.PI) * 0.18;
+                const rad = (18 - t * 6) * s;
+
+                const pt = Math.max(0, t - 0.14);
+                const pe = 1 - Math.pow(1 - pt, 2);
+                const px = (ball.startX + (ball.targetX - ball.startX) * pe) * w;
+                const py = (ball.startY + (ball.targetY - ball.startY) * pe) * h - Math.sin(pt * Math.PI) * 74 * s;
+
+                targetCtx.save();
+                targetCtx.fillStyle = "rgba(255, 255, 255, 0.45)";
+                targetCtx.beginPath();
+                targetCtx.arc(px, py, Math.max(4, rad * 0.72), 0, Math.PI * 2);
+                targetCtx.fill();
+
+                targetCtx.translate(x, y);
+                targetCtx.scale(squash, 2 - squash);
+                targetCtx.fillStyle = "#ffffff";
+                targetCtx.strokeStyle = "#93c5fd";
+                targetCtx.lineWidth = 2 * s;
+                targetCtx.beginPath();
+                targetCtx.arc(0, 0, Math.max(5, rad), 0, Math.PI * 2);
+                targetCtx.fill();
+                targetCtx.stroke();
+                targetCtx.restore();
+
+                activeBalls.push(ball);
+              } else {
+                state.snowball.hits += 1;
+                state.snowball.splats.push({
+                  x: ball.targetX * w,
+                  y: ball.targetY * h,
+                  startMs: nowMs
+                });
+                refreshStateBadge();
+              }
+            });
+            state.snowball.balls = activeBalls;
+
+            const activeSplats = [];
+            state.snowball.splats.forEach(function (sp) {
+              const age = (nowMs - sp.startMs) / 420;
+              if (age < 1) {
+                targetCtx.save();
+                targetCtx.globalAlpha = 1 - age;
+                targetCtx.fillStyle = "#ffffff";
+                for (let k = 0; k < 6; k++) {
+                  const ang = (k / 6) * Math.PI * 2 + age;
+                  const dist = (10 + age * 28) * s;
+                  targetCtx.beginPath();
+                  targetCtx.arc(sp.x + Math.cos(ang) * dist, sp.y + Math.sin(ang) * dist, (6 - age * 4) * s, 0, Math.PI * 2);
+                  targetCtx.fill();
+                }
+                targetCtx.restore();
+                activeSplats.push(sp);
+              }
+            });
+            state.snowball.splats = activeSplats;
+          } else if (state.mode === "naughty-elf") {
+            drawElfSprite(targetCtx, state.elf.xNorm * w, state.elf.yNorm * h, s, nowMs);
+
+            const activeRings = [];
+            state.elf.rings.forEach(function (rg) {
+              const age = (nowMs - rg.startMs) / 380;
+              if (age < 1) {
+                targetCtx.save();
+                targetCtx.globalAlpha = 1 - age;
+                targetCtx.strokeStyle = "#ffe28c";
+                targetCtx.lineWidth = 3 * s;
+                targetCtx.beginPath();
+                targetCtx.arc(rg.xNorm * w, rg.yNorm * h, (14 + age * 36) * s, 0, Math.PI * 2);
+                targetCtx.stroke();
+                targetCtx.restore();
+                activeRings.push(rg);
+              }
+            });
+            state.elf.rings = activeRings;
+          } else if (state.mode === "grinch") {
+            if (!state.grinch.jumpscare) {
+              const spiritPct = Math.min(100, 25 + state.grinch.cheerCount * 25);
+              const bw = Math.min(w - 36 * s, 440 * s);
+              const bh = 48 * s;
+              const bx = (w - bw) / 2;
+              const by = h * 0.14;
+
+              targetCtx.save();
+              roundBoxPath(targetCtx, bx, by, bw, bh, 12 * s);
+              targetCtx.fillStyle = "rgba(22, 77, 54, 0.92)";
+              targetCtx.fill();
+              targetCtx.strokeStyle = "#ffe28c";
+              targetCtx.lineWidth = 2.2 * s;
+              targetCtx.stroke();
+
+              targetCtx.fillStyle = "#ffe28c";
+              targetCtx.font = "800 " + Math.max(11, Math.round(13 * s)) + "px sans-serif";
+              targetCtx.textAlign = "center";
+              targetCtx.textBaseline = "middle";
+              targetCtx.fillText("HOLIDAY SPIRIT METER · " + spiritPct + "%", w * 0.5, by + bh * 0.52);
+              targetCtx.restore();
+
+              drawCarolersScene(targetCtx, w, h, s, tSec, nowMs);
+            } else {
+              const ageSec = Math.max(0, (nowMs - state.grinch.scareStartMs) / 1000);
+              const bw = Math.min(w - 36 * s, 460 * s);
+              const bh = 46 * s;
+              const bx = (w - bw) / 2;
+              const by = h * 0.13;
+
+              drawCartoonGrinch(targetCtx, w, h, s, ageSec, nowMs);
+
+              targetCtx.save();
+              roundBoxPath(targetCtx, bx, by, bw, bh, 11 * s);
+              targetCtx.fillStyle = "rgba(153, 27, 27, 0.95)";
+              targetCtx.fill();
+              targetCtx.strokeStyle = "#ffe28c";
+              targetCtx.lineWidth = 2.2 * s;
+              targetCtx.stroke();
+
+              targetCtx.fillStyle = "#ffe28c";
+              targetCtx.font = "900 " + Math.max(10.5, Math.round(12.5 * s)) + "px sans-serif";
+              targetCtx.textAlign = "center";
+              targetCtx.textBaseline = "middle";
+              targetCtx.fillText("GRINCH JUMPSCARE! CHEER HIJACKED!", w * 0.5, by + bh * 0.52);
+              targetCtx.restore();
+            }
+          } else if (state.mode === "ultimate") {
+            targetCtx.save();
+            targetCtx.strokeStyle = "#ffe28c";
+            targetCtx.lineWidth = 8 * s;
+            roundBoxPath(targetCtx, 10 * s, 10 * s, w - 20 * s, h - 20 * s, 18 * s);
+            targetCtx.stroke();
+
+            targetCtx.fillStyle = "rgba(140, 18, 14, 0.92)";
+            roundBoxPath(targetCtx, w * 0.16, h * 0.14, w * 0.68, 46 * s, 12 * s);
+            targetCtx.fill();
+
+            targetCtx.fillStyle = "#ffe28c";
+            targetCtx.font = "900 " + Math.max(12, Math.round(14 * s)) + "px sans-serif";
+            targetCtx.textAlign = "center";
+            targetCtx.textBaseline = "middle";
+            targetCtx.fillText("100% VERIFIED HUMAN!", w * 0.5, h * 0.14 + 23 * s);
+            targetCtx.restore();
+          }
+        } catch (_modeErr) {
+          // Per-mode error boundary keeps stamp and loop intact
+        }
+
+        // Bottom Party Stamp
+        const stampH = Math.max(54, Math.round(62 * s));
+        const stampY = h - stampH;
+        targetCtx.save();
+        targetCtx.fillStyle = "rgba(10, 29, 21, 0.92)";
+        targetCtx.fillRect(0, stampY, w, stampH);
+
+        targetCtx.strokeStyle = "rgba(255, 226, 140, 0.58)";
+        targetCtx.lineWidth = 2 * s;
+        targetCtx.beginPath();
+        targetCtx.moveTo(0, stampY);
+        targetCtx.lineTo(w, stampY);
+        targetCtx.stroke();
+
+        targetCtx.fillStyle = "#fcf5e3";
+        targetCtx.font = "900 " + Math.max(12, Math.round(14 * s)) + "px sans-serif";
+        targetCtx.textAlign = "left";
+        targetCtx.textBaseline = "middle";
+        targetCtx.fillText("Kozan Christmas Party", 14 * s, stampY + stampH * 0.36);
+
+        targetCtx.fillStyle = "#d1fae5";
+        targetCtx.font = "600 " + Math.max(10, Math.round(11 * s)) + "px sans-serif";
+        targetCtx.fillText("Dec 5, 2026", 14 * s, stampY + stampH * 0.72);
+
+        const badgeW = Math.min(w * 0.38, 158 * s);
+        const badgeH = Math.max(24, Math.round(28 * s));
+        const badgeX = w - badgeW - 14 * s;
+        const badgeY = stampY + (stampH - badgeH) / 2;
+        roundBoxPath(targetCtx, badgeX, badgeY, badgeW, badgeH, 7 * s);
+        targetCtx.fillStyle = "#ffe28c";
+        targetCtx.fill();
+
+        const rightLabel = state.mode === "grinch" && state.grinch.jumpscare
+          ? "GRINCH JUMPSCARE"
+          : "HUMAN VERIFIED";
+
+        targetCtx.fillStyle = "#10241b";
+        targetCtx.font = "900 " + Math.max(9, Math.round(10 * s)) + "px sans-serif";
+        targetCtx.textAlign = "center";
+        targetCtx.fillText(rightLabel, badgeX + badgeW * 0.5, badgeY + badgeH * 0.53);
+        targetCtx.restore();
+      }
+
+      function syncCanvasSize() {
+        if (!ui.photoCanvas || !ui.canvasStage) return;
+        const rect = ui.canvasStage.getBoundingClientRect();
+        const width = Math.max(240, Math.round(rect.width || 360));
+        const height = Math.max(300, Math.round(rect.height || 480));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.round(width * dpr);
+        const h = Math.round(height * dpr);
+        if (ui.photoCanvas.width !== w || ui.photoCanvas.height !== h) {
+          ui.photoCanvas.width = w;
+          ui.photoCanvas.height = h;
+        }
+      }
+
+      function rafLoop(nowMs) {
+        try {
+          syncCanvasSize();
+          if (ctx && ui.photoCanvas) {
+            drawFrame(ctx, ui.photoCanvas.width, ui.photoCanvas.height, nowMs || performance.now());
           }
         } catch (_err) {
-          // Keep animation loop running without stalling
+          // Guard loop against transient errors
         }
-        window.requestAnimationFrame(renderFrame);
+        window.requestAnimationFrame(rafLoop);
       }
 
-      function snapPhoto() {
-        if (!dom.exportCanvas) return;
+      function savePhotoPng() {
         try {
-          const ctx = dom.exportCanvas.getContext("2d");
-          if (!ctx) return;
-          const nowMs = performance.now();
-          const w = dom.exportCanvas.width;
-          const h = dom.exportCanvas.height;
+          const outCanvas = document.createElement("canvas");
+          outCanvas.width = 900;
+          outCanvas.height = 1200;
+          const outCtx = outCanvas.getContext("2d");
+          if (!outCtx) return;
 
-          ctx.clearRect(0, 0, w, h);
-          drawBackgroundFeed(ctx, w, h, nowMs / 1000);
-          drawOverlay(ctx, w, h, nowMs / 1000, nowMs);
+          drawFrame(outCtx, outCanvas.width, outCanvas.height, performance.now());
+          const url = outCanvas.toDataURL("image/png");
 
-          state.exportUrl = null;
-          state.exportBlob = null;
-          try {
-            state.exportUrl = dom.exportCanvas.toDataURL("image/png");
-            if (dom.snapshotImg) dom.snapshotImg.src = state.exportUrl;
-          } catch (_e) {}
-
-          if (typeof dom.exportCanvas.toBlob === "function") {
-            dom.exportCanvas.toBlob(function (blob) {
-              state.exportBlob = blob;
-            }, "image/png");
+          if (ui.previewImage) {
+            ui.previewImage.src = url;
           }
-
-          if (dom.saveNote) {
-            dom.saveNote.classList.remove("hidden");
-            dom.saveNote.textContent = "Snapshot captured — ready to save as " + EXPORT_FILENAME;
+          if (ui.downloadPhotoLink) {
+            ui.downloadPhotoLink.href = url;
+            ui.downloadPhotoLink.download = "kozan_christmas_2026.png";
           }
-          if (dom.photoModal) {
-            dom.photoModal.classList.remove("hidden");
+          if (ui.previewDrawer) {
+            ui.previewDrawer.classList.add("open");
           }
+          showMessage("Saved snapshot: kozan_christmas_2026.png");
         } catch (_err) {
-          // Safe fallback
+          showMessage("Could not export PNG in this browser context.");
         }
       }
 
-      function downloadPng() {
-        const href =
-          state.exportBlob && typeof URL !== "undefined" && typeof URL.createObjectURL === "function"
-            ? URL.createObjectURL(state.exportBlob)
-            : state.exportUrl;
-        if (!href) return;
-
-        let ok = false;
-        try {
-          const a = document.createElement("a");
-          a.href = href;
-          a.download = EXPORT_FILENAME;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          ok = true;
-        } catch (_e) {
-          ok = false;
-        }
-
-        if (state.exportBlob && href.startsWith("blob:")) {
-          window.setTimeout(function () {
-            try {
-              URL.revokeObjectURL(href);
-            } catch (_e) {}
-          }, 2000);
-        }
-
-        if (dom.saveNote) {
-          dom.saveNote.classList.remove("hidden");
-          dom.saveNote.textContent = ok
-            ? "Saved " + EXPORT_FILENAME + "!"
-            : "Press and hold the photo above to save " + EXPORT_FILENAME + ".";
-        }
-      }
-
-      function closeModal() {
-        if (dom.photoModal) dom.photoModal.classList.add("hidden");
-      }
-
-      function handleCanvasTap(ev) {
-        if (!dom.boothCanvas) return;
-        const rect = dom.boothCanvas.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const xRatio = Math.max(0.1, Math.min(0.9, (ev.clientX - rect.left) / rect.width));
-        const yRatio = Math.max(0.1, Math.min(0.9, (ev.clientY - rect.top) / rect.height));
-        const now = performance.now();
-
-        if (state.mode === "snowball-tap") {
-          throwSnowballTo(xRatio, yRatio, now);
-        } else if (state.mode === "naughty-elf") {
-          if (state.elf.visible && state.elf.secondsLeft > 0) {
-            const dist = Math.hypot(xRatio - state.elf.xRatio, yRatio - state.elf.yRatio);
-            if (dist <= 0.18) {
-              state.elf.score += 1;
-              state.elf.combo += 1;
-              state.elf.caughtXRatio = state.elf.xRatio;
-              state.elf.caughtYRatio = state.elf.yRatio;
-              state.elf.caughtAnimUntilMs = now + 320;
-              state.elf.popMsg =
-                state.elf.combo > 1
-                  ? "Elf caught! (" + state.elf.score + " · " + state.elf.combo + "x)"
-                  : "Elf caught! (" + state.elf.score + ")";
-              state.elf.popUntilMs = now + 950;
-              playSound("catch");
-              hopElf(now);
-              updateHudChip();
-            }
-          }
-        } else if (state.mode === "snowglobe") {
-          shakeGlobe(0.55);
-        } else if (state.mode === "grinch") {
-          if (!state.grinch.scared) {
-            triggerGrinchScare(now);
-          } else {
-            playSound("scare");
-            state.grinch.scareStartMs = now;
-          }
-        }
-      }
-
+      /* =======================================================================
+         9. Event Bindings & Boot Sequence
+         ======================================================================= */
       function bindEvents() {
-        if (dom.flipCamBtn) {
-          dom.flipCamBtn.addEventListener("click", function () {
+        if (ui.photoCanvas) {
+          ui.photoCanvas.addEventListener("pointerdown", function (ev) {
+            ev.preventDefault();
+            handleStagePointer(ev.clientX, ev.clientY);
+          });
+        }
+
+        if (ui.flipCamBtn) {
+          ui.flipCamBtn.addEventListener("click", function () {
             state.facingMode = state.facingMode === "user" ? "environment" : "user";
-            enableCamera(true);
+            startCamera();
           });
         }
 
-        if (dom.enableCamBtn) {
-          dom.enableCamBtn.addEventListener("click", function () {
-            enableCamera(true);
+        if (ui.restartCamBtn) {
+          ui.restartCamBtn.addEventListener("click", function () {
+            startCamera();
           });
         }
 
-        if (dom.snapBtn) {
-          dom.snapBtn.addEventListener("click", snapPhoto);
+        if (ui.exportPhotoBtn) {
+          ui.exportPhotoBtn.addEventListener("click", savePhotoPng);
         }
 
-        if (dom.boothCanvas) {
-          dom.boothCanvas.addEventListener("click", handleCanvasTap);
-        }
-
-        if (dom.closeModalBtn) {
-          dom.closeModalBtn.addEventListener("click", closeModal);
-        }
-
-        if (dom.keepShootingBtn) {
-          dom.keepShootingBtn.addEventListener("click", closeModal);
-        }
-
-        if (dom.savePngBtn) {
-          dom.savePngBtn.addEventListener("click", downloadPng);
-        }
-
-        if (dom.photoModal) {
-          dom.photoModal.addEventListener("click", function (ev) {
-            if (ev.target === dom.photoModal) closeModal();
+        if (ui.closePreviewBtn && ui.previewDrawer) {
+          ui.closePreviewBtn.addEventListener("click", function () {
+            ui.previewDrawer.classList.remove("open");
           });
         }
+
+        if (ui.resetAllBtn) {
+          ui.resetAllBtn.addEventListener("click", function () {
+            state.verified = [];
+            saveVerifiedList([]);
+            if (state.mode === "ultimate") {
+              selectMode("naughty-nice");
+            } else {
+              refreshProgressBadge();
+              renderModeBar();
+            }
+            showMessage("Verification progress reset.");
+          });
+        }
+
+        window.addEventListener("resize", syncCanvasSize);
 
         window.addEventListener("devicemotion", function (ev) {
           if (state.mode !== "snowglobe") return;
-          const acc = ev.accelerationIncludingGravity;
+          const acc = ev.accelerationIncludingGravity || ev.acceleration;
           if (!acc) return;
-          const mag = Math.hypot(acc.x || 0, acc.y || 0, acc.z || 0);
           const now = performance.now();
-          if (mag > 22 && now - state.globe.lastMotionMs > 350) {
+          if (now - state.globe.lastMotionMs < 220) return;
+          const total = Math.hypot(acc.x || 0, acc.y || 0, acc.z || 0);
+          if (total > 21) {
             state.globe.lastMotionMs = now;
-            shakeGlobe(0.65);
-          }
-        });
-
-        window.addEventListener("pagehide", function () {
-          if (state.stream) {
-            state.stream.getTracks().forEach(function (t) {
-              try {
-                t.stop();
-              } catch (_e) {}
-            });
+            triggerGlobeShake(0.82);
           }
         });
       }
 
-      function init() {
+      function initApp() {
         try {
-          if (dom.logoSlot) dom.logoSlot.innerHTML = getIconHtml("wreath");
-          if (dom.snapIconSlot) dom.snapIconSlot.innerHTML = getIconHtml("camera");
+          if (state.mode === "ultimate" && !bonusUnlocked()) {
+            state.mode = "naughty-nice";
+          }
+          markVerified(state.mode);
 
-          initGlobeParticles();
-          state.visited = loadVisited();
-          const initial = parseInitialMode();
-          state.mode = initial;
+          const initial = MODE_INFO[state.mode] || MODE_INFO["naughty-nice"];
+          if (ui.modeTitle) ui.modeTitle.textContent = initial.title;
+          if (ui.modeDesc) ui.modeDesc.textContent = initial.desc;
 
-          if (KIT_MODES.indexOf(initial) !== -1) {
-            state.visited[initial] = true;
-            saveVisited();
+          if (state.mode === "naughty-elf") {
+            relocateElf(performance.now());
+          } else if (state.mode === "grinch") {
+            resetCheerPhase(performance.now());
           }
 
-          const now = performance.now();
-          if (initial === "naughty-elf") {
-            hopElf(now);
-          } else if (initial === "snowglobe") {
-            shakeGlobe(0.45);
-          } else if (initial === "grinch") {
-            resetGrinchCheer(now);
-          }
-
-          renderChrome();
+          refreshProgressBadge();
+          renderModeBar();
+          renderActionGrid();
+          refreshStateBadge();
           bindEvents();
-          window.requestAnimationFrame(renderFrame);
+          startCamera();
+          window.requestAnimationFrame(rafLoop);
         } catch (_err) {
-          // Safe guard so preview never stalls
+          window.requestAnimationFrame(rafLoop);
         }
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
+        document.addEventListener("DOMContentLoaded", initApp);
       } else {
-        init();
+        initApp();
       }
     })();
   </script>
