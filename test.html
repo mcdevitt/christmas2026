@@ -3,284 +3,317 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Complex Canvas + CSS Graphics</title>
+  <title>Interactive Lab Equipment Diagram</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #050811;
+    body {
+      min-height: 100vh;
+      background: #0b101b;
+      color: #e2e8f0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #f8fafc;
-    }
-
-    canvas#scene {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .hud {
-      position: relative;
-      z-index: 1;
-      min-height: 100%;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       padding: 1.5rem;
-      pointer-events: none;
+      gap: 1.25rem;
     }
 
-    .panel {
-      pointer-events: auto;
-      max-width: 460px;
+    header {
+      max-width: 960px;
       width: 100%;
-      padding: 1.75rem;
-      border-radius: 20px;
-      background: rgba(10, 16, 32, 0.52);
-      border: 1px solid rgba(125, 211, 252, 0.25);
-      backdrop-filter: blur(14px);
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-        0 25px 60px rgba(0, 0, 0, 0.65),
-        0 0 50px rgba(56, 189, 248, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
     }
 
-    .tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(125, 211, 252, 0.3);
-      padding: 0.28rem 0.65rem;
+    h1 { font-size: 1.35rem; color: #f8fafc; }
+    .hint { font-size: 0.9rem; color: #94a3b8; }
+
+    .diagram-stage {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      background: #181c22;
+    }
+
+    .diagram-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
       border-radius: 999px;
-      margin-bottom: 0.9rem;
-    }
-
-    h1 {
-      font-size: 1.65rem;
-      line-height: 1.2;
-      margin-bottom: 0.65rem;
-      background: linear-gradient(90deg, #ffffff, #7dd3fc, #c084fc);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    p {
-      font-size: 0.95rem;
-      line-height: 1.55;
-      color: #cbd5e1;
-      margin-bottom: 1.25rem;
-    }
-
-    button {
+      border: 2px solid #ffffff;
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
       cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      padding: 0.65rem 1.1rem;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #041322;
-      background: linear-gradient(135deg, #38bdf8, #a855f7);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.35);
+    .hotspot:hover,
+    .hotspot.active {
+      background: #38bdf8;
+      color: #082f49;
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    .info-bar {
+      max-width: 960px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+    }
+
+    .info-bar h2 {
+      font-size: 1.05rem;
+      color: #7dd3fc;
+      margin-bottom: 0.35rem;
+    }
+
+    .info-bar p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
-  <canvas id="scene"></canvas>
+  <header>
+    <h1>Benchtop Kit Diagram (GitHub Pages)</h1>
+    <span class="hint">Click a numbered pin to inspect each item</span>
+  </header>
 
-  <div class="hud">
-    <div class="panel">
-      <span class="tag">Canvas + CSS + JS</span>
-      <h1>Dynamic Visual Scene</h1>
-      <p>
-        Move your cursor or drag to pull nearby nodes and shift the light waves. Click below to burst a new wave of particles.
-      </p>
-      <button id="burstBtn" type="button">Trigger Particle Burst</button>
-    </div>
+  <div class="diagram-stage">
+    <svg viewBox="0 0 1000 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab bench tray and tube rack diagram">
+      <defs>
+        <linearGradient id="benchGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#222730" />
+          <stop offset="100%" stop-color="#14181f" />
+        </linearGradient>
+        <linearGradient id="rackBlue" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2563eb" />
+          <stop offset="100%" stop-color="#1d4ed8" />
+        </linearGradient>
+        <linearGradient id="trayBeige" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f3e5ab" />
+          <stop offset="100%" stop-color="#d8c384" />
+        </linearGradient>
+        <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.45" />
+        </filter>
+      </defs>
+
+      <!-- Lab bench surface -->
+      <rect width="1000" height="720" fill="url(#benchGrad)" />
+      <line x1="415" y1="0" x2="415" y2="720" stroke="#0d1015" stroke-width="4" />
+
+      <!-- Stepped blue rack on left -->
+      <g filter="url(#softShadow)">
+        <!-- Top tier (large wells) -->
+        <rect x="52" y="105" width="295" height="175" rx="14" fill="url(#rackBlue)" stroke="#60a5fa" stroke-width="1.5" />
+        <!-- Middle tier -->
+        <rect x="44" y="280" width="311" height="175" rx="14" fill="#1e40af" stroke="#60a5fa" stroke-width="1.5" />
+        <!-- Bottom tier -->
+        <rect x="36" y="455" width="327" height="155" rx="14" fill="#172554" stroke="#60a5fa" stroke-width="1.5" />
+      </g>
+
+      <!-- Rack wells generated cleanly -->
+      <g id="rackWells"></g>
+
+      <!-- Beige holding tray on right -->
+      <g filter="url(#softShadow)">
+        <rect x="445" y="45" width="510" height="630" rx="34" fill="url(#trayBeige)" stroke="#fef08a" stroke-opacity="0.45" stroke-width="2" />
+        <rect x="472" y="72" width="456" height="576" rx="22" fill="#e6d398" stroke="#b8a262" stroke-width="2" />
+      </g>
+
+      <!-- Pipette tip box -->
+      <g transform="translate(515, 95)" filter="url(#softShadow)">
+        <rect width="265" height="155" rx="10" fill="#e2e8f0" fill-opacity="0.88" stroke="#94a3b8" stroke-width="2" />
+        <rect x="14" y="14" width="237" height="44" rx="5" fill="#ffffff" />
+        <text x="132" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">fisherbrand</text>
+        <text x="132" y="50" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">SureOne Tip Rack</text>
+        <g id="tipGrid" transform="translate(18, 66)"></g>
+      </g>
+
+      <!-- Two yellow-cap reagent jars -->
+      <g transform="translate(520, 275)" filter="url(#softShadow)">
+        <rect x="8" y="45" width="112" height="115" rx="12" fill="#cbd5e1" fill-opacity="0.75" stroke="#94a3b8" stroke-width="2" />
+        <ellipse cx="64" cy="95" rx="44" ry="26" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5" />
+        <rect x="0" y="0" width="128" height="48" rx="10" fill="#facc15" stroke="#eab308" stroke-width="2" />
+        <text x="64" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Close After</text>
+        <text x="64" y="35" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Each Use</text>
+      </g>
+
+      <g transform="translate(668, 275)" filter="url(#softShadow)">
+        <rect x="8" y="45" width="112" height="115" rx="12" fill="#e2e8f0" fill-opacity="0.75" stroke="#94a3b8" stroke-width="2" />
+        <ellipse cx="64" cy="98" rx="42" ry="24" fill="#fde68a" stroke="#d97706" stroke-width="1.5" />
+        <rect x="0" y="0" width="128" height="48" rx="10" fill="#facc15" stroke="#eab308" stroke-width="2" />
+        <text x="64" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Close After</text>
+        <text x="64" y="35" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Each Use</text>
+      </g>
+
+      <!-- Two grey cap/decapping tools -->
+      <g transform="translate(812, 230)" filter="url(#softShadow)">
+        <path d="M0 14 L88 0 L98 22 L12 36 Z" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1.5" />
+        <text x="48" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a" transform="rotate(-9 48 21)">MICRONIC</text>
+      </g>
+
+      <g transform="translate(838, 305) rotate(58)" filter="url(#softShadow)">
+        <rect width="95" height="24" rx="6" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1.5" />
+        <text x="47" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">MICRONIC</text>
+      </g>
+
+      <!-- Two micropipettes -->
+      <g transform="translate(505, 455)" filter="url(#softShadow)">
+        <polygon points="0,16 75,11 75,21" fill="#334155" />
+        <rect x="75" y="6" width="245" height="20" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+        <rect x="320" y="9" width="38" height="14" rx="4" fill="#e2e8f0" stroke="#94a3b8" />
+        <text x="195" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7">miniPCR</text>
+      </g>
+
+      <g transform="translate(505, 495)" filter="url(#softShadow)">
+        <polygon points="0,16 75,11 75,21" fill="#334155" />
+        <rect x="75" y="6" width="245" height="20" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+        <rect x="320" y="9" width="38" height="14" rx="4" fill="#e2e8f0" stroke="#94a3b8" />
+        <text x="195" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7">miniPCR</text>
+      </g>
+
+      <!-- Two markers -->
+      <g transform="translate(505, 545)" filter="url(#softShadow)">
+        <rect x="0" y="3" width="75" height="18" rx="4" fill="#1e293b" />
+        <rect x="75" y="2" width="235" height="20" rx="4" fill="#f1f5f9" stroke="#94a3b8" />
+        <rect x="310" y="4" width="28" height="16" rx="3" fill="#334155" />
+        <text x="190" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Sharpie</text>
+      </g>
+
+      <g transform="translate(505, 582)" filter="url(#softShadow)">
+        <rect x="0" y="3" width="75" height="18" rx="4" fill="#1e293b" />
+        <rect x="75" y="2" width="235" height="20" rx="4" fill="#f1f5f9" stroke="#94a3b8" />
+        <rect x="310" y="4" width="28" height="16" rx="3" fill="#334155" />
+        <text x="190" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Sharpie</text>
+      </g>
+    </svg>
+
+    <!-- Interactive Callout Pins -->
+    <button class="hotspot" style="left: 19%; top: 48%;" data-key="rack" type="button">1</button>
+    <button class="hotspot" style="left: 65%; top: 24%;" data-key="tips" type="button">2</button>
+    <button class="hotspot" style="left: 65%; top: 45%;" data-key="jars" type="button">3</button>
+    <button class="hotspot" style="left: 86%; top: 41%;" data-key="tools" type="button">4</button>
+    <button class="hotspot" style="left: 68%; top: 67%;" data-key="pipettes" type="button">5</button>
+    <button class="hotspot" style="left: 68%; top: 79%;" data-key="markers" type="button">6</button>
   </div>
 
+  <section class="info-bar" aria-live="polite">
+    <h2 id="itemTitle">1. Stepped Blue Tube Rack</h2>
+    <p id="itemDesc">Multi-tier rack holding larger tubes on the upper step and smaller microtubes across the lower tiers[span_3](start_span)[span_3](end_span).</p>
+  </section>
+
   <script>
-    const canvas = document.getElementById("scene");
-    const ctx = canvas.getContext("2d");
-    const burstBtn = document.getElementById("burstBtn");
+    const rackWells = document.getElementById("rackWells");
+    const tipGrid = document.getElementById("tipGrid");
 
-    let width = 0;
-    let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    const pointer = { x: null, y: null, active: false };
-    const particles = [];
-    const NODE_COUNT = 75;
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    class Particle {
-      constructor(x, y, isBurst = false) {
-        this.x = x ?? Math.random() * width;
-        this.y = y ?? Math.random() * height;
-        const angle = Math.random() * Math.PI * 2;
-        const speed = isBurst ? 1.5 + Math.random() * 5.5 : 0.25 + Math.random() * 0.9;
-        this.vx = Math.cos(angle) * speed;
-        this.vy = Math.sin(angle) * speed;
-        this.radius = isBurst ? 1.8 + Math.random() * 2.4 : 1.5 + Math.random() * 2.5;
-        this.hue = [195, 265, 320][Math.floor(Math.random() * 3)];
-        this.life = isBurst ? 90 + Math.random() * 50 : Infinity;
-      }
-
-      update() {
-        if (pointer.active && pointer.x !== null) {
-          const dx = pointer.x - this.x;
-          const dy = pointer.y - this.y;
-          const dist = Math.hypot(dx, dy) || 1;
-          if (dist < 180) {
-            const force = (180 - dist) / 180;
-            this.vx += (dx / dist) * force * 0.14;
-            this.vy += (dy / dist) * force * 0.14;
-          }
-        }
-
-        this.vx *= 0.985;
-        this.vy *= 0.985;
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.life !== Infinity) {
-          this.life -= 1;
-        } else {
-          if (this.x < 0) this.x = width;
-          if (this.x > width) this.x = 0;
-          if (this.y < 0) this.y = height;
-          if (this.y > height) this.y = 0;
-        }
-      }
-
-      draw() {
-        const alpha = this.life === Infinity ? 0.9 : Math.max(0, this.life / 120);
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${this.hue}, 95%, 68%, ${alpha})`;
-        ctx.shadowColor = `hsla(${this.hue}, 95%, 65%, ${alpha})`;
-        ctx.shadowBlur = 14;
-        ctx.fill();
-        ctx.restore();
+    // Draw wells on stepped rack
+    for (let row = 0; row < 2; row++) {
+      for (let col = 0; col < 6; col++) {
+        const cx = 78 + col * 48;
+        const cy = 148 + row * 85;
+        const r = col === 0 || col === 5 ? 11 : 20;
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", cx);
+        circle.setAttribute("cy", cy);
+        circle.setAttribute("r", r);
+        circle.setAttribute("fill", "#090d16");
+        circle.setAttribute("stroke", "#93c5fd");
+        circle.setAttribute("stroke-width", "1.2");
+        rackWells.appendChild(circle);
       }
     }
 
-    function initParticles() {
-      particles.length = 0;
-      for (let i = 0; i < NODE_COUNT; i++) {
-        particles.push(new Particle());
-      }
-    }
-
-    function drawRibbons(time) {
-      const ribbons = [
-        { yBase: height * 0.32, amp: 55, freq: 0.004, speed: 0.0012, color: "rgba(56, 189, 248, 0.16)" },
-        { yBase: height * 0.65, amp: 70, freq: 0.0032, speed: -0.0009, color: "rgba(168, 85, 247, 0.15)" }
-      ];
-
-      for (const r of ribbons) {
-        ctx.beginPath();
-        ctx.moveTo(0, height);
-        for (let x = 0; x <= width + 20; x += 20) {
-          const y =
-            r.yBase +
-            Math.sin(x * r.freq + time * r.speed) * r.amp +
-            Math.cos(x * r.freq * 0.5 - time * r.speed * 0.7) * (r.amp * 0.45);
-          ctx.lineTo(x, y);
-        }
-        ctx.lineTo(width, height);
-        ctx.closePath();
-        ctx.fillStyle = r.color;
-        ctx.fill();
-      }
-    }
-
-    function drawConnections() {
-      const maxDist = 135;
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i];
-          const b = particles[j];
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < maxDist) {
-            const opacity = (1 - dist / maxDist) * 0.28;
-            ctx.strokeStyle = `rgba(125, 211, 252, ${opacity.toFixed(3)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
+    for (let tier = 0; tier < 2; tier++) {
+      const yStart = 298 + tier * 172;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 12; c++) {
+          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          circle.setAttribute("cx", 64 + c * 24.5);
+          circle.setAttribute("cy", yStart + r * 36);
+          circle.setAttribute("r", 8.5);
+          circle.setAttribute("fill", "#090d16");
+          circle.setAttribute("stroke", "#60a5fa");
+          circle.setAttribute("stroke-width", "1");
+          rackWells.appendChild(circle);
         }
       }
     }
 
-    function animate(time = 0) {
-      ctx.fillStyle = "rgba(5, 8, 17, 0.28)";
-      ctx.fillRect(0, 0, width, height);
-
-      drawRibbons(time);
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.update();
-        p.draw();
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-        }
+    // Draw tip grid inside box
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 12; c++) {
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", 10 + c * 19.5);
+        dot.setAttribute("cy", 12 + r * 14);
+        dot.setAttribute("r", 4.5);
+        dot.setAttribute("fill", "#eab308");
+        tipGrid.appendChild(dot);
       }
-
-      drawConnections();
-      requestAnimationFrame(animate);
     }
 
-    window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.active = true;
+    const details = {
+      rack: {
+        title: "1. Stepped Blue Tube Rack",
+        desc: "Multi-tier rack holding larger tubes on the upper step and smaller microtubes across the lower tiers[span_4](start_span)[span_4](end_span)."
+      },
+      tips: {
+        title: "2. Fisherbrand SureOne Pipette Tip Box",
+        desc: "Covered tip rack organized in rows for quick, contamination-conscious loading onto micropipettes[span_5](start_span)[span_5](end_span)."
+      },
+      jars: {
+        title: "3. Yellow-Cap Reagent / Bead Jars",
+        desc: "Wide-mouth containers with screw caps and 'Close After Each Use' reminders to prevent spills or moisture exposure[span_6](start_span)[span_6](end_span)."
+      },
+      tools: {
+        title: "4. Micronic Cap / Decapping Tools",
+        desc: "Handheld tools designed for capping or decapping rows/strips of sample tubes[span_7](start_span)[span_7](end_span)."
+      },
+      pipettes: {
+        title: "5. miniPCR Micropipettes",
+        desc: "Precision liquid-handling micropipettes used for transferring small sample and reagent volumes[span_8](start_span)[span_8](end_span)."
+      },
+      markers: {
+        title: "6. Sharpie Permanent Markers",
+        desc: "Fine-tip lab markers used for labeling tubes, caps, racks, and sample containers[span_9](start_span)[span_9](end_span)."
+      }
+    };
+
+    const buttons = document.querySelectorAll(".hotspot");
+    const titleEl = document.getElementById("itemTitle");
+    const descEl = document.getElementById("itemDesc");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const info = details[btn.dataset.key];
+        titleEl.textContent = info.title;
+        descEl.textContent = info.desc;
+      });
     });
-    window.addEventListener("pointerleave", () => {
-      pointer.active = false;
-    });
-
-    burstBtn.addEventListener("click", () => {
-      const cx = width * 0.5;
-      const cy = height * 0.5;
-      for (let i = 0; i < 45; i++) {
-        particles.push(new Particle(cx, cy, true));
-      }
-    });
-
-    resize();
-    initParticles();
-    animate();
   </script>
 </body>
 </html>
